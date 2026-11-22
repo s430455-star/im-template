@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MILOVE 蜜倩</title>
-<meta name="description" content="MILOVE 蜜倩 More than pet：倩如與貴賓狗蜜拉挑選的精品耳環與服飾">
+<meta name="description" content="蜜倩 MILA & QIAN：地中海藍的精品耳環與服飾選物">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@300;400;700&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=LXGW+WenKai+TC:wght@300;400;700&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* 版型：金色時光。暖棕＋香檳金，配合 MILOVE 新 LOGO（原圖不修改，只用 CSS 加框） */
+/* 版型：地中海天空藍。白色留白＋細線＋斜體襯線英文＋霞鶩文楷中文，像逛精品店的雜誌感 */
 :root{
   --navy:#0f3a4f;      /* 愛琴海深藍：標題、頁尾 */
   --navy-2:#215384;
@@ -525,133 +525,32 @@ html,body{overflow-x:hidden}
 footer .cols>div:first-child>.logo{display:none}
 .top .logo span{letter-spacing:.32em;margin-right:-.32em;font-size:11px;font-family:"Jost","Noto Serif TC",sans-serif}
 
-/* ===================== 金色時光版：配合新 LOGO（圖片原檔不修改） ===================== */
-:root{
-  --navy:#3a281c;       /* 濃縮咖啡：主要深色 */
-  --gold:#3a281c;
-  --gold-ink:#a8792f;   /* 古金：小標、強調 */
-  --gold-hi:#e8c67f;    /* 香檳金：深底上的亮色 */
-  --aqua:#d9b26a;       /* 原海水藍 → 暖金 */
-  --aqua-2:#f3e2bd;
-  --aqua-3:#fbf6ec;     /* 奶油白 */
-  --line:#ece1cf;
-  --paper:#f8f2e8;
-  --muted:#7d6a5b;
-  --ink:#2b1f17;
-  --goldgrad:linear-gradient(100deg,#9c6e27 0%,#e9c77f 35%,#fff1cf 50%,#d6aa5a 66%,#a5772e 100%);
-}
-body{background:#fffdf9}
-::selection{background:#f3e2bd;color:var(--ink)}
-:focus-visible{outline-color:var(--gold-ink)}
-.ann{background:#24170f;color:var(--gold-hi)}
-
-/* 頁首：小 LOGO 原圖＋金字商標 */
-.top{background:rgba(255,253,249,.96)}
-.top .logo{flex-direction:row;align-items:center;gap:14px}
-.logo-img{width:64px;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(216,170,90,.55),0 6px 18px rgba(120,80,30,.22);flex:none}
-.logo-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.top .logo b.wm{font-family:"Cinzel","Cormorant Garamond",serif!important;font-weight:600!important;font-size:30px;letter-spacing:.14em;margin:0;background:linear-gradient(100deg,#8c5f1f,#c89647 45%,#a8792f 70%,#7a521b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top .logo .logo-txt span{margin:6px 0 0;font-size:10.5px;letter-spacing:.34em;color:var(--gold-ink)}
-.top .hdr-line::before{background:var(--gold-ink)}
-.cart-btn svg{stroke:var(--navy)}
-.cart-btn b{background:var(--gold-ink);color:#fff}
-.menu a:hover,.menu .dd>button:hover{color:var(--gold-ink)}
-@media (max-width:900px){.logo-img{width:46px;border-radius:8px}.top .logo b.wm{font-size:21px}.top .logo .logo-txt span{display:none}}
-
-/* 按鈕 */
-.pill{background:#2b1d14;color:#fff3da}
-.pill:hover{background:var(--gold-ink);color:#fff}
-.ghost{border-color:var(--gold-ink);color:var(--navy)}
-.ghost:hover{background:var(--gold-ink);border-color:var(--gold-ink);color:#fff}
-.head h2{color:var(--navy)}
-.head h2::after{background:var(--aqua)}
-
-/* 主視覺：暖棕夜色＋金色光暈 */
-.hero{background:radial-gradient(120% 90% at 78% 40%,#6b4423 0%,#3a2516 45%,#1f140d 100%);color:#f5e7cc;padding:100px 0 140px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
-  background:radial-gradient(6px 6px at 12% 22%,rgba(255,214,140,.9),transparent 70%),
-             radial-gradient(10px 10px at 22% 78%,rgba(255,206,120,.55),transparent 70%),
-             radial-gradient(4px 4px at 40% 12%,rgba(255,230,170,.9),transparent 70%),
-             radial-gradient(14px 14px at 48% 88%,rgba(255,200,110,.35),transparent 70%),
-             radial-gradient(5px 5px at 92% 14%,rgba(255,230,170,.8),transparent 70%),
-             radial-gradient(18px 18px at 96% 70%,rgba(255,200,110,.3),transparent 70%),
-             radial-gradient(3px 3px at 62% 30%,rgba(255,240,200,.9),transparent 70%)}
-.hero .wrap{grid-template-columns:1fr 1.05fr;gap:64px}
-.hero .eyebrow{color:var(--gold-hi)}
-.hero h1{color:#fbeed6}
-.hero h1 em{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#dcc7a6}
-.hero .note{color:#c9b18c}
-.hero .note span::before{color:var(--gold-hi)}
-.hero .pill{background:var(--goldgrad);background-size:200% 100%;color:#2b1d14;font-weight:500}
-.hero .pill:hover{background-position:100% 0;color:#2b1d14}
-.hero .ghost{border-color:rgba(232,198,127,.7);color:#f5e7cc}
-.hero .ghost:hover{background:rgba(232,198,127,.15);color:#fff}
-.hero-glow{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(255,253,249,0),#fffdf9);pointer-events:none}
-.hero-glow::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,198,127,.8),transparent)}
-.hero-art{display:flex;flex-direction:column;align-items:center;gap:26px;position:relative;z-index:1}
-.logo-frame{margin:0;width:min(600px,100%);padding:10px;border-radius:22px;background:var(--goldgrad);box-shadow:0 0 0 1px rgba(255,236,190,.35),0 30px 80px rgba(0,0,0,.45),0 0 90px rgba(232,180,90,.35)}
-.logo-frame img{width:100%;height:auto;aspect-ratio:1225/980;object-fit:contain;border-radius:14px;display:block}
-.hero .collage{display:none}
-
-/* 分類 */
-.cat img{background:var(--paper)}
-.cat:hover b{color:var(--gold-ink)}
-
-/* 故事：原圖放在金框裡 */
-.story{background:linear-gradient(180deg,#fffdf9,#fbf3e4)}
-.story .art.emblem{background:none;padding:0}
-.story .art.emblem{overflow:visible}
-.story .art.emblem img{height:auto;aspect-ratio:1225/980;object-fit:contain;max-width:560px;padding:8px;border-radius:20px;background:var(--goldgrad);box-shadow:0 24px 60px rgba(90,60,25,.22)}
-.story h2{color:var(--navy)}
-.sign{color:var(--gold-ink)}
-
-/* 步驟、商品 */
-.guide{background:var(--aqua-3)}
-.step{background:#fff;box-shadow:0 1px 0 var(--line)}
-.step .n{color:var(--gold-ink)}
-.step a{border-color:var(--gold-ink)}
-.chip[aria-pressed="true"]{border-color:var(--gold-ink);color:var(--gold-ink)}
-.badge.in{color:var(--gold-ink)}.badge.pre{color:#8a5a3c}
-.card .price{color:var(--navy)}
-.add{border-color:var(--navy)}
-.add:hover{background:var(--navy);color:#fff3da}
-.stat .v{color:var(--navy)}
-.stat .v small{color:var(--gold-ink)}
-
-/* 優惠：金色光帶 */
-.offers{background:linear-gradient(135deg,#2b1d14 0%,#4a3020 55%,#6b4626 100%);color:#f5e7cc}
-.offers .head h2,.offers .eyebrow{color:var(--gold-hi)}
-.offers .head p{color:#d8c2a0}
-.offers .head h2::after{background:var(--gold-hi)}
-.of{background:rgba(255,240,210,.06);border:1px solid rgba(232,198,127,.35)}
-.of .v{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.of h3{color:#fbeed6}
-.of p{color:#d8c2a0}
-
-summary::after{color:var(--gold-ink)}
-
+/* ===================== 地中海＋蒂芬妮藍：使用新 LOGO 原圖（不裁切、不修改） ===================== */
+:root{--tif:#81d8d0;--tif-2:#0abab5;--tif-3:#e9f8f6;--aqua:#81d8d0;--aqua-2:#c9efeb;--aqua-3:#f1faf9;--gold-ink:#0a8f8a}
+.ann{background:var(--tif);color:var(--navy);font-weight:400}
+/* 頁首 LOGO：原圖＋蒂芬妮藍細框 */
+.top .logo{flex-direction:column;align-items:center;gap:6px}
+.logo-img{width:132px;height:auto;aspect-ratio:1225/980;object-fit:contain;border-radius:10px;padding:3px;background:#fff;box-shadow:0 0 0 2px var(--tif),0 8px 20px rgba(15,58,79,.14);display:block}
+.top .logo .tag{font-family:"Jost","Noto Serif TC",sans-serif;font-size:10.5px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted)}
+.top .hdr-line::before{background:var(--tif-2)}
+.cart-btn b{background:var(--tif);color:var(--navy)}
+@media (max-width:900px){.logo-img{width:84px;border-radius:7px;padding:2px}.top .logo .tag{display:none}}
+/* 蒂芬妮盒子感：白底＋藍框＋細緞帶線 */
+.pill:hover{background:var(--tif-2)}
+.hero{background:linear-gradient(180deg,var(--tif-3) 0%,#fff 100%)}
+.arch{background:linear-gradient(180deg,var(--aqua-2) 0%,var(--tif) 100%)}
+.head h2::after{background:var(--tif)}
+.guide{background:var(--tif-3)}
+.step{border-top:3px solid var(--tif)}
+.offers{background:var(--tif)}
+.of{background:rgba(255,255,255,.7)}
+/* 品牌故事：LOGO 原圖放進蒂芬妮藍盒框 */
+.story .art.emblem{background:none;padding:0;overflow:visible}
+.story .art.emblem img{width:100%;max-width:560px;height:auto;aspect-ratio:1225/980;object-fit:contain;padding:10px;background:#fff;border-radius:6px;box-shadow:0 0 0 6px var(--tif),0 0 0 7px #fff,0 0 0 8px var(--tif-2),0 26px 60px rgba(15,58,79,.18)}
 /* 頁尾 */
-footer{background:#1f140d;color:#f0e2c8;border-top:1px solid #3a281c}
-.foot-logo{width:260px;height:auto;border-radius:12px;margin:0 0 20px;box-shadow:0 0 0 1px rgba(232,198,127,.45),0 14px 40px rgba(0,0,0,.4)}
-footer .reg,footer .addr{color:#c9b394}
-footer h4{color:var(--gold-hi)}
-footer .addr b{color:#fbeed6}
-footer .soc a{color:#f0e2c8}footer .soc svg{stroke:var(--gold-hi)}
-footer .copy{border-color:rgba(232,198,127,.2);color:#9d8668}footer .copy a{color:#9d8668}
-.float-line{background:#2b1d14;border-color:var(--gold-hi);color:var(--gold-hi)}
-
-/* 購物袋、彈窗、後台 */
-.free{background:var(--aqua-3)}
-.bar i{background:var(--gold-ink)}
-.toast{background:#2b1d14;color:#fff3da}
-.side{background:#24170f}
-.side .logo b{color:var(--gold-hi)}
-.nav-a[aria-current="page"]{background:rgba(232,198,127,.14);color:var(--gold-hi)}
-.abtn.pri{background:#3a281c;border-color:#3a281c}
-.hb .tr i{background:#3a281c}
-
-@media (max-width:900px){.hero{padding:56px 0 110px}.hero .wrap{grid-template-columns:1fr;gap:44px}.logo-frame{padding:7px;border-radius:16px}.foot-logo{width:220px}}
+footer{background:var(--tif-3)}
+.foot-logo{width:240px;height:auto;aspect-ratio:1225/980;object-fit:contain;border-radius:8px;padding:4px;background:#fff;box-shadow:0 0 0 2px var(--tif);margin:0 0 18px;display:block}
+.float-line{background:var(--tif-2)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -663,7 +562,7 @@ footer .copy{border-color:rgba(232,198,127,.2);color:#9d8668}footer .copy a{colo
 <div class="ann">滿 NT$999 免運 ・ 買 3 件現折 NT$100 ・ 每週五晚上 8 點上新</div>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="MILOVE 蜜倩 首頁"><img class="logo-img" src="img/brand/milove_logo.webp" alt="" width="1225" height="980"><span class="logo-txt"><b class="wm">MILOVE</b><span>MORE THAN PET · 蜜倩</span></span></a>
+    <a class="logo" href="#top" aria-label="MILOVE 蜜倩 首頁"><img class="logo-img" src="img/brand/milove_logo.webp" alt="MILOVE More than pet" width="1225" height="980"><span class="tag">MORE THAN PET · 蜜倩</span></a>
     <nav class="menu" id="menu" aria-label="主選單">
       <a class="dot" href="#guide">怎麼挑耳環</a>
       <a class="dot" href="#offers">最新優惠</a>
@@ -684,15 +583,15 @@ footer .copy{border-color:rgba(232,198,127,.2);color:#9d8668}footer .copy a{colo
   <div class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">The Golden Hour Collection</div>
-        <h1><span class="nw">把一點<em>午後的金光</em>，</span><br><span class="nw">戴在耳朵上。</span></h1>
+        <div class="eyebrow">The Mediterranean Collection</div>
+        <h1><span class="nw">把一點<em>地中海的藍</em>，</span><br><span class="nw">戴在耳朵上。</span></h1>
         <p>MILOVE 是倩如和她的貴賓狗蜜拉，為熱愛自由的小資女孩挑選的耳環與服飾。精品的質感，小資也買得起；每一件到貨都先試戴、逐件檢查。</p>
         <div class="cta"><a class="pill sm" href="#products">探索系列</a><a class="ghost" href="#story">品牌故事</a></div>
         <div class="note"><span>滿 NT$999 免運</span><span>7-11／全家取貨</span><span>7 天鑑賞期</span></div>
       </div>
-      <div class="hero-art"><figure class="logo-frame"><img src="img/brand/milove_logo.webp" alt="MILOVE 品牌標誌：女孩親吻貴賓狗，More than pet" width="1225" height="980"></figure><div class="collage" id="collage"></div></div>
+      <div class="collage" id="collage"></div>
     </div>
-    <div class="hero-glow" aria-hidden="true"></div>
+    <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 20 420 80 720 52 C1020 24 1200 72 1440 44 L1440 90 L0 90 Z" fill="#fff"/><path d="M0 62 C260 40 460 86 760 64 C1060 42 1220 80 1440 60" fill="none" stroke="#9fd0f0" stroke-width="1.5"/></svg>
   </div>
 
   <section style="padding-top:64px;padding-bottom:40px">
@@ -706,7 +605,7 @@ footer .copy{border-color:rgba(232,198,127,.2);color:#9d8668}footer .copy a{colo
         <div class="eyebrow">Our Story</div>
         <h2>Mila ＋ Love，<br>她不只是寵物。</h2>
         <p>嗨，我是倩如，一個熱愛自由的小資女孩。陪在我身邊的，是我的狗狗蜜拉。</p>
-        <p>MILOVE 是 Mila 加上 Love——More than pet，蜜拉不只是寵物，是家人。中文名字「蜜倩」，取蜜拉的「蜜」和倩如的「倩」。想做的事很簡單：用小資買得起的價格，挑出有精品質感的耳環和衣服，讓妳每天出門，都帶著一點溫暖的光和一點自由。</p>
+        <p>MILOVE 是 Mila 加上 Love——More than pet，蜜拉不只是寵物，是家人。中文名字「蜜倩」，取蜜拉的「蜜」和倩如的「倩」。想做的事很簡單：用小資買得起的價格，挑出有精品質感的耳環和衣服，讓妳每天出門，都帶著一點地中海的藍和一點自由。</p>
         <div class="sign">— Qianru &amp; Mila · More than pet</div>
       </div>
     </div>
@@ -778,9 +677,9 @@ footer .copy{border-color:rgba(232,198,127,.2);color:#9d8668}footer .copy a{colo
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="#top"><b class="wm">MIL<svg class="paw-o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="#b8893b"><ellipse cx="20" cy="24.5" rx="6" ry="5"/><ellipse cx="12.8" cy="17.4" rx="2.4" ry="3.1"/><ellipse cx="17.4" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="22.6" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="27.2" cy="17.4" rx="2.4" ry="3.1"/></g></svg>VE</b><span>MORE THAN PET · 蜜倩</span></a>
+        <a class="logo" href="#top"><b class="wm">MIL<svg class="paw-o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="#2b7d86"><ellipse cx="20" cy="24.5" rx="6" ry="5"/><ellipse cx="12.8" cy="17.4" rx="2.4" ry="3.1"/><ellipse cx="17.4" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="22.6" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="27.2" cy="17.4" rx="2.4" ry="3.1"/></g></svg>VE</b><span>MORE THAN PET · 蜜倩</span></a>
         <img class="foot-logo" src="img/brand/milove_logo.webp" alt="MILOVE More than pet" width="1225" height="980">
-        <div class="reg">為熱愛自由的小資女孩挑選<br>耳環與服飾・金色時光選物<br>統一編號 <span>（請填入）</span></div>
+        <div class="reg">為熱愛自由的小資女孩挑選<br>耳環與服飾・地中海選物<br>統一編號 <span>（請填入）</span></div>
       </div>
       <div>
         <h4>服務時間 週一至週五 10:00–21:00</h4>
@@ -1064,7 +963,7 @@ function drawAdmin() {
   const nav = [["dash", "總覽"], ["orders", "訂單紀錄"], ["customers", "客戶名單"], ["products", "商品管理"]];
   if (!$("#adm-shell")) {
     root.innerHTML = `<div id="admin"><aside class="side" id="adm-shell">
-      <a class="logo" href="#top"><b class="wm">MIL<svg class="paw-o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="#b8893b"><ellipse cx="20" cy="24.5" rx="6" ry="5"/><ellipse cx="12.8" cy="17.4" rx="2.4" ry="3.1"/><ellipse cx="17.4" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="22.6" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="27.2" cy="17.4" rx="2.4" ry="3.1"/></g></svg>VE</b><span>店主後台</span></a>
+      <a class="logo" href="#top"><b class="wm">MIL<svg class="paw-o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="#2b7d86"><ellipse cx="20" cy="24.5" rx="6" ry="5"/><ellipse cx="12.8" cy="17.4" rx="2.4" ry="3.1"/><ellipse cx="17.4" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="22.6" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="27.2" cy="17.4" rx="2.4" ry="3.1"/></g></svg>VE</b><span>店主後台</span></a>
       <div id="admNav"></div>
       <a class="nav-a" href="#top">${ICON.store}回到商店</a>
       <div class="mode" id="admMode"></div></aside><main class="amain" id="admMain"></main></div>`;
