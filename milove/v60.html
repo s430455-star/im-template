@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MILOVE 蜜倩｜耳環選物</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* MILOVE 蜜倩 耳環選物 — 60 分版：換上品牌色、耳環優先的版面 */
+:root{
+  --navy:#1d4e6b; --ink:#2b4256; --muted:#667a8a;
+  --sky:#A9D9E9; --mist:#D9EFF3; --cream:#F8F4EA; --brass:#C9A45E; --champagne:#F0E3CB;
+  --gold:#3d7c9c; --gold-ink:#8a6a2e;
+  --paper:#F4F1EA; --line:#E4DED0; --bg:#FBF9F4;
+  --ok:#2f7a55; --warn:#a8650a; --bad:#b3372b; --info:#2f63a8;
+  --zh:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --en:"Cormorant Garamond",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.8}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-family:var(--zh);font-weight:500;color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 26px;text-decoration:none}
+.pill.sm{padding:10px 20px}
+.ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--navy);color:var(--navy);border-radius:999px;padding:10px 20px;text-decoration:none}
+.eyebrow{font-family:var(--en);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-ink);font-size:14px}
+
+.ann{background:var(--navy);color:#fff;text-align:center;font-size:13px;padding:7px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(251,249,244,.95);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:72px}
+header.top .logo img{height:48px;width:auto}
+header.top nav{display:flex;gap:22px;margin-left:auto}
+header.top nav a{text-decoration:none}
+.cart-btn{position:relative;width:44px;height:44px;border:0;background:none}
+.cart-btn svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:1.6}
+.cart-btn b{position:absolute;top:2px;right:0;background:var(--gold);color:#fff;font-size:11px;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center}
+
+.hero{background:linear-gradient(180deg,var(--mist),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:60px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.35}
+.hero p{color:var(--muted);max-width:30em}
+.hero .cta{display:flex;gap:12px;margin-top:24px}
+.hero .pic{background:#fff;border-radius:200px 200px 24px 24px;overflow:hidden;border:1px solid var(--line)}
+
+section{padding:70px 0}
+.head{text-align:center;margin-bottom:36px}
+.head h2{font-size:30px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip .c{margin-left:6px;opacity:.6;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.card .ph{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;position:relative}
+.card .badge{position:absolute;left:10px;top:10px;font-size:12px;background:#fff;border-radius:99px;padding:2px 10px;border:1px solid var(--line)}
+.card h3{font-size:17px;margin-top:12px}
+.card .price{font-family:var(--en);font-size:20px;font-weight:600;color:var(--navy)}
+.card .add{margin-top:8px;border:1px solid var(--navy);background:none;border-radius:99px;padding:6px 16px;color:var(--navy)}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1}
+.story{background:var(--cream)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story img{border-radius:20px}
+.offers .row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.offers .of{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.offers h3{font-size:18px}
+footer.site{background:var(--navy);color:#e6eef3;padding:40px 0;font-size:14px}
+footer.site a{color:#fff}
+@media (max-width:860px){
+  header.top nav{display:none}
+  header.top .cart-btn{margin-left:auto}
+  .hero .wrap,.story .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .offers .row{grid-template-columns:1fr}
+}
+
+/* ---- 抽屜、彈窗（沿用原站功能） ---- */
+.shade{position:fixed;inset:0;background:rgba(19,35,57,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:61;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.drawer h2{font-family:var(--zh);font-weight:400;font-size:24px;color:var(--navy);letter-spacing:.06em}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);font-size:22px;line-height:1}
+.drawer .scroll{flex:1;overflow:auto;padding:8px 26px 20px}
+.drawer footer.sum{position:static;background:#fff;color:var(--ink);padding:18px 26px 24px;border-top:1px solid var(--line)}
+.line-item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line-item img{width:64px;height:64px;border-radius:12px;border:1px solid var(--line)}
+.line-item .n{font-family:var(--zh);color:var(--navy)}
+.line-item small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:4px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.qty button{width:30px;height:30px;border-radius:50%;border:0;background:var(--paper)}
+.qty span{min-width:24px;text-align:center}
+.free{background:var(--paper);border-radius:12px;padding:12px 14px;margin:14px 0 4px;font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--navy));border-radius:99px;transition:width .4s}
+.r{display:flex;justify-content:space-between;padding:3px 0}
+.r.t{font-family:"Cormorant Garamond","LXGW WenKai TC",serif;font-weight:600;font-size:24px;color:var(--navy);margin-top:6px}
+.r.m{color:var(--muted);font-size:14px}
+.full{width:100%;justify-content:center;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:500;color:var(--navy)}
+.field input,.field select,.field textarea{border:1px solid #cfd6e0;border-radius:12px;padding:12px 14px;background:#fff;min-height:46px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field .err{color:var(--bad);font-size:13px;min-height:1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.okbox{text-align:center;padding:20px 0}
+.okbox .ic{width:64px;height:64px;border-radius:50%;background:#e8f4ee;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.okbox h3{font-family:var(--zh);font-weight:400;font-size:24px;color:var(--navy)}
+.order-text{text-align:left;background:var(--paper);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:14px;margin:16px 0}
+.muted{color:var(--muted)}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.98);width:min(920px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;z-index:61;opacity:0;pointer-events:none;transition:.25s;display:grid;grid-template-columns:1fr 1fr}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .pic{background:var(--paper)}
+.modal .pic img{width:100%;height:100%;object-fit:cover}
+.modal .info{padding:40px 36px;display:flex;flex-direction:column;gap:10px;position:relative}
+.modal .info .x{position:absolute;top:16px;right:16px}
+.modal h2{font-family:var(--zh);font-weight:400;font-size:30px;color:var(--navy);letter-spacing:.04em}
+.modal .price{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:var(--navy)}
+.modal dl{display:grid;grid-template-columns:90px 1fr;gap:8px 12px;margin:8px 0;font-size:15px}
+.modal dt{color:var(--muted)}.modal dd{margin:0}
+@media (max-width:760px){.modal{grid-template-columns:1fr}.modal .pic img{aspect-ratio:1}}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--navy);color:#fff;border-radius:999px;padding:12px 24px;z-index:90;transition:transform .3s;font-size:15px;box-shadow:0 10px 30px rgba(19,35,57,.3)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+
+/* ---- 店主後台（沿用原站） ---- */
+/* ================= 後台 ================= */
+#admin{min-height:100vh;display:grid;grid-template-columns:248px 1fr;background:var(--paper)}
+.side{background:#173f66;color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .logo{margin:0 10px 28px;color:#fff}.side .logo span{color:#bcd8ee}
+.side .logo span{font-size:14px;letter-spacing:.5em}
+.nav-a{text-decoration:none;display:flex;align-items:center;gap:12px;border:0;background:none;color:#c6cfdb;padding:12px 14px;border-radius:12px;text-align:left;font-size:15.5px;width:100%}
+.nav-a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.nav-a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-a[aria-current="page"]{background:rgba(159,208,240,.18);color:var(--sky)}
+.nav-a .cnt{margin-left:auto;background:var(--sky);color:var(--navy);border-radius:999px;font-size:12px;padding:0 8px;font-weight:900}
+.side .mode{margin-top:auto;font-size:12.5px;color:#9fb0c6;border-top:1px solid rgba(255,255,255,.12);padding:16px 10px 0;line-height:1.6}
+.side .mode b{display:flex;align-items:center;gap:8px;color:#fff;font-size:13.5px}
+.side .mode b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live,#9fb0c6)}
+.amain{padding:30px 36px 60px;min-width:0}
+.atop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.atop h1{font-family:var(--zh);font-size:32px;color:var(--navy);font-weight:400;letter-spacing:.06em}
+.atop p{margin:4px 0 0;color:var(--muted)}
+.atop .acts{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{border:1px solid #cfd6e0;background:#fff;border-radius:10px;height:40px;padding:0 16px;font-size:14px;font-weight:500;color:var(--navy);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.abtn:hover{border-color:var(--navy)}
+.abtn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.abtn.dan{color:var(--bad);border-color:#f1c5c0}
+.abtn:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.panel h2{font-family:var(--zh);font-weight:400;font-size:19px;color:var(--navy);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.panel h2 small{font-family:var(--sans);font-size:12.5px;color:var(--muted);font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sky)}
+.kpi .l{color:var(--muted);font-size:14px}
+.kpi .v{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;color:var(--navy);line-height:1.2;margin-top:6px}
+.kpi .v small{font-size:15px;margin-left:2px;font-family:var(--zh)}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:4px}
+.dash{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.dash .wide{grid-column:1/-1}
+@media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.hb{display:flex;flex-direction:column;gap:12px}
+.hb .row{display:grid;grid-template-columns:56px 1fr 150px;gap:10px;align-items:center;font-size:14px}
+.hb .tr{height:10px;background:var(--paper);border-radius:99px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.hb .row:first-child .tr i{background:var(--sky)}
+.hb .val{text-align:right}
+.toplist{display:flex;flex-direction:column}
+.toplist .it{display:grid;grid-template-columns:26px 46px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.toplist .it:last-child{border-bottom:0}
+.toplist .rk{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--gold);font-size:18px;text-align:center}
+.toplist img{width:46px;height:46px;border-radius:10px;border:1px solid var(--line)}
+.toplist .nm{font-family:var(--zh);color:var(--navy);font-size:14.5px}
+.toplist small{color:var(--muted)}
+.stpills{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stp{border-radius:14px;padding:14px;background:var(--paper);text-align:left;border:1px solid transparent}
+.stp:hover{border-color:var(--line)}
+.stp b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:var(--navy)}
+.stp span{font-size:13px;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.s0{background:#fff3e0;color:var(--warn)}.st.s1{background:#e8effb;color:var(--info)}.st.s2{background:#efe8fb;color:#5b3aa8}.st.s3{background:#e8f4ee;color:var(--ok)}.st.s4{background:#f2f4f7;color:#667085}
+.demo-tag{font-size:11px;background:#f2f4f7;color:#667085;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:500}
+.filters{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filters .chips .chip{min-height:36px;padding:6px 14px;font-size:14px}
+.filters input{border:1px solid #cfd6e0;border-radius:10px;height:40px;padding:0 14px;width:260px;background:#fff}
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
+th{background:#fafbfc;color:var(--muted);font-weight:500;text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:#fafbfc}
+td.r{text-align:right}th.r{text-align:right}
+td .sub{color:var(--muted);font-size:12.5px}
+.ptbl img{width:44px;height:44px;border-radius:10px;border:1px solid var(--line)}
+.ptbl input[type=text],.ptbl input[type=number]{border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;width:100%}
+.ptbl input:hover{border-color:var(--line)}
+.ptbl input:focus{border-color:var(--gold);background:#fff;outline:0}
+.ptbl tr.dirty{background:#fffaf0}
+.ptbl .w-price{width:110px}.ptbl .w-stock{width:80px}
+.switch{position:relative;width:44px;height:24px;display:inline-block}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#cfd6e0;border-radius:99px;transition:.2s}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:var(--ok)}
+.switch input:checked+span::after{transform:translateX(20px)}
+.switch input:focus-visible+span{outline:3px solid var(--gold)}
+.aempty{text-align:center;padding:56px 20px;color:var(--muted)}
+.aempty h3{font-family:var(--zh);font-weight:400;color:var(--navy);font-size:22px;margin-bottom:6px}
+.aempty .acts{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.odrawer .scroll{padding-top:16px}
+.kv{display:grid;grid-template-columns:84px 1fr;gap:8px 12px;font-size:15px;margin-bottom:16px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.confirm{background:#fef3f2;border:1px solid #f1c5c0;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.gate{min-height:100vh;display:grid;place-items:center;background:var(--paper);padding:24px}
+.gate .panel{max-width:440px;text-align:center}
+@media (max-width:860px){#admin{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:14px}.side .logo{margin:0 12px 0 4px}.side .mode{display:none}.nav-a{width:auto;padding:10px 12px}.amain{padding:20px 16px}.stpills{grid-template-columns:repeat(3,1fr)}}
+
+
+</style>
+</head>
+<body>
+<div id="store">
+<div class="ann">耳環專門店｜滿 NT$999 免運・買 3 件現折 NT$100</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/brand/logo_B100_h.png" alt="MILOVE 蜜倩"></a>
+    <nav aria-label="主選單"><a href="#products">耳環</a><a href="#story">品牌故事</a><a href="#offers">優惠</a></nav>
+    <button class="cart-btn" id="openCart" aria-label="打開購物袋"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><b id="count">0</b></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">MILOVE Earrings</div>
+        <h1>一對耳環，<br>把溫柔戴在身上。</h1>
+        <p>蜜倩挑選的鈦鋼耳針耳環，輕巧、不易過敏，上班約會都好搭。</p>
+        <div class="cta"><a class="pill" href="#products">逛耳環</a><a class="ghost" href="#story">品牌故事</a></div>
+      </div>
+      <div class="pic"><img src="img/products/E01.jpg" alt="月光珍珠垂墜耳環"></div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Collection</div><h2>耳環與配飾</h2></div>
+      <div class="chips" id="chips" role="group" aria-label="商品分類"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <img src="img/brand/story.webp" alt="女孩親吻貴賓狗的插畫">
+      <div><div class="eyebrow">Our Story</div><h2>Mila ＋ Love</h2>
+        <p>蜜倩的名字來自我們家的貴賓狗 Mila。每一對耳環，都像她每天給的陪伴：小小的，卻讓人心情變好。</p></div>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="wrap">
+      <div class="head"><div class="eyebrow">Offers</div><h2>購物優惠</h2></div>
+      <div class="row">
+        <div class="of"><h3>滿 NT$999 免運</h3><p>未滿運費 NT$60，7-11、全家取貨。</p></div>
+        <div class="of"><h3>買 3 件折 NT$100</h3><p>結帳自動計算。</p></div>
+        <div class="of"><h3>LINE 真人客服</h3><p>下單後貼到 LINE，確認後再付款。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">© MILOVE 蜜倩・LINE 官方帳號 @milove・<a href="#admin">店主後台</a></div></footer>
+</div>
+
+<!-- 購物袋 -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="cart" aria-label="購物袋" aria-hidden="true">
+  <header><h2 id="cartTitle">購物袋</h2><button class="x" data-close aria-label="關閉">×</button></header>
+  <div class="scroll" id="cartBody"></div>
+  <footer class="sum" id="cartSum"></footer>
+</aside>
+
+<!-- 商品詳情 -->
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pmName"></div>
+
+<!-- ======================= 後台 ======================= -->
+<div id="adminRoot" hidden></div>
+<aside class="drawer odrawer" id="oDrawer" aria-label="訂單明細" aria-hidden="true">
+  <header><h2 id="odTitle">訂單明細</h2><button class="x" data-close aria-label="關閉">×</button></header>
+  <div class="scroll" id="odBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATALOG = {"cats": [{"id": "earrings", "zh": "耳環", "en": "Earrings"}, {"id": "clothing", "zh": "服飾", "en": "Clothing"}, {"id": "necklaces", "zh": "項鍊", "en": "Necklaces"}, {"id": "bracelets", "zh": "手鍊", "en": "Bracelets"}, {"id": "rings", "zh": "戒指", "en": "Rings"}, {"id": "hair", "zh": "髮飾", "en": "Hair"}, {"id": "accessories", "zh": "配件", "en": "Accessories"}], "products": [{"code": "E01", "cat": "earrings", "name": "月光珍珠垂墜耳環", "en": "Moonlight Pearl Drop", "desc": "細長的金色垂線吊著一顆圓潤仿珍珠，轉頭時輕輕晃動，上班到約會都適合。", "material": "鈦鋼耳針、鍍金合金、仿珍珠", "price": 690, "stock": 0, "active": true}, {"code": "E02", "cat": "earrings", "name": "細圈極簡耳環", "en": "Fine Gold Hoop", "desc": "2.2 公分的細圈，天天戴也不累，是最好搭的一對。", "material": "鈦鋼鍍金", "price": 490, "stock": 12, "active": true}, {"code": "E03", "cat": "earrings", "name": "酒紅流蘇長耳環", "en": "Burgundy Tassel", "desc": "酒紅色棉線流蘇長約 7.5 公分，配素色上衣就有重點。", "material": "鈦鋼耳針、鍍金合金、棉線", "price": 590, "stock": 5, "active": true}, {"code": "N01", "cat": "necklaces", "name": "細鍊珍珠項鍊", "en": "Petite Pearl Strand", "desc": "一串小顆仿珍珠貼著鎖骨，襯衫、針織都能戴。", "material": "仿珍珠、鈦鋼鍍金扣", "price": 790, "stock": 0, "active": true}, {"code": "N02", "cat": "necklaces", "name": "金幣吊墜項鍊", "en": "Gold Coin Pendant", "desc": "小金幣吊墜帶一點復古感，長度 45 公分落在鎖骨下。", "material": "鈦鋼鍍金", "price": 690, "stock": 8, "active": true}, {"code": "N03", "cat": "necklaces", "name": "鋯石水滴項鍊", "en": "Crystal Teardrop", "desc": "一顆水滴形鋯石，細鍊很低調，適合上班。", "material": "鈦鋼鍍金、鋯石", "price": 890, "stock": 6, "active": true}, {"code": "B01", "cat": "bracelets", "name": "雙層細鍊手鍊", "en": "Double Fine Chain", "desc": "兩條細鍊疊在一起，一條就有疊戴效果。", "material": "鈦鋼鍍金", "price": 490, "stock": 10, "active": true}, {"code": "B02", "cat": "bracelets", "name": "珍珠串手鍊", "en": "Pearl Wrist Strand", "desc": "彈性繩串仿珍珠，好穿脫，送禮也適合。", "material": "仿珍珠、彈性繩", "price": 590, "stock": 0, "active": true}, {"code": "B03", "cat": "bracelets", "name": "鍍金麻花手環", "en": "Twisted Gold Bangle", "desc": "麻花紋開口手環，可微調大小。", "material": "鍍金合金", "price": 690, "stock": 4, "active": true}, {"code": "R01", "cat": "rings", "name": "鋯石細戒", "en": "Solitaire Fine Ring", "desc": "細戒鑲一顆小鋯石，單戴或疊戴都好看。", "material": "鈦鋼鍍金、鋯石", "price": 390, "stock": 15, "active": true}, {"code": "R02", "cat": "rings", "name": "珍珠開口戒", "en": "Pearl Open Ring", "desc": "開口設計可調整尺寸，珍珠讓手看起來更柔和。", "material": "鍍金合金、仿珍珠", "price": 450, "stock": 7, "active": true}, {"code": "R03", "cat": "rings", "name": "寬版亮面戒", "en": "Polished Wide Band", "desc": "寬版亮面，有存在感，適合手指較長的人。", "material": "鈦鋼鍍金", "price": 490, "stock": 3, "active": true}, {"code": "H01", "cat": "hair", "name": "珍珠一字髮夾", "en": "Pearl Hair Pin", "desc": "四顆仿珍珠一字排開，夾在耳上，馬上變精緻。", "material": "鍍金合金、仿珍珠", "price": 290, "stock": 9, "active": true}, {"code": "H02", "cat": "hair", "name": "酒紅緞面髮圈", "en": "Burgundy Satin Scrunchie", "desc": "緞面大腸圈綁在髮髻上，顏色跟流蘇耳環同一色。", "material": "緞面布料", "price": 250, "stock": 20, "active": true}, {"code": "H03", "cat": "hair", "name": "金屬鯊魚夾", "en": "Gold Claw Clip", "desc": "金色金屬鯊魚夾，抓髮髻很穩，3 秒完成盤髮。", "material": "鍍金合金", "price": 350, "stock": 11, "active": true}, {"code": "A01", "cat": "accessories", "name": "山茶花胸針", "en": "Camellia Brooch", "desc": "象牙白山茶花胸針，別在外套或洋裝上。", "material": "鍍金合金、樹脂花瓣", "price": 450, "stock": 0, "active": true}, {"code": "A02", "cat": "accessories", "name": "酒紅點點小方巾", "en": "Burgundy Silk Scarf", "desc": "小方巾在脖子綁一個結，冬天上班很好用。", "material": "聚酯纖維仿絲", "price": 590, "stock": 6, "active": true}, {"code": "A03", "cat": "accessories", "name": "細金扣腰帶", "en": "Slim Buckle Belt", "desc": "細版腰帶配金色方扣，洋裝繫上馬上有腰線。", "material": "PU 皮革、鍍金合金扣", "price": 790, "stock": 5, "active": true}, {"code": "C01", "cat": "clothing", "name": "落肩純棉上衣", "en": "Drop-Shoulder Cotton Tee", "desc": "落肩剪裁、純棉不悶熱，可機洗。", "material": "棉 100%・S–XL", "price": 790, "stock": 14, "active": true}, {"code": "C02", "cat": "clothing", "name": "法式碎花洋裝", "en": "French Floral Dress", "desc": "腰身可調，配珍珠耳環最好看。", "material": "聚酯纖維・F", "price": 1480, "stock": 0, "active": true}, {"code": "C03", "cat": "clothing", "name": "軟糯針織外套", "en": "Soft Knit Cardigan", "desc": "冷氣房必備，不刺癢。", "material": "混紡針織・F", "price": 1280, "stock": 0, "active": true}, {"code": "C04", "cat": "clothing", "name": "亞麻感襯衫", "en": "Linen-Look Shirt", "desc": "免燙，上班直接穿。", "material": "棉麻混紡・S–L", "price": 990, "stock": 9, "active": true}, {"code": "C05", "cat": "clothing", "name": "高腰顯瘦寬褲", "en": "High-Waist Wide Pants", "desc": "鬆緊腰、垂墜感好。", "material": "聚酯纖維・S–XL", "price": 1180, "stock": 0, "active": true}, {"code": "C06", "cat": "clothing", "name": "細肩修身背心", "en": "Slim Cami Top", "desc": "可單穿也可內搭。", "material": "彈性棉・F", "price": 590, "stock": 18, "active": true}]};
+
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const nt = (n) => "NT$" + Math.round(n).toLocaleString("zh-TW");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const CATS = CATALOG.cats;
+const catZh = Object.fromEntries(CATS.map((c) => [c.id, c.zh]));
+const STATUS = ["待付款", "已付款", "已出貨", "已完成", "已取消"];
+const SHIP_FEE = 60, FREE_AT = 999, BUNDLE_N = 3, BUNDLE_OFF = 100;
+const img = (code) => `img/products/${code}.jpg`;
+
+/* ============ 資料層：發布後用雲端資料庫，本機打開用瀏覽器暫存 ============ */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const S = { mode: "local", db: null, canAdmin: true, products: CATALOG.products.map((p) => ({ ...p })), orders: [], ordersReady: false, listeners: new Set() };
+const emit = () => S.listeners.forEach((f) => f());
+function loadLocal() {
+  const saved = LS.get("sg2-products", null);
+  if (saved) S.products = CATALOG.products.map((p) => ({ ...p, ...(saved[p.code] || {}) }));
+  S.orders = LS.get("sg2-orders", []);
+  S.ordersReady = true;
+}
+async function initCloud() {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  const timeout = (ms) => new Promise((r) => setTimeout(() => r(null), ms));
+  let db = null, user = null;
+  try { db = await Promise.race([window.claude.use("db"), timeout(9000)]); } catch {}
+  if (!db) return;
+  try { user = await window.claude.use("user"); } catch {}
+  S.db = db; S.mode = "cloud";
+  try { S.canAdmin = user && typeof user.canEdit === "function" ? !!(await user.canEdit()) : false; } catch { S.canAdmin = false; }
+  // 商品：雲端有資料就以雲端為準，沒有就用預設商品
+  db.collection("products").onSnapshot((snap) => {
+    const cloud = {}; snap.docs.forEach((d) => (cloud[d.id] = d.data()));
+    S.products = CATALOG.products.map((p) => ({ ...p, ...(cloud[p.code] || {}) }));
+    emit();
+  }, () => {});
+  if (S.canAdmin) {
+    S.ordersReady = false;
+    const t = setTimeout(() => { S.ordersReady = true; S.ordersSlow = true; emit(); }, 10000);
+    db.collection("orders").orderBy("createdAt", "desc").onSnapshot((snap) => {
+      clearTimeout(t); S.ordersSlow = false;
+      S.orders = snap.docs.map((d) => ({ ...d.data(), _id: d.id })); S.ordersReady = true; emit();
+    }, () => { clearTimeout(t); S.ordersReady = true; emit(); });
+  }
+  emit();
+}
+const api = {
+  async addOrder(o) {
+    if (S.mode === "cloud") {
+      try { await S.db.collection("orders").doc(o.no).set(o); return "cloud"; } catch (e) { /* 沒有寫入權限時改存本機 */ }
+    }
+    const list = LS.get("sg2-orders", []); list.unshift(o); LS.set("sg2-orders", list);
+    if (S.mode === "local") { S.orders = list; emit(); }
+    return "local";
+  },
+  async updateOrder(no, patch) {
+    if (S.mode === "cloud") return S.db.collection("orders").doc(no).update(patch);
+    S.orders = S.orders.map((o) => (o.no === no ? { ...o, ...patch } : o)); LS.set("sg2-orders", S.orders); emit();
+  },
+  async deleteOrder(no) {
+    if (S.mode === "cloud") return S.db.collection("orders").doc(no).delete();
+    S.orders = S.orders.filter((o) => o.no !== no); LS.set("sg2-orders", S.orders); emit();
+  },
+  async saveProduct(p) {
+    const data = { name: p.name, price: p.price, stock: p.stock, active: p.active };
+    if (S.mode === "cloud") return S.db.collection("products").doc(p.code).set({ ...CATALOG.products.find((x) => x.code === p.code), ...data });
+    const saved = LS.get("sg2-products", {}); saved[p.code] = data; LS.set("sg2-products", saved);
+    S.products = S.products.map((x) => (x.code === p.code ? { ...x, ...data } : x)); emit();
+  },
+};
+
+/* ============ 共用 ============ */
+let tt;
+function toast(m) { const el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2400); }
+function openPanel(el) { closeAll(); el.classList.add("on"); el.setAttribute("aria-hidden", "false"); $("#shade").classList.add("on"); setTimeout(() => (el.querySelector("[data-close], .x") || el).focus(), 50); }
+function closeAll() { document.querySelectorAll(".drawer.on,.modal.on").forEach((el) => { el.classList.remove("on"); el.setAttribute("aria-hidden", "true"); }); $("#shade").classList.remove("on"); }
+$("#shade").addEventListener("click", closeAll);
+document.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeAll(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch { toast("無法自動複製，請手動選取文字複製"); } }
+const fmtDate = (t) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const stIdx = (s) => Math.max(0, STATUS.indexOf(s));
+function calc(lines) {
+  const n = lines.reduce((a, l) => a + l.qty, 0);
+  const sub = lines.reduce((a, l) => a + l.price * l.qty, 0);
+  const disc = n >= BUNDLE_N ? BUNDLE_OFF : 0;
+  const ship = n === 0 ? 0 : sub - disc >= FREE_AT ? 0 : SHIP_FEE;
+  return { n, sub, disc, ship, total: sub - disc + ship };
+}
+function orderMessage(o) {
+  return `【MILOVE 蜜倩 訂單 ${o.no}】\n` + o.items.map((i) => `・${i.code} ${i.name} × ${i.qty}　${nt(i.price * i.qty)}`).join("\n") +
+    (o.discount ? `\n買 3 件折扣 −${nt(o.discount)}` : "") + `\n運費 ${o.shipFee ? nt(o.shipFee) : "免運"}\n合計 ${nt(o.total)}\n` +
+    `收件人：${o.name}\n手機：${o.phone}\n取貨：${o.ship} ${o.store}` + (o.note ? `\n備註：${o.note}` : "");
+}
+
+
+/* ============ 商店 ============ */
+const st = { cat: "all", q: "", sort: "new", cart: LS.get("sg2-cart", {}), step: "cart", lastOrder: null };
+const visible = () => S.products.filter((p) => p.active !== false);
+function drawCatsUI() {
+  const vs = visible();
+  const count = (id) => vs.filter((p) => p.cat === id).length;
+  $("#chips").innerHTML = [{ id: "all", zh: "全部" }, ...CATS].map((c) => `<button class="chip" aria-pressed="${st.cat === c.id}" data-cat="${c.id}">${c.zh}<span class="c">${c.id === "all" ? vs.length : count(c.id)}</span></button>`).join("");
+}
+function drawGrid() {
+  const order = (p) => (p.cat === "earrings" ? 0 : 1);
+  const list = visible().filter((p) => st.cat === "all" || p.cat === st.cat).sort((a, b) => order(a) - order(b));
+  $("#grid").innerHTML = list.length ? list.map((p) => `
+    <article class="card">
+      <button class="ph" data-open="${p.code}" aria-label="查看 ${esc(p.name)}"><img src="${img(p.code)}" alt="${esc(p.name)}" loading="lazy">
+        <span class="badge">${p.stock > 0 ? "現貨" : "預購"}</span></button>
+      <h3>${esc(p.name)}</h3>
+      <div class="price num">${nt(p.price)}</div><button class="add" data-add="${p.code}">加入購物袋</button>
+    </article>`).join("") : `<p class="empty">這個分類還沒有商品。</p>`;
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-cat]"); if (c) { st.cat = c.dataset.cat; drawCatsUI(); drawGrid(); }
+  const a = e.target.closest("[data-add]"); if (a) addToCart(a.dataset.add);
+  const o = e.target.closest("[data-open]"); if (o) openProduct(o.dataset.open);
+});
+
+function openProduct(code) {
+  const p = S.products.find((x) => x.code === code);
+  $("#pModal").innerHTML = `<div class="pic"><img src="${img(p.code)}" alt="${esc(p.name)}"></div>
+    <div class="info"><button class="x" data-close aria-label="關閉">×</button>
+      <div class="eyebrow">${p.code} · ${catZh[p.cat]}</div><h2 id="pmName">${esc(p.name)}</h2><div class="muted" style="font-style:italic">${esc(p.en)}</div>
+      <div class="price num">${nt(p.price)}</div>
+      <p class="muted" style="margin:0">${esc(p.desc)}</p>
+      <dl><dt>材質規格</dt><dd>${esc(p.material)}</dd><dt>出貨</dt><dd>${p.stock > 0 ? `現貨，付款後 1–3 天出貨` : "預購，約 10–14 天到貨"}</dd><dt>優惠</dt><dd>滿 NT$999 免運・買 3 件折 NT$100</dd></dl>
+      <button class="pill sm full" data-add="${p.code}">加入購物袋</button></div>`;
+  openPanel($("#pModal"));
+}
+function cartLines() { return Object.entries(st.cart).map(([code, qty]) => { const p = S.products.find((x) => x.code === code); return p ? { code, qty, name: p.name, price: p.price, cat: p.cat } : null; }).filter(Boolean); }
+function addToCart(code) { st.cart[code] = (st.cart[code] || 0) + 1; LS.set("sg2-cart", st.cart); drawCart(); toast("已加入購物袋"); if ($("#pModal").classList.contains("on")) closeAll(); }
+function drawCart() {
+  const lines = cartLines(); const t = calc(lines);
+  $("#count").textContent = t.n;
+  const body = $("#cartBody"), sum = $("#cartSum");
+  if (st.step === "done") {
+    const o = st.lastOrder;
+    $("#cartTitle").textContent = "訂單已送出";
+    body.innerHTML = `<div class="okbox"><div class="ic">✓</div><h3>訂單編號 ${o.no}</h3><p class="muted">最後一步：按下面的按鈕複製訂單，貼到蜜倩 LINE 官方帳號，客服確認庫存後會傳付款資訊給妳。</p>
+      <div class="order-text">${esc(orderMessage(o))}</div>
+      ${o._saved === "local" ? `<p class="muted" style="font-size:13px">訂單先存在這台裝置；貼到 LINE 後我們就會收到。</p>` : ""}</div>`;
+    sum.innerHTML = `<button class="pill sm full" id="copyOrder">複製訂單，貼到 LINE</button><button class="ghost full" data-close style="margin-top:10px">繼續逛逛</button>`;
+    $("#copyOrder").onclick = () => copyText(orderMessage(o), "已複製，打開 LINE 貼給我們");
+    return;
+  }
+  if (!lines.length) { $("#cartTitle").textContent = "購物袋"; body.innerHTML = `<div class="okbox"><p class="muted">購物袋是空的，先去挑一對喜歡的耳環吧。</p><a class="ghost" href="#products" data-close>逛全部商品</a></div>`; sum.innerHTML = ""; return; }
+  const left = FREE_AT - (t.sub - t.disc);
+  const summary = `<div class="r m"><span>小計</span><span class="num">${nt(t.sub)}</span></div>${t.disc ? `<div class="r m"><span>買 ${BUNDLE_N} 件折扣</span><span class="num">−${nt(t.disc)}</span></div>` : ""}<div class="r m"><span>超商運費</span><span class="num">${t.ship ? nt(t.ship) : "免運"}</span></div><div class="r t"><span>合計</span><span class="num">${nt(t.total)}</span></div>`;
+  if (st.step === "cart") {
+    $("#cartTitle").textContent = `購物袋（${t.n}）`;
+    body.innerHTML = lines.map((l) => `<div class="line-item"><img src="${img(l.code)}" alt=""><div><div class="n">${esc(l.name)}</div><small>${l.code} · ${nt(l.price)}</small><div><span class="qty"><button data-dec="${l.code}" aria-label="減少">−</button><span class="num">${l.qty}</span><button data-inc="${l.code}" aria-label="增加">＋</button></span></div></div><b class="num">${nt(l.price * l.qty)}</b></div>`).join("") +
+      `<div class="free">${left > 0 ? `再買 <b class="num">${nt(left)}</b> 就免運` : "已達免運門檻 🎉"}${t.n < BUNDLE_N ? `・再 ${BUNDLE_N - t.n} 件現折 NT$100` : ""}<div class="bar"><i style="width:${Math.min(100, ((t.sub - t.disc) / FREE_AT) * 100)}%"></i></div></div>`;
+    sum.innerHTML = summary + `<button class="pill sm full" id="toCheckout">下一步：填取貨資料</button>`;
+    $("#toCheckout").onclick = () => { st.step = "form"; drawCart(); };
+  } else {
+    const f = LS.get("sg2-form", { name: "", phone: "", ship: "7-11 取貨", store: "", note: "" });
+    $("#cartTitle").textContent = "取貨資料";
+    body.innerHTML = `<form id="coForm" novalidate style="padding-top:14px">
+      <div class="field"><label for="fName">收件人姓名</label><input id="fName" autocomplete="name" value="${esc(f.name)}" required><span class="err" id="eName"></span></div>
+      <div class="field"><label for="fPhone">手機號碼</label><input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="0912345678" value="${esc(f.phone)}" required><span class="err" id="ePhone"></span></div>
+      <div class="two"><div class="field"><label for="fShip">取貨方式</label><select id="fShip"><option>7-11 取貨</option><option>全家取貨</option></select></div>
+      <div class="field"><label for="fStore">取貨門市</label><input id="fStore" placeholder="例如：岡山中山門市" value="${esc(f.store)}" required><span class="err" id="eStore"></span></div></div>
+      <div class="field"><label for="fNote">備註（選填）</label><textarea id="fNote" rows="2" placeholder="例如：要送禮，幫我附卡片">${esc(f.note)}</textarea></div>
+      <p class="muted" style="font-size:13px;margin:0">送出後會得到訂單編號，再貼到 LINE 確認付款，不會直接扣款。</p></form>`;
+    $("#fShip").value = f.ship;
+    sum.innerHTML = summary + `<div style="display:flex;gap:10px;margin-top:14px"><button class="ghost" id="back">上一步</button><button class="pill sm" style="flex:1;justify-content:center" id="submitOrder">送出訂單</button></div>`;
+    $("#back").onclick = () => { st.step = "cart"; drawCart(); };
+    $("#submitOrder").onclick = submitOrder;
+  }
+}
+$("#cartBody").addEventListener("click", (e) => {
+  const i = e.target.dataset.inc, d = e.target.dataset.dec;
+  if (i) st.cart[i]++;
+  else if (d) { st.cart[d]--; if (st.cart[d] <= 0) delete st.cart[d]; }
+  else return;
+  LS.set("sg2-cart", st.cart); drawCart();
+});
+async function submitOrder() {
+  const f = { name: $("#fName").value.trim(), phone: $("#fPhone").value.replace(/[\s-]/g, ""), ship: $("#fShip").value, store: $("#fStore").value.trim(), note: $("#fNote").value.trim() };
+  $("#eName").textContent = f.name ? "" : "請填收件人姓名";
+  $("#ePhone").textContent = /^09\d{8}$/.test(f.phone) ? "" : "請填 09 開頭的 10 碼手機號碼";
+  $("#eStore").textContent = f.store ? "" : "請填取貨門市";
+  if (!f.name || !/^09\d{8}$/.test(f.phone) || !f.store) return;
+  LS.set("sg2-form", f);
+  const lines = cartLines(); const t = calc(lines);
+  const o = { no: "MV" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + Math.random().toString(36).slice(2, 5).toUpperCase(),
+    createdAt: Date.now(), ...f, items: lines, subtotal: t.sub, discount: t.disc, shipFee: t.ship, total: t.total, status: "待付款" };
+  $("#submitOrder").disabled = true; $("#submitOrder").textContent = "送出中…";
+  o._saved = await api.addOrder({ ...o });
+  st.lastOrder = o; st.cart = {}; LS.set("sg2-cart", {}); st.step = "done"; drawCart();
+}
+$("#openCart").addEventListener("click", () => { if (st.step === "done") st.step = "cart"; drawCart(); openPanel($("#cart")); });
+
+/* ============ 後台 ============ */
+const ICON = {
+  dash: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
+  orders: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  customers: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
+  products: '<svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg>',
+  store: '<svg viewBox="0 0 24 24"><path d="M4 10l1.5-6h13L20 10"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+};
+const A = { view: "dash", stFilter: "全部", q: "", range: 14, dirty: {}, confirmDel: null, openNo: null };
+function route() {
+  const isAdmin = location.hash === "#admin";
+  $("#store").hidden = isAdmin; $("#adminRoot").hidden = !isAdmin;
+  closeAll();
+  if (isAdmin) { window.scrollTo(0, 0); drawAdmin(); }
+}
+addEventListener("hashchange", route);
+
+function drawAdmin() {
+  const root = $("#adminRoot");
+  if (S.mode === "cloud" && !S.canAdmin) {
+    root.innerHTML = `<div class="gate"><div class="panel"><h2 style="justify-content:center">後台只有店主能看</h2><p class="muted">這裡有客人的姓名和電話，只開放給店主與編輯者。</p><a class="abtn pri" href="#top">回到商店</a></div></div>`; return;
+  }
+  const pending = S.orders.filter((o) => o.status === "待付款" || o.status === "已付款").length;
+  const nav = [["dash", "總覽"], ["orders", "訂單紀錄"], ["customers", "客戶名單"], ["products", "商品管理"]];
+  if (!$("#adm-shell")) {
+    root.innerHTML = `<div id="admin"><aside class="side" id="adm-shell">
+      <a class="logo" href="#top"><b class="wm">MIL<svg class="paw-o" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="#2b7d86"><ellipse cx="20" cy="24.5" rx="6" ry="5"/><ellipse cx="12.8" cy="17.4" rx="2.4" ry="3.1"/><ellipse cx="17.4" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="22.6" cy="13.2" rx="2.4" ry="3.1"/><ellipse cx="27.2" cy="17.4" rx="2.4" ry="3.1"/></g></svg>VE</b><span>店主後台</span></a>
+      <div id="admNav"></div>
+      <a class="nav-a" href="#top">${ICON.store}回到商店</a>
+      <div class="mode" id="admMode"></div></aside><main class="amain" id="admMain"></main></div>`;
+    $("#admNav").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { A.view = b.dataset.view; drawAdmin(); } });
+    $("#admMain").addEventListener("click", adminClick);
+    $("#admMain").addEventListener("input", adminInput);
+    $("#admMain").addEventListener("change", adminInput);
+  }
+  $("#admNav").innerHTML = nav.map(([v, l]) => `<button class="nav-a" data-view="${v}" ${A.view === v ? 'aria-current="page"' : ""}>${ICON[v]}${l}${v === "orders" && pending ? `<span class="cnt">${pending}</span>` : ""}</button>`).join("");
+  $("#admMode").innerHTML = S.mode === "cloud"
+    ? `<b style="--live:#3ccf7f">雲端同步中</b>訂單與商品存在雲端，換裝置登入也看得到。`
+    : `<b>本機模式</b>資料只存在這個瀏覽器。發布成網頁後會自動改用雲端。`;
+  $("#admMode").style.setProperty("--live", S.mode === "cloud" ? "#3ccf7f" : "#9fb0c6");
+  const m = $("#admMain");
+  if (!S.ordersReady && A.view !== "products") { m.innerHTML = `<div class="aempty"><h3>正在讀取訂單…</h3></div>`; return; }
+  ({ dash: viewDash, orders: viewOrders, customers: viewCustomers, products: viewProducts })[A.view](m);
+}
+const realOrders = () => S.orders;
+const hasDemo = () => S.orders.some((o) => o.demo);
+function emptyAdmin(title) {
+  return `<div class="panel aempty"><h3>${title}</h3><p>客人從商店送出訂單後，就會出現在這裡。<br>想先看看後台長什麼樣子，可以載入一組範例訂單（會標「範例」，之後可一鍵清除）。</p>
+    <div class="acts"><button class="abtn pri" data-act="seed">載入範例訂單</button><a class="abtn" href="#top">去商店下一筆試試</a></div></div>`;
+}
+function topbar(title, sub, acts = "") { return `<div class="atop"><div><h1>${title}</h1><p>${sub}</p></div><div class="acts">${acts}</div></div>`; }
+function demoActs() { return hasDemo() ? `<button class="abtn dan" data-act="clearDemo">清除範例訂單</button>` : `<button class="abtn" data-act="seed">載入範例訂單</button>`; }
+
+function viewDash(m) {
+  const os = realOrders();
+  if (!os.length) { m.innerHTML = topbar("總覽", "營業狀況一眼看完") + emptyAdmin("還沒有訂單"); return; }
+  const now = Date.now(), DAY = 864e5, since = now - A.range * DAY;
+  const inRange = os.filter((o) => o.createdAt >= since && o.status !== "已取消");
+  const rev = inRange.reduce((a, o) => a + o.total, 0);
+  const units = inRange.reduce((a, o) => a + o.items.reduce((b, i) => b + i.qty, 0), 0);
+  const toShip = os.filter((o) => o.status === "已付款").length;
+  const toPay = os.filter((o) => o.status === "待付款").length;
+  // 每日營業額
+  const days = [...Array(A.range)].map((_, i) => { const d = new Date(now - (A.range - 1 - i) * DAY); d.setHours(0, 0, 0, 0); return { t: d.getTime(), label: `${d.getMonth() + 1}/${d.getDate()}`, v: 0 }; });
+  inRange.forEach((o) => { const d = new Date(o.createdAt); d.setHours(0, 0, 0, 0); const x = days.find((k) => k.t === d.getTime()); if (x) x.v += o.total; });
+  // 分類與熱銷
+  const byCat = {}, byProd = {};
+  inRange.forEach((o) => o.items.forEach((i) => { byCat[i.cat] = (byCat[i.cat] || 0) + i.price * i.qty; byProd[i.code] = byProd[i.code] || { code: i.code, name: i.name, qty: 0, amt: 0 }; byProd[i.code].qty += i.qty; byProd[i.code].amt += i.price * i.qty; }));
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]); const catMax = cats[0]?.[1] || 1; const catSum = cats.reduce((a, c) => a + c[1], 0) || 1;
+  const tops = Object.values(byProd).sort((a, b) => b.qty - a.qty || b.amt - a.amt).slice(0, 5);
+  const stCount = STATUS.map((s) => os.filter((o) => o.status === s).length);
+  m.innerHTML = topbar("總覽", `近 ${A.range} 天的營業狀況（不含已取消訂單）`, `
+      <select class="abtn" data-act="range" aria-label="統計區間"><option value="7" ${A.range === 7 ? "selected" : ""}>近 7 天</option><option value="14" ${A.range === 14 ? "selected" : ""}>近 14 天</option><option value="30" ${A.range === 30 ? "selected" : ""}>近 30 天</option></select>${demoActs()}`) + `
+    <div class="kpis">
+      <div class="kpi"><div class="l">營業額</div><div class="v num">${nt(rev)}</div><div class="s">${inRange.length} 筆訂單</div></div>
+      <div class="kpi"><div class="l">客單價</div><div class="v num">${nt(inRange.length ? rev / inRange.length : 0)}</div><div class="s">平均每筆訂單</div></div>
+      <div class="kpi"><div class="l">賣出件數</div><div class="v num">${units}<small>件</small></div><div class="s">平均每單 ${inRange.length ? (units / inRange.length).toFixed(1) : 0} 件</div></div>
+      <div class="kpi"><div class="l">待處理</div><div class="v num">${toPay + toShip}<small>筆</small></div><div class="s">待付款 ${toPay}・待出貨 ${toShip}</div></div>
+    </div>
+    <div class="dash">
+      <div class="panel chart"><h2>每日營業額 <small>單位：新台幣</small></h2>${barChart(days)}</div>
+      <div class="panel"><h2>分類營業額 <small>佔比</small></h2><div class="hb">${cats.map(([c, v]) => `<div class="row"><span>${catZh[c] || c}</span><div class="tr"><i style="width:${(v / catMax) * 100}%"></i></div><span class="val num">${Math.round((v / catSum) * 100)}%・${nt(v)}</span></div>`).join("") || '<p class="muted">這段期間沒有銷售</p>'}</div></div>
+      <div class="panel"><h2>熱銷前 5 名 <small>依件數</small></h2><div class="toplist">${tops.map((p, i) => `<div class="it"><span class="rk">${i + 1}</span><img src="${img(p.code)}" alt=""><div><div class="nm">${esc(p.name)}</div><small>${p.code}</small></div><b class="num">${p.qty} 件<br><small>${nt(p.amt)}</small></b></div>`).join("") || '<p class="muted">這段期間沒有銷售</p>'}</div></div>
+      <div class="panel"><h2>訂單狀態 <small>全部訂單</small></h2><div class="stpills">${STATUS.map((s, i) => `<button class="stp" data-gost="${s}"><b class="num">${stCount[i]}</b><span class="st s${i}">${s}</span></button>`).join("")}</div>
+        <h2 style="margin-top:20px">最新訂單</h2>${miniOrders(os.slice(0, 4))}</div>
+    </div>`;
+}
+function barChart(days) {
+  const W = 640, H = 300, P = { l: 52, r: 10, t: 14, b: 30 };
+  const max = Math.max(1000, ...days.map((d) => d.v)); const nice = Math.ceil(max / 1000) * 1000;
+  const bw = (W - P.l - P.r) / days.length;
+  const y = (v) => P.t + (H - P.t - P.b) * (1 - v / nice);
+  const grid = [0, .25, .5, .75, 1].map((k) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(nice * k)}" y2="${y(nice * k)}" stroke="#eef1f5"/><text x="${P.l - 8}" y="${y(nice * k) + 4}" text-anchor="end">${(nice * k / 1000).toFixed(nice >= 4000 ? 0 : 1)}k</text>`).join("");
+  const every = days.length > 14 ? 5 : days.length > 7 ? 2 : 1;
+  const bars = days.map((d, i) => { const x = P.l + i * bw + bw * .18, h = (H - P.t - P.b) * (d.v / nice); const last = i === days.length - 1;
+    return `<rect x="${x}" y="${y(d.v)}" width="${bw * .64}" height="${Math.max(h, d.v ? 2 : 0)}" rx="3" fill="${last ? "#8fd3d6" : "#0f3a4f"}"><title>${d.label} ${nt(d.v)}</title></rect>${(i % every === 0 || last) ? `<text x="${x + bw * .32}" y="${H - 10}" text-anchor="middle">${d.label}</text>` : ""}`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每日營業額長條圖">${grid}${bars}</svg>`;
+}
+function miniOrders(list) {
+  return `<div class="toplist">${list.map((o) => `<div class="it" style="grid-template-columns:1fr auto auto;cursor:pointer" data-order="${o.no}"><div><div class="nm">${esc(o.name)}${o.demo ? '<span class="demo-tag">範例</span>' : ""}</div><small>${o.no}・${fmtDate(o.createdAt)}</small></div><b class="num">${nt(o.total)}</b><span class="st s${stIdx(o.status)}">${o.status}</span></div>`).join("")}</div>`;
+}
+function viewOrders(m) {
+  const os = realOrders();
+  if (!os.length) { m.innerHTML = topbar("訂單紀錄", "所有客人送出的訂單") + emptyAdmin("還沒有訂單"); return; }
+  const q = A.q.trim().toLowerCase();
+  const list = os.filter((o) => (A.stFilter === "全部" || o.status === A.stFilter) && (!q || (o.no + o.name + o.phone + o.store).toLowerCase().includes(q)));
+  m.innerHTML = topbar("訂單紀錄", `共 ${os.length} 筆，點一列看明細、改狀態`, `<button class="abtn" data-act="csv">複製成 Excel 格式</button>${demoActs()}`) + `
+    <div class="filters"><div class="chips">${["全部", ...STATUS].map((s) => `<button class="chip" aria-pressed="${A.stFilter === s}" data-stf="${s}">${s}<span class="c">${s === "全部" ? os.length : os.filter((o) => o.status === s).length}</span></button>`).join("")}</div>
+      <label><span class="sr">搜尋訂單</span><input id="oq" type="search" placeholder="搜尋單號、姓名、電話、門市" value="${esc(A.q)}"></label></div>
+    <div class="tbl-wrap"><table><thead><tr><th>單號</th><th>下單時間</th><th>客人</th><th>取貨</th><th class="r">件數</th><th class="r">金額</th><th>狀態</th></tr></thead><tbody>
+    ${list.map((o) => `<tr class="click" data-order="${o.no}" tabindex="0"><td><b>${o.no}</b>${o.demo ? '<span class="demo-tag">範例</span>' : ""}</td><td>${fmtDate(o.createdAt)}</td><td>${esc(o.name)}<div class="sub">${esc(o.phone)}</div></td><td>${esc(o.ship)}<div class="sub">${esc(o.store)}</div></td><td class="r num">${o.items.reduce((a, i) => a + i.qty, 0)}</td><td class="r num"><b>${nt(o.total)}</b></td><td><span class="st s${stIdx(o.status)}">${o.status}</span></td></tr>`).join("") || `<tr><td colspan="7" class="aempty">沒有符合的訂單</td></tr>`}
+    </tbody></table></div>`;
+  const oq = $("#oq"); if (A._focusQ) { oq.focus(); oq.setSelectionRange(oq.value.length, oq.value.length); A._focusQ = false; }
+}
+function viewCustomers(m) {
+  const os = realOrders();
+  if (!os.length) { m.innerHTML = topbar("客戶名單", "依手機號碼合併的客人資料") + emptyAdmin("還沒有客人"); return; }
+  const map = {};
+  os.forEach((o) => { const k = o.phone; const c = (map[k] = map[k] || { name: o.name, phone: o.phone, n: 0, amt: 0, last: 0, store: o.store, demo: o.demo });
+    c.n++; if (o.status !== "已取消") c.amt += o.total; if (o.createdAt > c.last) { c.last = o.createdAt; c.name = o.name; c.store = o.store; } });
+  const list = Object.values(map).sort((a, b) => b.amt - a.amt);
+  m.innerHTML = topbar("客戶名單", `共 ${list.length} 位客人，依累積消費排序`, `<button class="abtn" data-act="csvC">複製成 Excel 格式</button>`) + `
+    <div class="tbl-wrap"><table><thead><tr><th>客人</th><th>手機</th><th>常用門市</th><th class="r">訂單數</th><th class="r">累積消費</th><th>最近下單</th><th>標籤</th></tr></thead><tbody>
+    ${list.map((c) => `<tr><td><b>${esc(c.name)}</b>${c.demo ? '<span class="demo-tag">範例</span>' : ""}</td><td>${esc(c.phone)}</td><td>${esc(c.store)}</td><td class="r num">${c.n}</td><td class="r num"><b>${nt(c.amt)}</b></td><td>${fmtDate(c.last)}</td><td>${c.n >= 2 ? '<span class="st s3">回購客</span>' : '<span class="st s4">新客</span>'}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  A._custCsv = ["姓名\t手機\t常用門市\t訂單數\t累積消費\t最近下單", ...list.map((c) => [c.name, c.phone, c.store, c.n, c.amt, new Date(c.last).toLocaleString("zh-TW")].join("\t"))].join("\n");
+}
+function viewProducts(m) {
+  const dirtyN = Object.keys(A.dirty).length;
+  m.innerHTML = topbar("商品管理", "直接修改名稱、售價、庫存；庫存 0 會在商店顯示「預購」", `<button class="abtn pri" data-act="saveAll" ${dirtyN ? "" : "disabled"}>儲存變更${dirtyN ? `（${dirtyN}）` : ""}</button>`) + `
+    <div class="tbl-wrap ptbl"><table><thead><tr><th></th><th>編號</th><th>商品名稱</th><th>分類</th><th class="r">售價</th><th class="r">庫存</th><th>狀態</th><th>上架</th></tr></thead><tbody>
+    ${S.products.map((p0) => { const p = { ...p0, ...(A.dirty[p0.code] || {}) };
+      return `<tr class="${A.dirty[p.code] ? "dirty" : ""}" data-code="${p.code}"><td><img src="${img(p.code)}" alt=""></td><td><b>${p.code}</b></td>
+      <td><label class="sr" for="n-${p.code}">名稱</label><input type="text" id="n-${p.code}" data-f="name" value="${esc(p.name)}"></td><td>${catZh[p.cat]}</td>
+      <td class="r w-price"><label class="sr" for="p-${p.code}">售價</label><input type="number" min="0" step="10" id="p-${p.code}" data-f="price" value="${p.price}" style="text-align:right"></td>
+      <td class="r w-stock"><label class="sr" for="s-${p.code}">庫存</label><input type="number" min="0" id="s-${p.code}" data-f="stock" value="${p.stock}" style="text-align:right"></td>
+      <td>${p.stock > 0 ? '<span class="st s3">現貨</span>' : '<span class="st s0">預購</span>'}</td>
+      <td><label class="switch"><input type="checkbox" data-f="active" ${p.active !== false ? "checked" : ""} aria-label="${esc(p.name)} 上架"><span></span></label></td></tr>`; }).join("")}
+    </tbody></table></div>`;
+}
+function adminInput(e) {
+  if (e.target.id === "oq") { A.q = e.target.value; A._focusQ = true; viewOrders($("#admMain")); return; }
+  if (e.target.dataset.act === "range" && e.type === "change") { A.range = +e.target.value; drawAdmin(); return; }
+  const f = e.target.dataset.f; if (!f) return;
+  const tr = e.target.closest("tr"); const code = tr.dataset.code; const base = S.products.find((p) => p.code === code);
+  let v = f === "active" ? e.target.checked : e.target.value;
+  if (f === "price" || f === "stock") v = Math.max(0, Math.round(+v || 0));
+  const d = { ...(A.dirty[code] || {}), [f]: v };
+  Object.keys(d).forEach((k) => { if (d[k] === base[k] || (k === "active" && d[k] === (base.active !== false))) delete d[k]; });
+  if (Object.keys(d).length) A.dirty[code] = d; else delete A.dirty[code];
+  tr.classList.toggle("dirty", !!A.dirty[code]);
+  if (f === "stock") tr.children[6].innerHTML = v > 0 ? '<span class="st s3">現貨</span>' : '<span class="st s0">預購</span>';
+  const n = Object.keys(A.dirty).length; const b = $("[data-act=saveAll]");
+  b.disabled = !n; b.textContent = n ? `儲存變更（${n}）` : "儲存變更";
+}
+async function adminClick(e) {
+  const t = e.target.closest("[data-act],[data-stf],[data-order],[data-gost]"); if (!t) return;
+  if (t.dataset.stf) { A.stFilter = t.dataset.stf; viewOrders($("#admMain")); return; }
+  if (t.dataset.gost) { A.stFilter = t.dataset.gost; A.view = "orders"; drawAdmin(); return; }
+  if (t.dataset.order) { openOrder(t.dataset.order); return; }
+  const act = t.dataset.act;
+  if (act === "seed") { t.disabled = true; t.textContent = "載入中…"; await seedDemo(); toast("已載入範例訂單"); }
+  if (act === "clearDemo") { const ds = S.orders.filter((o) => o.demo); for (const o of ds) await api.deleteOrder(o._id || o.no); toast(`已清除 ${ds.length} 筆範例訂單`); }
+  if (act === "csv") { const rows = ["單號\t下單時間\t姓名\t手機\t取貨方式\t門市\t品項\t金額\t狀態", ...S.orders.map((o) => [o.no, new Date(o.createdAt).toLocaleString("zh-TW"), o.name, o.phone, o.ship, o.store, o.items.map((i) => `${i.name}×${i.qty}`).join("、"), o.total, o.status].join("\t"))]; copyText(rows.join("\n"), "已複製，貼到 Excel 或 Google 試算表即可"); }
+  if (act === "csvC") copyText(A._custCsv, "已複製，貼到 Excel 或 Google 試算表即可");
+  if (act === "saveAll") {
+    t.disabled = true; t.textContent = "儲存中…";
+    try { for (const [code, d] of Object.entries(A.dirty)) { const p = { ...S.products.find((x) => x.code === code), ...d }; await api.saveProduct(p); delete A.dirty[code]; } toast("商品已儲存，商店同步更新"); }
+    catch { toast("儲存失敗，請確認你有編輯權限後再試一次"); }
+    drawAdmin();
+  }
+}
+function openOrder(no) {
+  const o = S.orders.find((x) => x.no === no); if (!o) return;
+  A.openNo = no; A.confirmDel = null;
+  drawOrder(o); openPanel($("#oDrawer"));
+}
+function drawOrder(o) {
+  $("#odTitle").textContent = `訂單 ${o.no}`;
+  $("#odBody").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="st s${stIdx(o.status)}">${o.status}</span><span class="muted" style="font-size:14px">${new Date(o.createdAt).toLocaleString("zh-TW")}</span></div>
+    <dl class="kv"><dt>收件人</dt><dd><b>${esc(o.name)}</b>${o.demo ? '<span class="demo-tag">範例</span>' : ""}</dd><dt>手機</dt><dd>${esc(o.phone)}</dd><dt>取貨</dt><dd>${esc(o.ship)}・${esc(o.store)}</dd>${o.note ? `<dt>備註</dt><dd>${esc(o.note)}</dd>` : ""}</dl>
+    ${o.items.map((i) => `<div class="line-item"><img src="${img(i.code)}" alt=""><div><div class="n">${esc(i.name)}</div><small>${i.code} · ${nt(i.price)} × ${i.qty}</small></div><b class="num">${nt(i.price * i.qty)}</b></div>`).join("")}
+    <div style="margin-top:12px"><div class="r m"><span>小計</span><span class="num">${nt(o.subtotal ?? o.total)}</span></div>${o.discount ? `<div class="r m"><span>折扣</span><span class="num">−${nt(o.discount)}</span></div>` : ""}<div class="r m"><span>運費</span><span class="num">${o.shipFee ? nt(o.shipFee) : "免運"}</span></div><div class="r t"><span>合計</span><span class="num">${nt(o.total)}</span></div></div>
+    <div class="field" style="margin-top:18px"><label for="odSt">更改訂單狀態</label><select id="odSt">${STATUS.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="abtn" id="odCopy">複製訂單內容</button><button class="abtn dan" id="odDel">刪除訂單</button></div>
+    ${A.confirmDel === o.no ? `<div class="confirm">確定要刪除 <b>${o.no}</b> 嗎？刪除後無法復原。<div style="display:flex;gap:8px;margin-top:10px"><button class="abtn" id="odNo">取消</button><button class="abtn dan" id="odYes">確定刪除</button></div></div>` : ""}`;
+  $("#odSt").onchange = async (e) => { try { await api.updateOrder(o._id || o.no, { status: e.target.value }); toast(`已改成「${e.target.value}」`); } catch { toast("更新失敗，請再試一次"); } };
+  $("#odCopy").onclick = () => copyText(orderMessage(o), "已複製訂單內容");
+  $("#odDel").onclick = () => { A.confirmDel = o.no; drawOrder(o); };
+  if ($("#odNo")) $("#odNo").onclick = () => { A.confirmDel = null; drawOrder(o); };
+  if ($("#odYes")) $("#odYes").onclick = async () => { await api.deleteOrder(o._id || o.no); closeAll(); toast("訂單已刪除"); };
+}
+async function seedDemo() {
+  const names = ["王小姐", "陳怡君", "林佩珊", "張雅婷", "李宜蓁", "黃詩涵", "吳佳穎", "劉思妤", "蔡欣怡", "楊心瑜", "許靜宜", "鄭雅雯"];
+  const stores = ["岡山中山門市", "楠梓高大門市", "橋頭站前門市", "左營新光門市", "鳳山青年門市", "三民建工門市"];
+  const ps = CATALOG.products; let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  for (let k = 0; k < 22; k++) {
+    const nItems = 1 + Math.floor(rnd() * 3); const items = [];
+    for (let j = 0; j < nItems; j++) { const p = ps[Math.floor(rnd() * ps.length)]; const ex = items.find((i) => i.code === p.code); ex ? ex.qty++ : items.push({ code: p.code, name: p.name, price: p.price, qty: 1, cat: p.cat }); }
+    const t = calc(items); const who = Math.floor(rnd() * names.length);
+    const age = Math.floor(rnd() * 20 * 864e5);
+    const status = age < 2 * 864e5 ? STATUS[Math.floor(rnd() * 2)] : age < 5 * 864e5 ? STATUS[1 + Math.floor(rnd() * 2)] : rnd() < .9 ? "已完成" : "已取消";
+    const o = { no: "DEMO" + String(1001 + k), createdAt: Date.now() - age, name: names[who], phone: "09" + String(10000000 + who * 7654321 % 89999999).padStart(8, "0"), ship: rnd() < .6 ? "7-11 取貨" : "全家取貨", store: stores[who % stores.length], note: "", items, subtotal: t.sub, discount: t.disc, shipFee: t.ship, total: t.total, status, demo: true };
+    if (S.mode === "cloud") await S.db.collection("orders").doc(o.no).set(o);
+    else { S.orders.push(o); }
+  }
+  if (S.mode === "local") { S.orders.sort((a, b) => b.createdAt - a.createdAt); LS.set("sg2-orders", S.orders); emit(); }
+}
+
+
+/* ============ 啟動 ============ */
+S.listeners.add(() => {
+  drawCatsUI(); drawGrid(); drawCart();
+  if (location.hash === "#admin") { drawAdmin(); const o = A.openNo && S.orders.find((x) => x.no === A.openNo); if (o && $("#oDrawer").classList.contains("on") && A.confirmDel !== o.no) drawOrder(o); }
+});
+loadLocal(); emit(); route();
+initCloud();
+})();
+</script>
+</body>
+</html>
