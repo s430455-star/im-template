@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思路 AI 數學家教</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool for 13-year-olds, calm and trustworthy for parents
+   IDEA a graph-paper exercise book with a highlighter: grid ground, yellow marks what matters
+   PICTURE the chapter route map (stations with progress rings) on a cobalt band; in each tool the working thing itself
+   COLOUR white ground, ink #101418, cobalt #2448d8 dominant, highlighter yellow accent, green/red only for right/wrong
+   TYPE Outfit for figures + Noto Sans TC for everything else
+   LAYOUT top bar nav on laptop, bottom tab bar on phone; cards on a 12-col-ish grid that stacks below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#101418,#e8ecf4);--mut:light-dark(#5a6372,#9ba6b9);
+--line:light-dark(#e2e6ee,#252f45);--card:light-dark(#ffffff,#151c2b);--soft:light-dark(#f4f6fb,#121827);
+--pri:light-dark(#2448d8,#6f8cff);--pri2:light-dark(#1a36ad,#2a3f9e);--band:light-dark(#2448d8,#18276e);
+--hi:#ffd84a;--hiSoft:light-dark(#fff3bf,#4a3f12);--ok:light-dark(#0d8a5c,#40cf95);--okSoft:light-dark(#e3f6ee,#11301f);
+--bad:light-dark(#cf3636,#ff7b7b);--badSoft:light-dark(#fdeaea,#3a1717);--warn:light-dark(#a86400,#f3b64c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.num{font-family:Outfit,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.m{font-family:Outfit,"Noto Sans TC",sans-serif;font-weight:500;white-space:nowrap;background:var(--hiSoft);padding:0 .3em;border-radius:4px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:10px max(3vw,16px);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand small{font-weight:500;font-size:13px;color:var(--mut)}
+.nav{display:flex;gap:4px;margin-inline:auto}
+.nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current=page]{background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);font-weight:700}
+.nav svg{width:20px;height:20px;flex:none}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--hi);color:#101418;display:grid;place-items:center;font-weight:900}
+@media(max-width:760px){.nav{position:fixed;inset:auto 0 0 0;margin:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:30}
+.nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:12px;flex:1;min-height:52px;justify-content:center}
+body{padding-bottom:76px}.who span{display:none}}
+/* layout */
+main{display:block}
+.wrap{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(3vw,16px)}
+.band{background:var(--band);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:960px){.s4,.s5,.s7{grid-column:span 6}.s8{grid-column:span 12}}
+@media(max-width:760px){.grid>*{grid-column:span 12!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card.tint{background:var(--soft)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--pri);color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri2);color:#fff}
+.btn.hi{background:var(--hi);border-color:var(--hi);color:#101418}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap;border:1px solid var(--line)}
+.tag.ok{background:var(--okSoft);color:var(--ok);border-color:transparent}
+.tag.bad{background:var(--badSoft);color:var(--bad);border-color:transparent}
+.tag.mid{background:var(--hiSoft);color:var(--warn);border-color:transparent}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .5s}
+.bar.ok i{background:var(--ok)}.bar.bad i{background:var(--bad)}.bar.mid i{background:var(--warn)}
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.hero p{color:rgba(255,255,255,.85)}
+.goal{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;margin:16px 0}
+.goal .bar{background:rgba(255,255,255,.15);border:0}.goal .bar i{background:var(--hi)}
+.map{background:rgba(7,16,60,.35);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:22px}
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;margin-top:14px}
+.stations:before{content:"";position:absolute;left:16%;right:16%;top:44px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--hi) 0 var(--route),rgba(255,255,255,.2) var(--route))}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;background:none;border:0;color:#fff;padding:0 6px}
+.ring{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hi) calc(var(--p)*1%),rgba(255,255,255,.18) 0);box-shadow:0 0 0 6px var(--band)}
+.ring b{width:72px;height:72px;border-radius:50%;background:var(--band);display:grid;place-items:center;font:700 20px Outfit,sans-serif}
+.st.cur .ring{box-shadow:0 0 0 6px var(--band),0 0 0 9px var(--hi)}
+.st h3{margin:6px 0 0;font-size:16px}.st small{color:rgba(255,255,255,.75);font-size:13px}
+.later{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.25);font-size:13px;color:rgba(255,255,255,.75)}
+.later span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px 10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stations{grid-template-columns:minmax(0,1fr);gap:14px}.stations:before{left:46px;right:auto;top:10%;bottom:10%;width:6px;height:auto;background:rgba(255,255,255,.2)}
+.st{flex-direction:row;text-align:left;gap:14px}.ring{width:76px;height:76px;flex:none}.ring b{width:58px;height:58px;font-size:17px}.st h3{margin:0}}
+/* lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.list li:first-child{border-top:0}
+.chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi .v{font:700 clamp(28px,4vw,38px)/1.1 Outfit,sans-serif;white-space:nowrap}
+.kpi .v small{font-size:16px;font-weight:500;color:var(--mut);margin-left:4px}
+.kpi .d{font-size:13px;color:var(--mut)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+/* tutor */
+.tut{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+@media(max-width:900px){.tut{grid-template-columns:minmax(0,1fr)}}
+.chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bot{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center;flex:none}
+.msgs{height:min(58vh,560px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-color:var(--bg);background-position:-1px -1px}
+@media(max-width:600px){.msgs{height:56vh}}
+.msg{max-width:min(86%,560px);padding:12px 15px;border-radius:16px;line-height:1.65;font-size:16px;overflow-wrap:anywhere}
+.msg.ai{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--pri);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.msg .miss{background:var(--badSoft);border-radius:10px;padding:8px 12px;margin:6px 0}
+.msg .miss b{color:var(--bad)}
+.msg .hint{background:var(--hiSoft);border-radius:10px;padding:8px 12px;margin:6px 0}
+.msg .good{color:var(--ok);font-weight:700}
+.typing span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing span{animation:none}.bar i{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--pri);background:transparent;color:var(--pri);font-weight:500}
+.chip:hover{background:color-mix(in srgb,var(--pri) 10%,transparent)}
+.composer{display:flex;gap:10px;padding:14px 18px 18px}
+.composer input,.inp{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
+.composer input:focus,.inp:focus{border-color:var(--pri);outline:none}
+.steps{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;color:var(--mut)}
+.steps li:before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px Outfit,sans-serif;flex:none}
+.steps li.on{color:var(--ink);font-weight:700}.steps li.on:before{border-color:var(--pri);color:var(--pri)}
+.steps li.done:before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}
+.prob{font:700 clamp(22px,3vw,28px)/1.3 Outfit,"Noto Sans TC",sans-serif;padding:14px;border-radius:12px;background:var(--hiSoft);text-align:center;overflow-wrap:anywhere}
+.rules li{margin-bottom:6px}
+/* practice */
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:900px){.prac{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:clamp(20px,2.6vw,24px);font-weight:700;line-height:1.5;margin:14px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font:500 18px Outfit,"Noto Sans TC",sans-serif}
+.opt b{width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;flex:none;font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card))}.opt.sel b{background:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okSoft)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badSoft)}.opt.wrong b{background:var(--bad);color:#fff}
+.fb{margin-top:18px;border-radius:14px;padding:16px 18px;border:1.5px solid}
+.fb.ok{border-color:var(--ok);background:var(--okSoft)}.fb.no{border-color:var(--bad);background:var(--badSoft)}
+.fb h3{font-size:18px}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb ol{margin:6px 0 0;padding-left:1.4em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.fbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 12px Outfit,sans-serif;font-style:normal}
+.dots i.o{background:var(--ok);border-color:var(--ok);color:#fff}.dots i.x{background:var(--bad);border-color:var(--bad);color:#fff}.dots i.c{border-color:var(--pri)}
+.big{font:700 clamp(48px,8vw,72px)/1 Outfit,sans-serif}
+/* progress */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin-top:10px}
+.wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:13px;color:var(--mut)}
+.wk i{width:min(38px,100%);background:color-mix(in srgb,var(--pri) 35%,var(--soft));border-radius:8px 8px 3px 3px;min-height:3px}
+.wk div.today i{background:var(--pri)}.wk div.today{color:var(--ink);font-weight:700}
+.wk b{font:500 13px Outfit,sans-serif;color:var(--ink)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Outfit,"Noto Sans TC",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.gl{stroke:var(--line);stroke-width:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.crow:first-of-type{border-top:0}
+.crow .bar{grid-column:1/-1}
+.crow .pct{text-align:right;font:700 15px Outfit,sans-serif;white-space:nowrap}
+.colh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.colh i{width:12px;height:12px;border-radius:4px}
+/* parent */
+.pband{background:var(--soft);border-bottom:1px solid var(--line)}
+.weak{border-left:0;display:grid;gap:10px}
+.weak .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.weak ul{margin:0;padding-left:1.2em}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500;border-top:0}
+td.r{white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:flex;gap:12px}.stack td:before{content:attr(data-l);color:var(--mut);font-size:13px;width:4.5em;flex:none}}
+.switch{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.switch:first-of-type{border-top:0}
+.tg{width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed=true]{background:var(--ok)}.tg[aria-pressed=true]:after{left:23px}
+pre.copy{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.foot{max-width:1240px;margin:auto;padding:20px max(3vw,16px) 32px;font-size:13px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.linkbtn{background:none;border:0;color:var(--pri);text-decoration:underline;padding:8px 4px;min-height:44px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#home" aria-label="思路 AI 家教 首頁">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2448d8"/><path d="M0 11.5h34M0 22.5h34M11.5 0v34M22.5 0v34" stroke="#fff" stroke-opacity=".22"/><path d="M6 26c6-1 9-6 11-11s5-8 11-9" fill="none" stroke="#ffd84a" stroke-width="3.2" stroke-linecap="round"/><circle cx="28" cy="6" r="2.6" fill="#fff"/></svg>
+    <span>思路 <small>AI 數學家教</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="主要導覽"></nav>
+  <div class="who"><div class="av" aria-hidden="true">安</div><span>林小安 · 國一</span></div>
+</div></header>
+<main id="view"><div class="wrap"><h1>思路 AI 數學家教</h1><p class="mut">正在載入學習資料…</p></div></main>
+<footer class="foot">
+  <span>畫面中的學生、成績與紀錄皆為示範資料；AI 家教目前為規則式模擬，尚未串接真正的 AI 模型。</span>
+  <span class="sp"></span>
+  <button class="linkbtn" data-act="reset">重設示範資料</button>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ========= 基礎工具 ========= */
+const $=(q,r=document)=>r.querySelector(q);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+const fr=(n,d)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;return (d===1?String(n):n+'/'+d).replace('-','−')};
+const par=n=>n<0?`(−${-n})`:String(n);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const norm=s=>String(s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[－−–—]/g,'-').replace(/＋/g,'+').replace(/＝/g,'=').replace(/[／÷]/g,'/').replace(/[×＊]/g,'*').replace(/（/g,'(').replace(/）/g,')').replace(/[ＸｘＸ]/g,'x').replace(/，|、/g,',').replace(/\s+/g,'');
+function num(s){s=norm(s).replace(/^x=/i,'');const m=s.match(/^\(?(-?\d+(?:\.\d+)?)\)?(?:\/\(?(-?\d+(?:\.\d+)?)\)?)?$/);if(!m)return null;const v=m[2]!==undefined?(+m[1])/(+m[2]):+m[1];return isFinite(v)?v:null}
+const nums=s=>(norm(s).match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+const eq=(a,b)=>a!==null&&a!==undefined&&isFinite(a)&&Math.abs(a-b)<1e-9;
+const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+function pf(n){const f={};let d=2;while(n>1&&d*d<=n){while(n%d===0){f[d]=(f[d]||0)+1;n/=d}d++}if(n>1)f[n]=(f[n]||0)+1;return f}
+const pfs=n=>Object.entries(pf(n)).map(([p,e])=>e>1?p+sup(e):p).join(' × ')||'1';
+const isPrime=n=>n>1&&Object.keys(pf(n)).length===1&&pf(n)[n]===1;
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const ago=k=>{const d=new Date();d.setDate(d.getDate()-k);return d};
+const stamp=(d=new Date())=>`${md(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+/* ========= 課程與題庫資料（未來可改由後端 API 提供） ========= */
+const UNITS=['整數的運算','分數的運算','一元一次方程式'];
+const LATER=['二元一次聯立方程式','直角坐標與方程式圖形','比與比例','一元一次不等式','統計圖表'];
+const CON={'整數加減':0,'絕對值':0,'數線與距離':0,'乘方運算':0,'科學記號':0,'質數與因數':1,'質因數分解':1,'公因數與公倍數':1,'分數加減':1,'分數乘除':1,'一元一次方程式':2,'分配律':2,'列式與應用':2};
+const BANK=[
+{u:0,c:'整數加減',q:'計算 <span class=m>(−7) + 12 − (−5)</span> = ？',t:'in',v:10,exp:['減去 −5 等於加上它的相反數 +5','原式 = (−7) + 12 + 5','= 5 + 5 = 10'],miss:[[0,'減去負數時忘了變號：−(−5) 應該變成 +5，不是 −5。'],[-24,'(−7) + 12 是異號相加，結果是 +5，不是 −19。']]},
+{u:0,c:'絕對值',q:'<span class=m>|−9| − |4|</span> = ？',t:'mc',o:['5','13','−13','−5'],a:0,exp:['|−9| = 9，|4| = 4','9 − 4 = 5'],miss:{1:'是「減」不是「加」：9 − 4 = 5。',2:'絕對值是到原點的距離，一定 ≥ 0，|−9| 是 9 不是 −9。',3:'|−9| = 9，不是 −9；絕對值不會是負數。'}},
+{u:0,c:'乘方運算',q:'<span class=m>(−2)³</span> = ？',t:'mc',o:['−8','8','−6','6'],a:0,exp:['(−2)³ = (−2) × (−2) × (−2)','負數連乘奇數次，結果為負','= −8'],miss:{1:'負數的「奇數」次方仍然是負數，偶數次方才會變正。',2:'³ 表示自己連乘 3 次，不是乘以 3。',3:'³ 表示連乘 3 次，不是乘以 3；而且結果應為負。'}},
+{u:0,c:'數線與距離',q:'數線上 A(−3) 與 B(5) 兩點的距離是多少？',t:'in',v:8,exp:['兩點距離 = 右邊的數 − 左邊的數','5 − (−3) = 5 + 3 = 8'],miss:[[2,'5 − 3 = 2 是把 −3 當成 3 了；應該算 5 − (−3)。'],[-8,'距離一定是正數，可以想成「走了幾格」。']]},
+{u:0,c:'科學記號',q:'把 <span class=m>0.00052</span> 寫成科學記號',t:'mc',o:['5.2 × 10⁻⁴','5.2 × 10⁴','52 × 10⁻⁵','5.2 × 10⁻³'],a:0,exp:['科學記號形式為 a × 10ⁿ，且 1 ≤ a < 10','小數點向右移 4 位得到 5.2','所以是 5.2 × 10⁻⁴'],miss:{1:'小於 1 的數，10 的次方應為負數。',2:'52 不在 1 到 10 之間，不是標準的科學記號。',3:'小數點要移 4 位才會得到 5.2，再數一次。'}},
+{u:1,c:'質數與因數',q:'下列哪一個數是質數？',t:'mc',o:['21','27','29','33'],a:2,exp:['21 = 3 × 7，27 = 3 × 9，33 = 3 × 11','29 只有 1 和 29 兩個因數，是質數'],miss:{0:'21 = 3 × 7，不是質數。',1:'27 = 3 × 9，不是質數。',3:'33 = 3 × 11，不是質數。'}},
+{u:1,c:'質因數分解',q:'60 的標準分解式是？',t:'mc',o:['2² × 3 × 5','2 × 3 × 10','4 × 15','2 × 3² × 5'],a:0,exp:['60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5','寫成標準分解式：2² × 3 × 5'],miss:{1:'10 不是質數，還要拆成 2 × 5。',2:'4 和 15 都不是質數，還能再分解。',3:'2 × 3² × 5 = 90，不是 60。'}},
+{u:1,c:'公因數與公倍數',q:'12 和 30 的最大公因數是多少？',t:'in',v:6,exp:['12 = 2² × 3，30 = 2 × 3 × 5','共同的質因數取較少的次數：2 × 3 = 6'],miss:[[60,'60 是最小公倍數；最大公因數不會超過 12。'],[3,'3 是公因數，但 2 也是，要把共同的質因數都乘起來。'],[2,'2 是公因數，但 3 也是，要把共同的質因數都乘起來。']]},
+{u:1,c:'分數加減',q:'<span class=m>2/3 + 1/4</span> = ？（請寫最簡分數）',t:'in',v:11/12,exp:['先通分，最小公分母是 12','2/3 = 8/12，1/4 = 3/12','8/12 + 3/12 = 11/12'],miss:[[3/7,'分母不能直接相加，要先通分成相同分母。']]},
+{u:1,c:'分數加減',q:'<span class=m>1/2 − 5/6</span> = ？（請寫最簡分數）',t:'in',v:-1/3,exp:['通分：1/2 = 3/6','3/6 − 5/6 = −2/6','約分得 −1/3'],miss:[[1/3,'小的數減大的數，結果是負數。'],[1,'分子減分子、分母減分母是錯的，要先通分。']]},
+{u:1,c:'分數乘除',q:'<span class=m>(−3/4) ÷ (1/2)</span> = ？',t:'mc',o:['−3/2','−3/8','3/2','−2/3'],a:0,exp:['除以一個分數 = 乘以它的倒數','(−3/4) × 2 = −6/4 = −3/2'],miss:{1:'除法要乘「倒數」，你直接相乘了。',2:'異號相除，結果為負。',3:'被除數與除數的順序不能顛倒。'}},
+{u:2,c:'一元一次方程式',q:'解方程式 <span class=m>2x − 7 = 9</span>，x = ？',t:'in',v:8,exp:['兩邊同加 7：2x = 16','兩邊同除以 2：x = 8'],miss:[[1,'兩邊應同「加」7，你做成了減 7（移項沒有變號）。'],[32,'2x = 16 要除以 2，不是乘以 2。'],[14,'2x = 16 是「2 乘以 x」，要用除法，不是減法。']]},
+{u:2,c:'一元一次方程式',q:'若 x = −2 是方程式 <span class=m>ax + 6 = 0</span> 的解，a = ？',t:'in',v:3,exp:['把 x = −2 代入：−2a + 6 = 0','−2a = −6','兩邊同除以 −2：a = 3'],miss:[[-3,'−2a = −6，兩邊同除以 −2，負負得正，a = 3。']]},
+{u:2,c:'分配律',q:'解方程式 <span class=m>5(x + 2) = 35</span>，x = ？',t:'in',v:5,exp:['展開：5x + 10 = 35','5x = 25，x = 5','也可以兩邊先同除以 5：x + 2 = 7'],miss:[[33/5,'括號外的 5 要乘以括號內的「每一項」，2 也要乘 5。'],[33,'5(x + 2) 要先展開或先除以 5，不能直接把 2 移過去。']]},
+{u:2,c:'列式與應用',q:'某數的 3 倍再減去 4 等於 11，某數是多少？',t:'in',v:5,exp:['設某數為 x','列式：3x − 4 = 11','3x = 15，x = 5'],miss:[[23/3,'「3 倍再減 4」是 3x − 4，不是 3(x − 4)。'],[7/3,'題目說「減去」4，移項後要變成加 4。']]}
+];
+const ADV={
+'分數加減':{why:'常把分母直接相加，或通分後分子忘了一起擴分。',how:['先用「披薩切片」的圖像理解為什麼要通分','每題先寫出最小公分母，再寫擴分後的分子','完成後檢查是否約分到最簡分數'],home:'可以請孩子用自己的話說明「為什麼 1/2 + 1/3 不等於 2/5」。'},
+'分配律':{why:'括號外的數只乘了括號內的第一項。',how:['展開時用箭頭標出每一項的乘法','練習先展開再移項的固定順序'],home:'請孩子示範一題給您看，講解過程比答案更重要。'},
+'乘方運算':{why:'負數次方的正負號判斷不穩，也會把次方誤當成乘法。',how:['把 (−2)³ 寫成連乘再計算','區分 (−2)² 與 −2² 的差別'],home:'用「負號個數是奇數還是偶數」的口訣幫孩子複習。'},
+'列式與應用':{why:'把文字轉成算式時，順序與「比…多／少」的方向容易寫反。',how:['先圈出題目中的關鍵字（倍、多、少、共）','把列好的式子用一句話讀回去，檢查是否符合題意'],home:'生活中可以出簡單題，例如「零用錢的 2 倍再多 50 元」。'},
+'一元一次方程式':{why:'移項時沒有變號，或係數用減法而非除法消去。',how:['用「天平兩邊做一樣的事」理解等量公理','每解完一題都把答案代回驗算'],home:'鼓勵孩子養成驗算習慣，比多寫幾題更有效。'},
+'分數乘除':{why:'除以分數時忘了乘倒數，或結果正負號判斷錯誤。',how:['先決定正負號，再算數值','除法一律改寫成乘以倒數'],home:'請孩子說明「除以 1/2 為什麼會變大」。'},
+'公因數與公倍數':{why:'最大公因數與最小公倍數容易混淆。',how:['先判斷答案應該比原數大還是小','用短除法把兩者一起求出來對照'],home:'可以用「分組、排隊」的生活例子說明兩者差別。'}};
+const advOf=c=>ADV[c]||{why:'此觀念練習量尚少，正確率還不穩定。',how:['先回到課本例題複習定義','每天 3 題小練習，持續一週'],home:'多給孩子肯定，穩定練習比一次大量練習有效。'};
+
+/* ========= 狀態（目前存在瀏覽器；未來改為帳號資料庫） ========= */
+const KEY='silu-tutor-v1';
+function seed(){
+  const st={'整數加減':[40,36],'絕對值':[22,20],'數線與距離':[15,13],'乘方運算':[19,11],'科學記號':[12,10],'質數與因數':[25,22],'質因數分解':[18,15],'公因數與公倍數':[24,19],'分數加減':[31,17],'分數乘除':[20,14],'一元一次方程式':[16,11],'分配律':[10,5],'列式與應用':[11,5]};
+  const stats={};for(const k in st)stats[k]={d:st[k][0],o:st[k][1]};
+  return {v:1,day:dayKey(new Date()),stats,week:[35,20,45,0,30,25,12],prev7:150,trend:[61,64,66,65,70,72],wk:{d:38,o:28},
+    unitProg:[100,72,35],streak:6,tutorCount:14,
+    tasks:[{id:'t1',title:'分數的加減 小練習',u:1,c:'分數加減',n:3,due:'今天',done:false},{id:'t2',title:'一元一次方程式 基礎題',u:2,n:4,due:'明天',done:false},{id:'t3',title:'整數運算 綜合複習',u:0,n:5,due:'週五',done:false}],
+    misc:[{c:'分數加減',l:'分母直接相加',n:4},{c:'分配律',l:'括號外的數只乘第一項',n:3},{c:'乘方運算',l:'負數次方的正負號判斷',n:2},{c:'列式與應用',l:'「比…多」的列式方向寫反',n:2}],
+    log:[{t:stamp(ago(1)),a:'AI 家教：解 2x + 3 = 11',r:'完成 3 個步驟'},{t:stamp(ago(1)),a:'練習：分數的運算 10 題',r:'答對 6 / 10'},{t:stamp(ago(2)),a:'練習：整數的運算 8 題',r:'答對 8 / 8'},{t:stamp(ago(4)),a:'AI 家教：1/2 + 1/3',r:'完成 3 個步驟'},{t:stamp(ago(5)),a:'練習：一元一次方程式 6 題',r:'答對 4 / 6'}],
+    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||S.v!==1)S=seed();
+{const t0=new Date();t0.setHours(0,0,0,0);const p=S.day.split('-').map(Number);const d0=new Date(p[0],p[1]-1,p[2]);const diff=Math.round((t0-d0)/864e5);
+ if(diff>0){S.week=S.week.concat(Array(Math.min(diff,7)).fill(0)).slice(-7);S.day=dayKey(new Date())}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const acc=c=>{const s=S.stats[c];return s.d?s.o/s.d:0};
+const level=c=>{const a=acc(c);return a>=.8?'ok':a>=.65?'mid':'bad'};
+const LV={ok:'已掌握',mid:'學習中',bad:'待加強'};
+const totals=()=>{let d=0,o=0;for(const k in S.stats){d+=S.stats[k].d;o+=S.stats[k].o}return{d,o,p:d?Math.round(o/d*100):0}};
+const wkAcc=()=>S.wk.d?Math.round(S.wk.o/S.wk.d*100):0;
+const sum7=()=>Math.round(S.week.reduce((a,b)=>a+b,0));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)};
+
+/* ========= AI 家教引擎（模擬）：每種題型拆成「引導步驟」，不先公布答案 =========
+   正式版可將 build() 換成呼叫 LLM API，但保留同樣的步驟／檢查／觀念錯誤介面。 */
+const B={
+lin([a,b,c]){
+  const ax=(a===1?'':a===-1?'−':a)+'x',r=c-b,x=r/a,ab=Math.abs(b),op=b>0?'減去':'加上',sg=b>0?'−':'+';
+  const steps=[];
+  if(b)steps.push({n:'消去常數項',
+    ask:()=>`目標是讓 <i>x</i> 單獨留在等號左邊。左邊除了 ${ax}，還多了「${b>0?'+':'−'} ${ab}」。<br>兩邊要同時<b>${op}多少</b>，才能把它消掉？`,
+    ok:v=>eq(Math.abs(num(v)??NaN),ab),
+    miss:[v=>Math.abs(a)!==ab&&eq(Math.abs(num(v)??NaN),Math.abs(a))&&['運算順序',`你先處理了 x 前面的 ${a}。解方程式時，先用加減把常數項移走，再用乘除處理係數，會比較順。`]],
+    hint:()=>`把方程式想成天平。左邊有「${ax}」和「${b>0?'+':'−'}${ab}」兩部分，哪一部分跟 x 無關？`,
+    good:()=>`兩邊同時${op} ${ab}，天平依然平衡：<span class=m>${ax} = ${c} ${sg} ${ab}</span>`,
+    reveal:()=>`兩邊同時${op} ${ab}，得到 ${ax} = ${c} ${sg} ${ab}。`});
+  if(b)steps.push({n:'計算右邊',
+    ask:()=>`接著算右邊：<span class=m>${ax} = ${c} ${sg} ${ab}</span>，右邊等於多少？`,
+    ok:v=>eq(num(v),r),
+    miss:[v=>eq(num(v),c+b)&&['移項變號',`等號兩邊要做「相同」的運算。左邊${op} ${ab}，右邊也要${op} ${ab}，不是相反的運算喔。`],
+          v=>eq(num(v),-r)&&r!==0&&['正負號判斷','數值對了，但正負號相反，再檢查一次。']],
+    hint:()=>`算算看 ${c} ${sg} ${ab} 等於多少。`,
+    good:()=>`沒錯，<span class=m>${ax} = ${r}</span>。`,
+    reveal:()=>`${c} ${sg} ${ab} = ${r}，所以 ${ax} = ${r}。`});
+  if(a!==1)steps.push({n:'求出 x',
+    ask:()=>`最後一步：<span class=m>${ax} = ${r}</span>，x 被乘上了 ${a}。兩邊要怎麼做，x 才會單獨留下？<br>請寫出 <b>x 的值</b>（可以用分數，例如 5/3）。`,
+    ok:v=>eq(num(v),x),
+    miss:[v=>eq(num(v),r-a)&&['乘除與加減混淆',`${ax} 的意思是「${a} 乘以 x」，要用除法消掉 ${a}，而不是減掉 ${a}。`],
+          v=>eq(num(v),r*a)&&['反向運算',`x 被「乘」了 ${a}，反向運算是「除以」${a}，不是再乘一次。`],
+          v=>x!==0&&eq(num(v),-x)&&['正負號判斷','數值對了，但符號相反。同號相除得正，異號相除得負。'],
+          v=>r!==0&&eq(num(v),a/r)&&['被除數與除數顛倒',`要算的是 ${r} ÷ ${a}，不是 ${a} ÷ ${r}。`]],
+    hint:()=>`兩邊同時除以 ${a}，也就是算 ${r} ÷ ${par(a)}。`,
+    good:()=>`<span class=m>x = ${fr(r,a)}</span>`,
+    reveal:()=>`兩邊同除以 ${a}，得到 x = ${fr(r,a)}。`});
+  return {title:`${ax}${b?` ${b>0?'+':'−'} ${ab}`:''} = ${c}`,c:'一元一次方程式',steps,
+    intro:'好問題！我們不急著算答案，先一起想「要讓 x 單獨留下來，需要做哪些事」。',
+    final:()=>`完成！<b>x = ${fr(r,a)}</b><br>養成好習慣：把答案代回原式驗算，${a} × ${par(x)}${b?` ${b>0?'+':'−'} ${ab}`:''} = ${c}，左右相等，答案正確。<br><br><b>觀念重點：</b>等號兩邊做相同運算（等量公理）；先處理加減，再處理乘除。`};
+},
+int([a,o,b]){
+  const A=par(a),Bb=par(b),res=o==='-'?a-b:a+b,steps=[];
+  if(o==='-'){
+    steps.push({n:'減法改成加法',chips:['相反數','倒數','絕對值'],
+      ask:()=>`先想一個觀念：「減去一個數」等於「加上這個數的＿＿」？`,
+      ok:v=>/相反/.test(v),
+      miss:[v=>/倒/.test(v)&&['相反數與倒數混淆','倒數是乘除法在用的（例如 2 的倒數是 1/2）。加減法要用的是「相反數」，例如 8 的相反數是 −8。'],
+            v=>/絕對/.test(v)&&['絕對值的意義','絕對值是到原點的距離，一定不是負的；這裡要找的是「正負號相反」的數。']],
+      hint:()=>'在數線上，8 和 −8 離原點一樣遠、方向相反，它們互為什麼數？',
+      good:()=>'減去一個數 = 加上它的相反數。',reveal:()=>'減去一個數，等於加上它的「相反數」。'});
+    steps.push({n:'改寫算式',
+      ask:()=>`所以 <span class=m>${A} − ${Bb}</span> 可以改寫成 <span class=m>${A} + ( ? )</span>，括號裡要填多少？`,
+      ok:v=>eq(num(v),-b),
+      miss:[v=>b!==0&&eq(num(v),b)&&['只改運算符號',`把「−」改成「+」之後，後面的 ${Bb} 也要換成它的相反數 ${par(-b)}。`]],
+      hint:()=>`${Bb} 的相反數是多少？`,good:()=>`<span class=m>${A} + ${par(-b)}</span>`,reveal:()=>`${Bb} 的相反數是 ${par(-b)}，所以改寫成 ${A} + ${par(-b)}。`});
+    steps.push({n:'計算結果',
+      ask:()=>`現在計算 <span class=m>${A} + ${par(-b)}</span> = ？`,
+      ok:v=>eq(num(v),res),
+      miss:[v=>res!==0&&eq(num(v),-res)&&['結果的正負號','數值對了，但符號相反。異號相加時，結果的符號跟著「絕對值較大」的數。'],
+            v=>a+b!==res&&eq(num(v),a+b)&&['減負數','你算成了 '+A+' + '+Bb+'，記得要用改寫後的算式。']],
+      hint:()=>`比較 |${a}| 和 |${-b}| 哪個大，結果的正負號就跟著它。`,good:()=>`<span class=m>${A} − ${Bb} = ${par(res)}</span>`,reveal:()=>`${A} + ${par(-b)} = ${res}。`});
+  }else{
+    const same=(a>=0)===(b>=0);
+    steps.push({n:'判斷同號或異號',chips:['同號','異號'],
+      ask:()=>`先觀察：<span class=m>${A}</span> 和 <span class=m>${Bb}</span> 是同號還是異號？`,
+      ok:v=>v.includes(same?'同':'異'),
+      miss:[v=>v.includes(same?'異':'同')&&['正負號判斷',`${a} 是${a>=0?'正':'負'}數，${b} 是${b>=0?'正':'負'}數，所以是${same?'同號':'異號'}。`]],
+      hint:()=>'看兩個數前面有沒有負號。',good:()=>same?'是同號。':'是異號。',reveal:()=>same?'兩數同號。':'兩數異號。'});
+    steps.push({n:'計算結果',
+      ask:()=>same?'同號相加：絕對值相加，符號不變。結果是多少？':'異號相加：用較大的絕對值減去較小的絕對值，符號跟著絕對值較大的數。結果是多少？',
+      ok:v=>eq(num(v),res),
+      miss:[v=>res!==0&&eq(num(v),-res)&&['結果的正負號','數值對了，但符號相反，看看哪個數的絕對值比較大。'],
+            v=>!same&&eq(Math.abs(num(v)??NaN),Math.abs(a)+Math.abs(b))&&['異號相加','異號相加是「大的絕對值減小的絕對值」，不是相加。']],
+      hint:()=>`|${a}| = ${Math.abs(a)}，|${b}| = ${Math.abs(b)}。`,good:()=>`<span class=m>${A} + ${Bb} = ${par(res)}</span>`,reveal:()=>`${A} + ${Bb} = ${res}。`});
+  }
+  return {title:`${A} ${o==='-'?'−':'+'} ${Bb}`,c:'整數加減',steps,intro:'我們先不要急著算，整數加減最重要的是「正負號」怎麼決定。',
+    final:()=>`完成！答案是 <b>${res}</b>。<br><br><b>觀念重點：</b>減去一個數 = 加上它的相反數；異號相加時，結果跟著絕對值較大的數。`};
+},
+gcd([a,b,mode]){
+  const g=gcd(a,b),l=lcm(a,b),cp=Object.keys(pf(g)).map(Number),isG=mode==='gcd',steps=[];
+  steps.push({n:'找共同質因數',
+    ask:()=>`先做質因數分解。<span class=m>${a}</span> 和 <span class=m>${b}</span> 共同的質因數有哪些？<br>（用逗號分開，例如 2, 3${cp.length?'':'；沒有就寫「沒有」'}）`,
+    ok:v=>cp.length?String(nums(v).sort((x,y)=>x-y))===String(cp):/沒有|無/.test(v),
+    miss:[v=>{const n=nums(v).find(x=>x>1&&!isPrime(x));return n&&['質數判斷',`${n} 不是質數，可以再分解：${n} = ${pfs(n)}。`]},
+          v=>{const p=nums(v).find(x=>isPrime(x)&&(a%x||b%x));return p&&['公因數的意義',`${p} 不能同時整除 ${a} 和 ${b}，所以不是「共同」的質因數。`]}],
+    hint:()=>`試著寫出 ${a} = ${pfs(a)}，再分解 ${b} 看看。`,
+    good:()=>`${a} = ${pfs(a)}，${b} = ${pfs(b)}。`,reveal:()=>`${a} = ${pfs(a)}，${b} = ${pfs(b)}，共同的質因數是 ${cp.join('、')||'沒有'}。`});
+  steps.push(isG?{n:'求最大公因數',
+    ask:()=>'共同的質因數各取「較少的次數」相乘，最大公因數是多少？',ok:v=>eq(num(v),g),
+    miss:[v=>l!==g&&eq(num(v),l)&&['最大公因數與最小公倍數混淆',`${l} 是最小公倍數。最大公因數一定不會超過較小的數 ${Math.min(a,b)}。`],
+          v=>a*b!==g&&eq(num(v),a*b)&&['公因數的意義','兩數相乘會比原數更大，不可能是它們的因數。']],
+    hint:()=>`把共同的質因數 ${cp.join('、')||'（沒有，答案是 1）'} 依較少的次數乘起來。`,good:()=>`最大公因數是 <span class=m>${g}</span>。`,reveal:()=>`最大公因數是 ${g}。`}
+   :{n:'求最小公倍數',
+    ask:()=>'所有出現過的質因數，各取「較多的次數」相乘，最小公倍數是多少？',ok:v=>eq(num(v),l),
+    miss:[v=>l!==g&&eq(num(v),g)&&['最大公因數與最小公倍數混淆',`${g} 是最大公因數。最小公倍數一定不小於較大的數 ${Math.max(a,b)}。`],
+          v=>a*b!==l&&eq(num(v),a*b)&&['公倍數不一定最小',`${a*b} 是公倍數，但不是最小的，可以用 ${a} × ${b} ÷ ${g} 檢查。`]],
+    hint:()=>`也可以用「兩數相乘 ÷ 最大公因數」：${a} × ${b} ÷ ${g}。`,good:()=>`最小公倍數是 <span class=m>${l}</span>。`,reveal:()=>`最小公倍數是 ${l}。`});
+  return {title:`${a} 和 ${b} 的${isG?'最大公因數':'最小公倍數'}`,c:'公因數與公倍數',steps,intro:'這題用「質因數分解」最清楚，我們一步一步來。',
+    final:()=>`完成！${isG?'最大公因數':'最小公倍數'}是 <b>${isG?g:l}</b>。<br><br><b>觀念重點：</b>最大公因數 ≤ 較小的數，最小公倍數 ≥ 較大的數，可以用來檢查答案合不合理。`};
+},
+frac([a,b,o,c,d]){
+  const L0=lcm(b,d),val=o==='+'?a/b+c/d:a/b-c/d,ow=o==='+'?'相加':'相減',ans=fr(o==='+'?a*d+c*b:a*d-c*b,b*d),steps=[];
+  const T=`${fr(a,b)} ${o==='+'?'+':'−'} ${fr(c,d)}`;
+  if(b!==d){
+    steps.push({n:'找公分母',
+      ask:()=>`分母 ${b} 和 ${d} 不一樣，不能直接${ow}。先通分：<b>${b} 和 ${d} 的最小公倍數</b>（最小公分母）是多少？`,
+      ok:(v,x)=>{const n=num(v);if(n>0&&Number.isInteger(n)&&n%b===0&&n%d===0){x.L=n;return true}return false},
+      miss:[v=>eq(num(v),b+d)&&['分母相加',`通分不是把分母相加，而是找兩個分母的「公倍數」，${b+d} 不能同時被 ${b} 和 ${d} 整除。`],
+            v=>eq(num(v),gcd(b,d))&&gcd(b,d)!==L0&&['公因數與公倍數混淆',`${gcd(b,d)} 是公因數；公分母要找的是公倍數。`]],
+      hint:()=>`列出 ${b} 的倍數：${b}, ${b*2}, ${b*3}…，哪一個也是 ${d} 的倍數？`,
+      good:x=>x.L===L0?`最小公分母是 <span class=m>${L0}</span>。`:`${x.L} 也可以當公分母，不過最小的是 ${L0}，數字會比較好算。我們先用 ${x.L} 繼續。`,
+      reveal:x=>{x.L=L0;return `${b} 和 ${d} 的最小公倍數是 ${L0}。`}});
+    steps.push({n:'擴分',
+      ask:x=>`把兩個分數都改寫成分母 <span class=m>${x.L}</span>，分子分別變成多少？（用逗號分開，例如 3, 4）`,
+      ok:(v,x)=>{const n=nums(v);return n.length===2&&n[0]===a*x.L/b&&n[1]===c*x.L/d},
+      miss:[v=>{const n=nums(v);return n.length===2&&n[0]===a&&n[1]===c&&['擴分只改分母','分母乘了幾倍，分子也要乘上相同的倍數，分數的大小才不會改變。']}],
+      hint:x=>`${b} 要乘 ${x.L/b} 才會變成 ${x.L}，所以分子 ${a} 也要乘 ${x.L/b}。`,
+      good:x=>`<span class=m>${a*x.L/b}/${x.L}</span> 和 <span class=m>${c*x.L/d}/${x.L}</span>`,
+      reveal:x=>`${fr(a,b)} = ${a*x.L/b}/${x.L}，${fr(c,d)} = ${c*x.L/d}/${x.L}。`});
+  }
+  steps.push({n:'計算並約分',
+    ask:()=>`現在分子${ow}、分母不變，答案是多少？記得約分到最簡分數。`,
+    ok:v=>eq(num(v),val),
+    miss:[v=>{const w=o==='+'?(a+c)/(b+d):(b-d?(a-c)/(b-d):NaN);return eq(num(v),w)&&w!==val&&['分母直接相加減','分子加分子、分母加分母是最常見的錯誤！想想看 1/2 + 1/2 會變成 2/4 = 1/2，顯然不對。']},
+          v=>val!==0&&eq(num(v),-val)&&['結果的正負號','數值對了，但正負號相反。']],
+    hint:()=>'分子算完後，找分子和分母的最大公因數來約分。',
+    good:(x,raw)=>{const p=nums(raw);return `<span class=m>${T} = ${ans}</span>`+(p.length===2&&gcd(p[0],p[1])>1?`<br>小提醒：${esc(raw)} 還可以約分成 ${ans}。`:'')},
+    reveal:()=>`${T} = ${ans}。`});
+  return {title:T,c:'分數加減',steps,intro:'分數加減的關鍵在「通分」，我們先想清楚為什麼要通分。',
+    final:()=>`完成！<b>${T} = ${ans}</b><br><br><b>觀念重點：</b>只有分母相同時，分子才能直接${ow}；擴分時分子分母要乘相同的數。`};
+}};
+function parse(t){
+  const s=norm(t);
+  if(/最大公因數|最小公倍數|gcd|lcm/i.test(t)){const n=nums(s).filter(x=>x>0);if(n.length>=2&&n[0]<1e4&&n[1]<1e4&&Number.isInteger(n[0])&&Number.isInteger(n[1]))return{k:'gcd',a:[n[0],n[1],/最小公倍數|lcm/i.test(t)?'lcm':'gcd']}}
+  let m=s.match(/(-?\d*)x([+-]\d+)?=(-?\d+)/i);
+  if(m){const a=m[1]===''?1:m[1]==='-'?-1:+m[1],b=m[2]?+m[2]:0,c=+m[3];if(a&&Math.abs(a)<1e3&&Math.abs(b)<1e4&&Math.abs(c)<1e4&&(a!==1||b))return{k:'lin',a:[a,b,c]}}
+  const f=s.replace(/[()]/g,'');m=f.match(/(-?\d+)\/(\d+)([+-])(\d+)\/(\d+)/);
+  if(m&&+m[2]&&+m[5]&&+m[2]<1e3&&+m[5]<1e3)return{k:'frac',a:[+m[1],+m[2],m[3],+m[4],+m[5]]};
+  m=s.replace(/[^\d()+\-]/g,'').match(/^\(?(-?\d+)\)?([+-])\(?(-?\d+)\)?$/);
+  if(m&&Math.abs(+m[1])<1e5&&Math.abs(+m[3])<1e5)return{k:'int',a:[+m[1],m[2],+m[3]]};
+  return null;
+}
+function variant(k){
+  if(k==='lin'){const a=pick([2,3,4,5,6,-2,-3]),x=pick([-6,-4,-3,-2,2,3,4,5,7]),b=pick([-9,-7,-5,-4,4,5,6,8,11]);return{k,a:[a,b,a*x+b]}}
+  if(k==='int'){const a=pick([-15,-9,-7,-4,6,8,12]),b=pick([-13,-8,-6,5,9,14]);return{k,a:[a,pick(['+','-']),b]}}
+  if(k==='gcd'){const g=pick([2,3,4,6]),p=pick([[2,3],[3,4],[2,5],[3,5],[4,5]]);return{k,a:[g*p[0],g*p[1],pick(['gcd','lcm'])]}}
+  const ds=[2,3,4,5,6,8],b=pick(ds),d=pick(ds.filter(x=>x!==b));return{k:'frac',a:[rnd(1,b-1),b,pick(['+','-']),rnd(1,d-1),d]};
+}
+const EX=['3x + 5 = 20','(−3) − (−8)','求 12 和 18 的最大公因數','2/3 + 1/4','−4x − 6 = 10','求 8 和 12 的最小公倍數'];
+let LS=null,typing=false,chips=[],Q=Promise.resolve();
+if(S.lesson)LS=B[S.lesson.k](S.lesson.a);
+const me=t=>{S.chat.push({r:'me',h:esc(t)});if(S.chat.length>80)S.chat.splice(0,S.chat.length-80);paintChat()};
+const ai=(h,c)=>{Q=Q.then(()=>new Promise(res=>{typing=true;chips=[];paintChat();setTimeout(()=>{typing=false;S.chat.push({r:'ai',h});chips=c||[];save();paintChat();paintSide();res()},520)}));return Q};
+function startLesson(sp,txt){
+  if(txt)me(txt);
+  S.lesson={...sp,i:0,t:0,x:{}};S.last=sp.k;LS=B[sp.k](sp.a);S.tutorCount++;
+  ai(LS.intro);askStep();save();paintSide();
+}
+function askStep(){const st=LS.steps[S.lesson.i];ai(st.ask(S.lesson.x),st.chips)}
+function next(){
+  const l=S.lesson;l.i++;l.t=0;
+  if(l.i>=LS.steps.length){S.log.unshift({t:stamp(),a:'AI 家教：'+LS.title.replace(/<[^>]+>/g,''),r:`完成 ${LS.steps.length} 個步驟`});S.lesson=null;ai(LS.final(),['再來一題類似的','換一題'])}
+  else askStep();
+  save();paintSide();
+}
+function logMiss(c,l){const f=S.misc.find(m=>m.c===c&&m.l===l);if(f)f.n++;else S.misc.push({c,l,n:1})}
+function hint(){if(!S.lesson){ai('目前沒有進行中的題目。輸入一題數學題，或點選下方的範例開始吧！',EX.slice(0,4));return}
+  const st=LS.steps[S.lesson.i];ai(`<div class="hint">提示：${st.hint(S.lesson.x)}</div>`,st.chips)}
+function reply(t){
+  t=t.trim();if(!t)return;
+  const sp=parse(t);
+  if(sp){
+    if(S.lesson){me(t);ai('好，我們換這一題。');startLesson(sp)}else startLesson(sp,t);return}
+  me(t);
+  if(!S.lesson){ai('這題我在原型階段還不會拆解。目前可以一步步帶你練的題型有：<b>一元一次方程式</b>、<b>整數加減</b>、<b>最大公因數／最小公倍數</b>、<b>分數加減</b>。試試下面的範例題：',EX.slice(0,4));return}
+  if(/不知道|不會|提示|沒頭緒|怎麼做/.test(t)){hint();return}
+  const l=S.lesson,st=LS.steps[l.i];
+  if(st.ok(t,l.x)){ai(`<span class="good">${pick(['答對了！','很好！','完全正確！','沒錯！'])}</span> `+st.good(l.x,t));next();return}
+  l.t++;
+  const m=(st.miss||[]).map(f=>f(t,l.x)).find(Boolean);
+  let h=m?`<div class="miss"><b>可能的觀念錯誤：${m[0]}</b><br>${m[1]}</div>`:pick(['嗯，還不太對。','差一點點！','再檢查一次看看。'])+'你是怎麼算出來的？可以再想想。';
+  if(m)logMiss(LS.c,m[0]);
+  if(l.t===2)h+=`<div class="hint">提示：${st.hint(l.x)}</div>`;
+  if(l.t>=3){h+=`沒關係，這一步我們一起看：${st.reveal(l.x)}`;ai(h);next();return}
+  if(l.t===1&&m)h+='再試一次看看？';
+  ai(h,st.chips);save();
+}
+
+/* ========= 練習 ========= */
+let P=null;
+function newSet(f={}){
+  let pool=BANK.map((q,i)=>i).filter(i=>(f.u===undefined||BANK[i].u===f.u)&&(!f.c||BANK[i].c===f.c));
+  if(f.c&&pool.length<(f.n||5))pool=pool.concat(BANK.map((q,i)=>i).filter(i=>BANK[i].u===CON[f.c]&&!pool.includes(i)));
+  pool.sort(()=>Math.random()-.5);
+  P={f,qs:pool.slice(0,Math.min(f.n||5,pool.length)),i:0,sel:null,fb:null,res:[],task:f.task||null,val:''};
+}
+function submit(){
+  const q=BANK[P.qs[P.i]];let ok,msg='';
+  if(q.t==='mc'){if(P.sel===null)return;ok=P.sel===q.a;if(!ok)msg=q.miss[P.sel]||''}
+  else{const v=num(P.val);if(v===null){toast('請輸入數字或分數，例如 3/4、−2');return}ok=eq(v,q.v);if(!ok){const f=q.miss.find(m=>eq(v,m[0]));msg=f?f[1]:''}}
+  P.fb={ok,msg};P.res.push(ok);
+  S.stats[q.c].d++;S.wk.d++;if(ok){S.stats[q.c].o++;S.wk.o++}
+  if(!ok&&msg)logMiss(q.c,'練習題錯誤');
+  if(P.i===P.qs.length-1)finishSet();
+  save();render();
+}
+function finishSet(){
+  const k=P.res.filter(Boolean).length,n=P.qs.length,f=P.f;
+  const name=f.c||(f.u!==undefined?UNITS[f.u]:'綜合');
+  S.log.unshift({t:stamp(),a:`練習：${name} ${n} 題`,r:`答對 ${k} / ${n}`});
+  if(P.task){const t=S.tasks.find(x=>x.id===P.task);if(t){t.done=true;S.unitProg[t.u]=Math.min(100,S.unitProg[t.u]+4)}}
+}
+
+/* ========= 畫面 ========= */
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tutor:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',practice:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',progress:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',parent:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
+const ROUTES=[['home','首頁'],['tutor','AI 家教'],['practice','數學練習'],['progress','學習成果'],['parent','家長報告']];
+const route=()=>{const h=location.hash.slice(1);return ROUTES.some(r=>r[0]===h)?h:'home'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
+const bar=(p,cls='')=>`<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const V={};
+V.home=()=>{
+  const h=new Date().getHours(),greet=h<11?'早安':h<18?'午安':'晚安',today=Math.round(S.week[6]),pend=S.tasks.filter(t=>!t.done);
+  const cur=S.unitProg.findIndex(p=>p<100),route=Math.round((S.unitProg.reduce((a,b)=>a+b,0))/3);
+  const weak=Object.keys(S.stats).filter(c=>level(c)==='bad').sort((a,b)=>acc(a)-acc(b)).slice(0,3);
+  return `<section class="band"><div class="wrap hero">
+   <div><h1>${greet}，小安</h1><p>今天也一起把觀念弄懂吧。你已經連續學習 <b class="num">${S.streak}</b> 天了。</p>
+    <div class="goal"><div class="row"><b>今日目標：學習 30 分鐘</b><span class="sp"></span><span class="num">${today} / 30 分</span></div><div style="margin-top:8px">${bar(today/30*100)}</div></div>
+    <div class="row"><a class="btn hi" href="#tutor">問 AI 家教</a><button class="btn ghost" data-act="quick">開始今日練習</button></div></div>
+   <div class="map" aria-label="學習地圖"><div class="row"><b>國中數學 · 七年級上學期</b><span class="sp"></span><span style="font-size:14px;opacity:.8">整體完成 ${route}%</span></div>
+    <div class="stations" style="--route:${Math.min(100,route)}%">${UNITS.map((u,i)=>`<button class="st ${i===cur?'cur':''}" data-act="unit" data-v="${i}" aria-label="${u}，完成 ${S.unitProg[i]}%，前往練習"><div class="ring" style="--p:${S.unitProg[i]}"><b>${S.unitProg[i]}%</b></div><div><h3>第 ${i+1} 章 ${u}</h3><small>${S.unitProg[i]>=100?'已完成':i===cur?'正在學習':'尚未開始'}</small></div></button>`).join('')}</div>
+    <div class="later"><b style="color:#fff">下學期：</b>${LATER.map(x=>`<span>${x}</span>`).join('')}</div></div>
+  </div></section>
+  <div class="wrap grid">
+   <section class="card s7"><div class="row"><h2 style="margin:0">待完成練習</h2><span class="sp"></span><span class="tag">${pend.length} 項</span></div>
+    <ul class="list" style="margin-top:8px">${S.tasks.map(t=>`<li><span class="chk ${t.done?'on':''}" aria-hidden="true">${t.done?'✓':''}</span><div class="sp"><b style="${t.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.title)}</b><div class="mut" style="font-size:14px">${UNITS[t.u]} · ${t.n} 題 · 期限 ${esc(t.due)}</div></div>${t.done?'<span class="tag ok">已完成</span>':`<button class="btn sm pri" data-act="task" data-v="${t.id}">開始</button>`}</li>`).join('')}</ul></section>
+   <section class="card s5 tint"><h2>今日概況</h2>
+    <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><div class="d">本週正確率</div><div class="v">${wkAcc()}<small>%</small></div></div><div class="kpi"><div class="d">累計答題</div><div class="v">${totals().d}<small>題</small></div></div></div>
+    <h3 style="margin-top:16px">建議加強的觀念</h3>
+    <ul class="list">${weak.map(c=>`<li><div class="sp"><b>${c}</b><div class="mut" style="font-size:14px">正確率 ${Math.round(acc(c)*100)}%</div></div><button class="btn sm" data-act="cprac" data-v="${c}">練 3 題</button></li>`).join('')||'<li class="mut">目前沒有待加強的觀念，太棒了！</li>'}</ul></section>
+   <section class="card s12"><div class="row"><div class="bot">${ico('tutor').replace('currentColor','#fff')}</div><div class="sp"><h2 style="margin:0">卡在哪一題？</h2><p class="mut" style="margin:0">AI 家教不會直接給答案，會用提問帶你一步步想出來。</p></div></div>
+    <div class="row" style="margin-top:14px">${EX.slice(0,4).map(e=>`<button class="chip" data-act="ex" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div></section>
+  </div>`;
+};
+V.tutor=()=>`<div class="wrap"><div class="row" style="margin-bottom:16px"><div class="sp"><h1 style="margin:0">AI 數學家教</h1><p class="mut" style="margin:0">輸入題目，家教會先引導你思考，再一步步解釋。</p></div></div>
+ <div class="tut">
+  <section class="card chat"><div class="chead"><div class="bot">${ico('tutor').replace('currentColor','#fff')}</div><div class="sp"><b>思路家教</b><div class="mut" style="font-size:13px">國一數學 · 引導式教學</div></div><button class="btn sm" data-act="newchat">新對話</button></div>
+   <div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
+   <form class="composer" id="cf"><label for="ci" class="sp" style="display:flex"><input id="ci" autocomplete="off" placeholder="輸入題目或你的答案，例如 3x + 5 = 20" aria-label="輸入題目或答案"></label><button class="btn pri">送出</button></form></section>
+  <aside style="display:grid;gap:18px" id="side"></aside>
+ </div></div>`;
+function paintChat(){
+  const m=$('#msgs');if(!m)return;
+  m.innerHTML=S.chat.map(x=>`<div class="msg ${x.r}">${x.h}</div>`).join('')+(typing?'<div class="msg ai typing" aria-label="家教正在輸入"><span></span><span></span><span></span></div>':'');
+  m.scrollTop=m.scrollHeight;
+  const c=$('#chips');if(c)c.innerHTML=chips.map(t=>`<button class="chip" data-act="chip" data-v="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function paintSide(){
+  const s=$('#side');if(!s)return;const l=S.lesson;
+  s.innerHTML=`<section class="card"><h2>目前題目</h2>${l&&LS?`<div class="prob">${LS.title}</div><ol class="steps">${LS.steps.map((st,i)=>`<li class="${i<l.i?'done':i===l.i?'on':''}">${st.n}</li>`).join('')}</ol>
+   <div class="row" style="margin-top:12px"><button class="btn sm hi" data-act="hint">給我提示</button><button class="btn sm" data-act="endlesson">換一題</button></div>`:`<p class="mut">還沒有進行中的題目。在對話框輸入題目，或從下方選一題開始。</p>`}</section>
+  <section class="card tint"><h2>試試這些題目</h2><div class="row">${EX.map(e=>`<button class="chip" data-act="ex" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div></section>
+  <section class="card"><h2>家教的教學方式</h2><ul class="rules" style="padding-left:1.2em;margin:0"><li>先問你問題，不直接公布答案</li><li>答錯時，指出可能的觀念錯誤</li><li>答錯兩次給提示，第三次一起看這一步</li><li>最後帶你驗算並整理觀念重點</li></ul></section>`;
+}
+V.practice=()=>{
+  if(!P)newSet({n:5});
+  const f=P.f,filt=[['全部',{}],...UNITS.map((u,i)=>[u,{u:i}])];
+  const head=`<div class="row" style="margin-bottom:16px"><div class="sp"><h1 style="margin:0">數學練習</h1><p class="mut" style="margin:0">${f.c?`觀念加強：${f.c}`:f.u!==undefined?`單元：${UNITS[f.u]}`:'國一上學期綜合練習'}${P.task?' · 待完成練習':''}</p></div>
+   <div class="filters" role="group" aria-label="選擇單元">${filt.map(([n,o])=>`<button class="fbtn" aria-pressed="${!f.c&&f.u===o.u}" data-act="filter" data-v="${o.u===undefined?'':o.u}">${n}</button>`).join('')}</div></div>`;
+  const k=P.res.filter(Boolean).length,done=P.fb&&P.i===P.qs.length-1;
+  const side=`<aside style="display:grid;gap:18px"><section class="card"><h2>本組成績</h2><div class="row" style="align-items:flex-end"><span class="big">${k}</span><span class="mut" style="padding-bottom:8px">/ ${P.res.length} 題答對</span></div>
+    <div class="dots" style="margin-top:12px">${P.qs.map((q,i)=>`<i class="${i<P.res.length?(P.res[i]?'o':'x'):i===P.i?'c':''}">${i+1}</i>`).join('')}</div></section>
+   <section class="card tint"><h2>累計表現</h2><p style="margin:0">累計答題 <b class="num">${totals().d}</b> 題，整體正確率 <b class="num">${totals().p}%</b></p><p class="mut" style="margin:6px 0 0;font-size:14px">每一題都會更新「學習成果」與「家長報告」。</p></section></aside>`;
+  if(done&&P.summary){
+    const n=P.qs.length,cs=[...new Set(P.qs.map(i=>BANK[i].c))];
+    return `<div class="wrap">${head}<div class="prac"><section class="card"><h2>這組練習完成了</h2><div class="row"><span class="big">${Math.round(k/n*100)}%</span><span class="mut">答對 ${k} / ${n} 題</span></div>
+     <p style="margin-top:12px">${k===n?'全對！這幾個觀念掌握得很穩。':k/n>=.6?'表現不錯，錯的題目建議請 AI 家教帶你再想一次。':'沒關係，錯誤是找出觀念漏洞的好機會，試試用 AI 家教一步步拆解。'}</p>
+     <table style="margin:10px 0 16px"><thead><tr><th>觀念</th><th>本組</th><th style="text-align:right">累計正確率</th></tr></thead><tbody>${cs.map(c=>{const r=P.qs.map((q,i)=>BANK[q].c===c?P.res[i]:null).filter(x=>x!==null);return `<tr><td>${c}</td><td class="r">${r.filter(Boolean).length} / ${r.length}</td><td class="r" style="text-align:right">${Math.round(acc(c)*100)}%</td></tr>`}).join('')}</tbody></table>
+     <div class="row"><button class="btn pri" data-act="again">再練一組</button><a class="btn" href="#progress">查看學習成果</a><a class="btn" href="#tutor">問 AI 家教</a></div></section>${side}</div></div>`;
+  }
+  const q=BANK[P.qs[P.i]],fb=P.fb;
+  const opts=q.t==='mc'?`<div class="opts">${q.o.map((o,i)=>`<button class="opt ${fb?(i===q.a?'right':i===P.sel?'wrong':''):P.sel===i?'sel':''}" data-act="opt" data-v="${i}" ${fb?'disabled':''} aria-pressed="${P.sel===i}"><b>${'ABCD'[i]}</b>${o}</button>`).join('')}</div>`
+   :`<form id="pf" class="row"><label for="pa" class="sp" style="display:flex"><input class="inp" id="pa" inputmode="text" autocomplete="off" placeholder="輸入答案，例如 8 或 3/4" value="${esc(P.val)}" ${fb?'disabled':''} aria-label="你的答案"></label>${fb?'':'<button class="btn pri">送出答案</button>'}</form>`;
+  const fbH=fb?`<div class="fb ${fb.ok?'ok':'no'}" role="status"><h3>${fb.ok?'答對了！':'這題答錯了'}</h3>${!fb.ok?`<p>正確答案：<b class="num">${q.t==='mc'?q.o[q.a]:fr(Math.round(q.v*12),12)}</b></p>${fb.msg?`<p><b>可能的觀念錯誤：</b>${fb.msg}</p>`:''}`:''}<b>解析</b><ol>${q.exp.map(e=>`<li>${e}</li>`).join('')}</ol></div>
+   <div class="row" style="margin-top:16px">${P.i<P.qs.length-1?'<button class="btn pri" data-act="next">下一題</button>':'<button class="btn pri" data-act="sum">看這組結果</button>'}${!fb.ok?`<button class="btn" data-act="ask" data-v="${P.qs[P.i]}">請 AI 家教帶我想</button>`:''}</div>`
+   :(q.t==='mc'?`<div class="row" style="margin-top:18px"><button class="btn pri" data-act="submit" ${P.sel===null?'disabled':''}>送出答案</button></div>`:'');
+  return `<div class="wrap">${head}<div class="prac"><section class="card"><div class="row"><b>第 ${P.i+1} / ${P.qs.length} 題</b><span class="tag">${q.c}</span><span class="sp"></span><span class="mut" style="font-size:14px">${q.t==='mc'?'選擇題':'填充題'}</span></div>
+   <div style="margin-top:10px">${bar((P.i+(fb?1:0))/P.qs.length*100)}</div><div class="q">${q.q}</div>${opts}${fbH}</section>${side}</div></div>`;
+};
+function trendData(){const n=S.trend.length;return S.trend.map((v,i)=>({l:md(ago((n-i)*7)),v})).concat({l:'本週',v:wkAcc()})}
+function drawTrend(){
+  const s=$('#trend');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const d=trendData(),n=d.length,m={l:42,r:46,t:16,b:30},lo=50,hi=100;
+  const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Y=v=>m.t+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(H-m.t-m.b);
+  let g='';for(const v of [50,75,100])g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+  const pts=d.map((p,i)=>`${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`);
+  g+=`<path d="M${X(0)},${Y(lo)} L${pts.join(' L')} L${X(n-1)},${Y(lo)} Z" fill="var(--pri)" opacity=".12"/><path d="M${pts.join(' L')}" fill="none" stroke="var(--pri)" stroke-width="3" stroke-linejoin="round"/>`;
+  d.forEach((p,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===n-1?6:4}" fill="${i===n-1?'var(--pri)':'var(--card)'}" stroke="var(--pri)" stroke-width="2"/>`;if(W>=520||i%2===0||i===n-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${p.l}</text>`});
+  g+=`<text x="${X(n-1)+10}" y="${Y(d[n-1].v)+5}" style="fill:var(--ink);font-weight:700">${d[n-1].v}%</text>`;
+  s.innerHTML=g;
+}
+const roT=new ResizeObserver(drawTrend);
+const wkBars=()=>{const mx=Math.max(60,...S.week);return `<div class="wk">${S.week.map((v,i)=>{const d=ago(6-i);return `<div class="${i===6?'today':''}"><b>${Math.round(v)}</b><i style="height:${v/mx*150}px"></i><span>${i===6?'今天':'週'+'日一二三四五六'[d.getDay()]}</span></div>`}).join('')}</div>`};
+V.progress=()=>{
+  const T=totals(),m7=sum7(),dif=m7-S.prev7,cs=Object.keys(S.stats);
+  const col=(lv,color)=>{const xs=cs.filter(c=>level(c)===lv).sort((a,b)=>acc(b)-acc(a));return `<section class="card"><div class="colh"><i style="background:${color}"></i><h2 style="margin:0">${LV[lv]}</h2><span class="sp"></span><span class="tag">${xs.length} 個觀念</span></div>${xs.map(c=>`<div class="crow"><div><b>${c}</b> <span class="mut" style="font-size:13px">${UNITS[CON[c]]}</span></div><span class="pct">${Math.round(acc(c)*100)}%</span>${bar(acc(c)*100,lv)}</div>`).join('')||'<p class="mut">目前沒有</p>'}</section>`};
+  return `<div class="wrap"><h1>學習成果</h1><p class="mut">本週正確率 ${wkAcc()}%，比 6 週前${wkAcc()>=S.trend[0]?'提升':'下降'} ${Math.abs(wkAcc()-S.trend[0])} 個百分點；紅色區塊的觀念還需要多練習。</p>
+  <div class="kpis" style="margin:18px 0"><div class="kpi"><div class="d">近 7 天學習時間</div><div class="v">${m7}<small>分鐘</small></div><div class="d ${dif>=0?'up':'down'}">${dif>=0?'▲':'▼'} 比前 7 天${dif>=0?'多':'少'} ${Math.abs(dif)} 分鐘</div></div>
+   <div class="kpi"><div class="d">累計答題數</div><div class="v">${T.d}<small>題</small></div><div class="d">本週 ${S.wk.d} 題</div></div>
+   <div class="kpi"><div class="d">整體正確率</div><div class="v">${T.p}<small>%</small></div><div class="d">答對 ${T.o} 題</div></div>
+   <div class="kpi"><div class="d">AI 家教引導</div><div class="v">${S.tutorCount}<small>次</small></div><div class="d">連續學習 ${S.streak} 天</div></div></div>
+  <div class="grid"><section class="card s5"><h2>每日學習時間（分鐘）</h2>${wkBars()}</section>
+   <section class="card s7"><h2>每週正確率走勢</h2><div class="fig" id="trendBox"><svg id="trend" role="img" aria-label="近七週正確率折線圖"></svg></div></section>
+   <section class="card s12"><h2>單元進度</h2>${UNITS.map((u,i)=>`<div class="row" style="padding:8px 0"><b style="width:12em;white-space:nowrap">第 ${i+1} 章 ${u}</b><div class="sp">${bar(S.unitProg[i],S.unitProg[i]>=100?'ok':'')}</div><span class="num" style="width:3em;text-align:right">${S.unitProg[i]}%</span></div>`).join('')}</section></div>
+  <h2 style="margin:28px 0 12px">觀念掌握狀況</h2><p class="mut" style="margin-top:-6px">正確率 80% 以上為已掌握、65–79% 為學習中、低於 65% 為待加強。</p>
+  <div class="cgrid">${col('ok','var(--ok)')}${col('mid','var(--warn)')}${col('bad','var(--bad)')}</div></div>`;
+};
+function report(){
+  const T=totals(),m7=sum7(),dif=m7-S.prev7,cs=Object.keys(S.stats),weak=cs.filter(c=>level(c)==='bad').sort((a,b)=>acc(a)-acc(b)),good=cs.filter(c=>level(c)==='ok').sort((a,b)=>acc(b)-acc(a)).slice(0,3);
+  const sum=`本週小安共學習 ${m7} 分鐘，比前一週${dif>=0?'多':'少'} ${Math.abs(dif)} 分鐘；本週答題 ${S.wk.d} 題，正確率 ${wkAcc()}%。${good.length?`「${good.join('」「')}」已經穩定掌握，`:''}${weak.length?`目前最需要加強的是「${weak.slice(0,2).join('」與「')}」。`:'目前沒有明顯弱點。'}`;
+  return {T,m7,dif,weak,good,sum};
+}
+V.parent=()=>{
+  const r=report(),from=md(ago(6)),to=md(new Date());
+  return `<section class="pband"><div class="wrap"><div class="row"><span class="tag">家長檢視</span><span class="mut" style="font-size:14px">${from} – ${to} 學習週報</span></div>
+   <h1 style="margin-top:10px">小安這週${r.dif>=0?'學習時間穩定增加':'學習時間比上週少'}，${r.weak[0]?r.weak[0]+'需要多陪練':'各觀念都在穩定進步'}</h1><p style="max-width:70ch">${r.sum}</p>
+   <div class="row"><button class="btn pri" data-act="copy">複製報告摘要</button><a class="btn" href="#progress">看完整學習成果</a></div></div></section>
+  <div class="wrap"><div class="kpis"><div class="kpi"><div class="d">本週學習時間</div><div class="v">${r.m7}<small>分鐘</small></div><div class="d ${r.dif>=0?'up':'down'}">${r.dif>=0?'▲':'▼'} ${Math.abs(r.dif)} 分鐘</div></div>
+   <div class="kpi"><div class="d">本週正確率</div><div class="v">${wkAcc()}<small>%</small></div>${(d=>`<div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} 比上週${d>=0?'高':'低'} ${Math.abs(d)} 個百分點</div>`)(wkAcc()-S.trend[S.trend.length-1])}</div>
+   <div class="kpi"><div class="d">待完成練習</div><div class="v">${S.tasks.filter(t=>!t.done).length}<small>項</small></div><div class="d">已完成 ${S.tasks.filter(t=>t.done).length} 項</div></div></div>
+  <div class="grid" style="margin-top:18px">
+   <section class="s8" style="display:grid;gap:18px;align-content:start"><h2 style="margin:0">需要關注的學習弱點</h2>
+    ${r.weak.slice(0,3).map(c=>{const a=advOf(c),ms=S.misc.filter(m=>m.c===c&&m.l!=='練習題錯誤').sort((x,y)=>y.n-x.n);return `<article class="card weak"><div class="hd"><h3 style="margin:0;font-size:18px">${c}</h3><span class="tag bad">正確率 ${Math.round(acc(c)*100)}%</span><span class="mut" style="font-size:14px">${UNITS[CON[c]]}</span><span class="sp"></span><button class="btn sm" data-act="assign" data-v="${c}">指派 5 題加強練習</button></div>
+     <p style="margin:0"><b>問題在哪：</b>${a.why}${ms.length?`<br><span class="mut">AI 家教偵測到的錯誤：${ms.map(m=>`${m.l}（${m.n} 次）`).join('、')}</span>`:''}</p>
+     <div><b>改善方向</b><ul>${a.how.map(x=>`<li>${x}</li>`).join('')}</ul></div><p style="margin:0;background:var(--hiSoft);padding:8px 12px;border-radius:10px"><b>家長可以這樣做：</b>${a.home}</p></article>`}).join('')||'<p class="card">目前沒有明顯的弱點，繼續保持！</p>'}
+   </section>
+   <aside class="s4" style="display:grid;gap:18px;align-content:start">
+    <section class="card tint"><h2>進步亮點</h2><ul class="list">${r.good.map(c=>`<li><span class="tag ok">${Math.round(acc(c)*100)}%</span><b>${c}</b></li>`).join('')}</ul></section>
+    <section class="card"><h2>通知設定</h2>${[['weekly','每週學習週報'],['weak','出現新弱點時提醒'],['idle','連續 3 天未學習時提醒']].map(([k,n])=>`<div class="switch"><span class="sp">${n}</span><button class="tg" data-act="tg" data-v="${k}" aria-pressed="${S.notify[k]}" aria-label="${n}"></button></div>`).join('')}<p class="mut" style="font-size:13px;margin:8px 0 0">原型僅儲存偏好，尚未實際寄送通知。</p></section>
+   </aside>
+   <section class="card s12"><h2>近期學習紀錄</h2><div class="scroll"><table class="stack"><thead><tr><th>時間</th><th>活動</th><th>結果</th></tr></thead><tbody>${S.log.slice(0,8).map(l=>`<tr><td class="r" data-l="時間">${esc(l.t)}</td><td data-l="活動">${esc(l.a)}</td><td class="r" data-l="結果">${esc(l.r)}</td></tr>`).join('')}</tbody></table></div><div id="copyOut"></div></section>
+  </div></div>`;
+};
+function render(){
+  const r=route();
+  $('#nav').innerHTML=ROUTES.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${ico(k)}<span>${n}</span></a>`).join('');
+  roT.disconnect();
+  $('#view').innerHTML=V[r]();
+  document.title=(r==='home'?'':ROUTES.find(x=>x[0]===r)[1]+' · ')+'思路 AI 數學家教';
+  if(r==='tutor'){if(!S.chat.length){S.chat.push({r:'ai',h:'嗨，小安！我是你的數學家教。把卡住的題目打給我，我不會直接告訴你答案，而是陪你一步步想。'});startLesson({k:'lin',a:[3,5,20]},'3x + 5 = 20 要怎麼解？')}paintChat();paintSide()}
+  if(r==='progress'){const b=$('#trendBox');if(b)roT.observe(b)}
+}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h;window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const v=el.dataset.v,a=el.dataset.act;
+  if(a==='ex'){go('tutor');setTimeout(()=>reply(v),0)}
+  else if(a==='chip'){if(v==='再來一題類似的'){const sp=variant(S.last||'lin');me(v);startLesson(sp)}else if(v==='換一題'){me(v);S.lesson=null;ai('好！輸入新的題目，或點一個範例：',EX.slice(0,4));paintSide()}else reply(v)}
+  else if(a==='hint')hint();
+  else if(a==='endlesson'){S.lesson=null;save();ai('這題先停在這裡。想練哪一題呢？',EX.slice(0,4));paintSide()}
+  else if(a==='newchat'){S.chat=[];S.lesson=null;chips=[];save();ai('新的對話開始了。輸入一題數學題吧！',EX.slice(0,4));paintSide()}
+  else if(a==='task'){const t=S.tasks.find(x=>x.id===v);newSet({u:t.u,c:t.c,n:t.n,task:t.id});go('practice')}
+  else if(a==='quick'){const t=S.tasks.find(x=>!x.done);if(t)newSet({u:t.u,c:t.c,n:t.n,task:t.id});else newSet({n:5});go('practice')}
+  else if(a==='unit'){newSet({u:+v,n:5});go('practice')}
+  else if(a==='cprac'){newSet({c:v,n:3});go('practice')}
+  else if(a==='filter'){newSet(v===''?{n:5}:{u:+v,n:5});render()}
+  else if(a==='opt'){P.sel=+v;render()}
+  else if(a==='submit')submit();
+  else if(a==='next'){P.i++;P.sel=null;P.fb=null;P.val='';render();window.scrollTo(0,0)}
+  else if(a==='sum'){P.summary=true;render()}
+  else if(a==='again'){newSet({...P.f,task:null});render()}
+  else if(a==='ask'){const q=BANK[+v];const t=q.q.replace(/<[^>]+>/g,'').replace(/[，,]?\s*(x|a)?\s*=\s*？.*$|（.*）|= ？/g,'').trim();go('tutor');setTimeout(()=>{const sp=parse(t);if(sp)startLesson(sp,t);else{me('我想弄懂這題：'+t);ai(`這題的關鍵觀念是「${q.c}」。我們先回想：${q.exp[0]}。你覺得下一步該怎麼做？`,['提示'])}},0)}
+  else if(a==='assign'){S.tasks.unshift({id:'p'+Date.now(),title:`${v} 加強練習（家長指派）`,u:CON[v],c:v,n:5,due:'本週',done:false});save();toast(`已指派「${v}」5 題到小安的待完成練習`)}
+  else if(a==='tg'){S.notify[v]=!S.notify[v];save();el.setAttribute('aria-pressed',S.notify[v])}
+  else if(a==='copy'){const r=report(),txt=`【思路 AI 家教｜小安學習週報】\n${r.sum}\n需要加強：${r.weak.map(c=>`${c}（${Math.round(acc(c)*100)}%）`).join('、')||'無'}\n建議：${r.weak[0]?advOf(r.weak[0]).how.join('；'):'持續目前的學習節奏'}`;
+    const done=()=>toast('已複製報告摘要');const fail=()=>{$('#copyOut').innerHTML=`<p class="mut" style="margin-top:12px">無法自動複製，請手動選取以下文字：</p><pre class="copy">${esc(txt)}</pre>`};
+    try{navigator.clipboard.writeText(txt).then(done,fail)}catch(err){fail()}}
+  else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}S=seed();LS=null;P=null;chips=[];render();toast('已重設為示範資料')}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='cf'){const i=$('#ci');const t=i.value;i.value='';reply(t);i.focus()}
+  if(e.target.id==='pf'){P.val=$('#pa').value;submit()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='pa'&&P)P.val=e.target.value});
+setInterval(()=>{const r=route();if(document.visibilityState==='visible'&&(r==='tutor'||r==='practice')){S.week[6]+=1/3;save()}},20000);
+render();
+}
+</script>
+</body>
+</html>
