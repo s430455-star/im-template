@@ -243,6 +243,31 @@ details.qi[open] .qs{display:none}
 .fb .tag{background:var(--card)}
 .fb .num{font-family:Outfit,"Noto Sans TC",sans-serif}
 .fb h3+h3,.fb p+h3,.fb ol+h3{margin-top:10px}
+.modesw{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--pri);color:var(--pri);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.modesw:hover{background:color-mix(in srgb,var(--pri) 10%,transparent)}
+body.pmode .top{border-bottom:3px solid var(--ink)}
+body.pmode .modesw{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pmtag{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.demo-note{margin:14px 0 0;font-size:13px;color:var(--mut);border-left:3px solid var(--hi);padding:4px 10px;background:var(--card);border-radius:0 8px 8px 0;max-width:80ch}
+.tag.demo{background:var(--hiSoft);color:var(--warn);border-color:transparent}
+.nodata{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.nodata b{color:var(--warn)}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.wrow:first-of-type{border-top:0}
+.crit{margin-bottom:18px}.crit ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:15px}
+.skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:18px}
+.sk h3{font-size:14px;color:var(--mut);margin:14px 0 4px}.sk p{margin:0;font-size:15px}
+.skd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.skd dt{font-size:13px;color:var(--mut)}.skd dd{margin:0;font:700 20px Outfit,"Noto Sans TC",sans-serif}
+.cmp{padding:12px 0;border-top:1px solid var(--line)}.cmp:first-of-type{border-top:0}
+.cbar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-top:8px;font-size:14px}
+.cbar b{text-align:right;font-family:Outfit,"Noto Sans TC",sans-serif;white-space:nowrap}
+.cbar.prev .bar i{background:color-mix(in srgb,var(--pri) 30%,var(--soft))}.cbar.prev{color:var(--mut)}
+.wk.sm{height:170px}.wk.sm span{text-align:center;line-height:1.3;font-size:12px}
+.adv ul{padding-left:1.1em;margin:0;display:grid;gap:12px}.adv li div{font-size:15px}
+.adv .ev{font-size:13px!important;color:var(--mut);margin-top:2px}
+.adv.ok{border-top:4px solid var(--ok)}.adv.bad{border-top:4px solid var(--bad)}.adv:not(.ok):not(.bad){border-top:4px solid var(--pri)}
+@media(max-width:760px){.modesw{min-height:34px;padding:0 10px;font-size:13px;margin-left:auto}}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -254,6 +279,7 @@ details.qi[open] .qs{display:none}
     <span>思路 <small>AI 數學家教</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="主要導覽"></nav>
+  <a class="modesw" id="modesw" href="#p-home">家長模式</a>
   <div class="who"><div class="av" aria-hidden="true">安</div><span>林小安 · 國一</span></div>
 </div></header>
 <main id="view"><div class="wrap"><h1>思路 AI 數學家教</h1><p class="mut">正在載入學習資料…</p></div></main>
@@ -309,15 +335,6 @@ const BANK=[
 {u:2,c:'分配律',q:'解方程式 <span class=m>5(x + 2) = 35</span>，x = ？',t:'in',v:5,exp:['展開：5x + 10 = 35','5x = 25，x = 5','也可以兩邊先同除以 5：x + 2 = 7'],miss:[[33/5,'括號外的 5 要乘以括號內的「每一項」，2 也要乘 5。'],[33,'5(x + 2) 要先展開或先除以 5，不能直接把 2 移過去。']]},
 {u:2,c:'列式與應用',q:'某數的 3 倍再減去 4 等於 11，某數是多少？',t:'in',v:5,exp:['設某數為 x','列式：3x − 4 = 11','3x = 15，x = 5'],miss:[[23/3,'「3 倍再減 4」是 3x − 4，不是 3(x − 4)。'],[7/3,'題目說「減去」4，移項後要變成加 4。']]}
 ];
-const ADV={
-'分數加減':{why:'常把分母直接相加，或通分後分子忘了一起擴分。',how:['先用「披薩切片」的圖像理解為什麼要通分','每題先寫出最小公分母，再寫擴分後的分子','完成後檢查是否約分到最簡分數'],home:'可以請孩子用自己的話說明「為什麼 1/2 + 1/3 不等於 2/5」。'},
-'分配律':{why:'括號外的數只乘了括號內的第一項。',how:['展開時用箭頭標出每一項的乘法','練習先展開再移項的固定順序'],home:'請孩子示範一題給您看，講解過程比答案更重要。'},
-'乘方運算':{why:'負數次方的正負號判斷不穩，也會把次方誤當成乘法。',how:['把 (−2)³ 寫成連乘再計算','區分 (−2)² 與 −2² 的差別'],home:'用「負號個數是奇數還是偶數」的口訣幫孩子複習。'},
-'列式與應用':{why:'把文字轉成算式時，順序與「比…多／少」的方向容易寫反。',how:['先圈出題目中的關鍵字（倍、多、少、共）','把列好的式子用一句話讀回去，檢查是否符合題意'],home:'生活中可以出簡單題，例如「零用錢的 2 倍再多 50 元」。'},
-'一元一次方程式':{why:'移項時沒有變號，或係數用減法而非除法消去。',how:['用「天平兩邊做一樣的事」理解等量公理','每解完一題都把答案代回驗算'],home:'鼓勵孩子養成驗算習慣，比多寫幾題更有效。'},
-'分數乘除':{why:'除以分數時忘了乘倒數，或結果正負號判斷錯誤。',how:['先決定正負號，再算數值','除法一律改寫成乘以倒數'],home:'請孩子說明「除以 1/2 為什麼會變大」。'},
-'公因數與公倍數':{why:'最大公因數與最小公倍數容易混淆。',how:['先判斷答案應該比原數大還是小','用短除法把兩者一起求出來對照'],home:'可以用「分組、排隊」的生活例子說明兩者差別。'}};
-const advOf=c=>ADV[c]||{why:'此觀念練習量尚少，正確率還不穩定。',how:['先回到課本例題複習定義','每天 3 題小練習，持續一週'],home:'多給孩子肯定，穩定練習比一次大量練習有效。'};
 
 /* ========= 狀態（目前存在瀏覽器；未來改為帳號資料庫） ========= */
 const KEY='silu-tutor-v1';
@@ -333,24 +350,26 @@ function seed(){
     tasks:[{id:'t1',title:'分數的加減 小練習',u:1,c:'分數加減',n:3,due:'今天',done:false},{id:'t2',title:'一元一次方程式 基礎題',u:2,n:4,due:'明天',done:false},{id:'t3',title:'整數運算 綜合複習',u:0,n:5,due:'週五',done:false}],
     misc:[{c:'分數加減',l:'分母直接相加',n:4},{c:'分配律',l:'括號外的數只乘第一項',n:3},{c:'乘方運算',l:'負數次方的正負號判斷',n:2},{c:'列式與應用',l:'「比…多」的列式方向寫反',n:2}],
     log:[{t:stamp(ago(1)),a:'AI 家教：解 2x + 3 = 11',r:'完成 3 個步驟'},{t:stamp(ago(1)),a:'練習：分數的運算 10 題',r:'答對 6 / 10'},{t:stamp(ago(2)),a:'練習：整數的運算 8 題',r:'答對 8 / 8'},{t:stamp(ago(4)),a:'AI 家教：1/2 + 1/3',r:'完成 3 個步驟'},{t:stamp(ago(5)),a:'練習：一元一次方程式 6 題',r:'答對 4 / 6'}],
-    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null,engine:2,sessions:seedSessions(),qb:{hist:[],vars:{}}};
+    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null,engine:2,sessions:seedSessions(),qb:{hist:[],vars:{}},prlog:[],mins:{},needDemo:true};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
 if(!S.sessions)S.sessions=seedSessions();
+if(!S.lrv)S.needDemo=true;
 if(S.engine!==3){S.engine=3;S.lesson=null;S.chat=[];S.sessions.forEach(x=>{if(x.st==='進行中')x.st='中途結束'})}
-S.sessions.forEach(x=>{if(x.lv)return;const lastOk=x.ans.length&&x.ans[x.ans.length-1].ok;
-  if(x.st==='已理解'){x.lv='已掌握';x.st='已完成'}else if(x.st==='需再練習'){x.lv=lastOk?'學習中':'尚未理解';x.st='已完成'}else x.lv=x.ans.some(a=>a.ok)?'學習中':'尚未理解'});
+function migSes(){S.sessions.forEach(x=>{if(x.lv)return;const lastOk=x.ans.length&&x.ans[x.ans.length-1].ok;
+  if(x.st==='已理解'){x.lv='已掌握';x.st='已完成'}else if(x.st==='需再練習'){x.lv=lastOk?'學習中':'尚未理解';x.st='已完成'}else x.lv=x.ans.some(a=>a.ok)?'學習中':'尚未理解'})}
+migSes();
 {const t0=new Date();t0.setHours(0,0,0,0);const p=S.day.split('-').map(Number);const d0=new Date(p[0],p[1]-1,p[2]);const diff=Math.round((t0-d0)/864e5);
  if(diff>0){S.week=S.week.concat(Array(Math.min(diff,7)).fill(0)).slice(-7);S.day=dayKey(new Date())}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{_LI=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const acc=c=>{const s=S.stats[c];return s.d?s.o/s.d:0};
-const level=c=>{const a=acc(c);return a>=.8?'ok':a>=.65?'mid':'bad'};
+const level=c=>{if(!S.stats[c]||!S.stats[c].d)return 'none';const a=acc(c);return a>=.8?'ok':a>=.65?'mid':'bad'};
 const LV={ok:'已掌握',mid:'學習中',bad:'尚未理解'};
 const totals=()=>{let d=0,o=0;for(const k in S.stats){d+=S.stats[k].d;o+=S.stats[k].o}return{d,o,p:d?Math.round(o/d*100):0}};
-const wkAcc=()=>S.wk.d?Math.round(S.wk.o/S.wk.d*100):0;
-const sum7=()=>Math.round(S.week.reduce((a,b)=>a+b,0));
+const wkAcc=()=>pStats(0).acc;
+const sum7=()=>pStats(0).min;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)};
 
 /* ========= AI 家教引擎（模擬）：每種題型拆成「引導步驟」，不先公布答案 =========
@@ -606,7 +625,7 @@ function startLesson(sp,txt,echo=true){
   if(txt&&echo)me(txt);
   LS=build(sp);
   const id='s'+Date.now();
-  S.sessions.unshift({id,t:stamp(),q:txt||plain(LS.title),cat:LS.cat,ans:[],miss:[],hints:[],st:'進行中',lv:'尚未理解'});
+  S.sessions.unshift({id,t:stamp(),ts:Date.now(),q:txt||plain(LS.title),cat:LS.cat,ans:[],miss:[],hints:[],st:'進行中',lv:'尚未理解'});
   if(S.sessions.length>30)S.sessions.length=30;
   S.lesson={...sp,i:0,t:0,x:{lv:'尚未理解'},sid:id};S.last=sp.k;S.tutorCount++;
   ai(`<div class="judge"><b>觀念判斷</b>這題屬於「<b>${LS.cat}</b>」（${LS.unit}），會用到：${LS.uses.map(u=>`<span class="tag">${u}</span>`).join(' ')}</div>${LS.intro}`);
@@ -685,7 +704,8 @@ function submit(){
   if(q.t==='mc'){if(P.sel===null)return;ok=P.sel===q.a;if(!ok)msg=q.miss[P.sel]||''}
   else{const v=num(P.val);if(v===null){toast('請輸入數字或分數，例如 3/4、−2');return}ok=eq(v,q.v);if(!ok){const f=q.miss.find(m=>eq(v,m[0]));msg=f?f[1]:''}}
   P.fb={ok,msg};P.res.push(ok);
-  S.stats[q.c].d++;S.wk.d++;if(ok){S.stats[q.c].o++;S.wk.o++}
+  S.stats[q.c].d++;if(ok)S.stats[q.c].o++;
+  (S.prlog=S.prlog||[]).push({i:P.qs[P.i],a:q.t==='mc'?q.o[P.sel]:String(P.val).trim(),ok,ts:Date.now(),e:ok?null:(q.t==='mc'?'E0':prErr(P.qs[P.i],num(P.val))),h:msg});
   if(!ok&&msg)logMiss(q.c,'練習題錯誤');
   if(P.i===P.qs.length-1)finishSet();
   save();render();
@@ -894,7 +914,7 @@ function kpStat(k){
   const h=qbS().hist.filter(x=>x.kp===k),n=h.length,o=h.filter(x=>x.ok).length;
   let streak=0;for(let i=n-1;i>=0&&h[i].ok;i--)streak++;
   const l3=h.slice(-3),l2=h.slice(-2);
-  const lv=!n?'尚未練習':l3.length===3&&l3.every(x=>x.ok)?'已掌握':l2.some(x=>!x.ok)?'尚未掌握':'學習中';
+  const lv=!n?'尚未練習':l3.length===3&&l3.every(x=>x.ok)&&new Set(l3.map(x=>x.id)).size>=2?'已掌握':l2.some(x=>!x.ok)?'尚未掌握':'學習中';
   const errs={};h.filter(x=>!x.ok).forEach(x=>errs[x.e]=(errs[x.e]||0)+1);
   return {n,o,p:n?Math.round(o/n*100):0,streak,lv,errs};
 }
@@ -945,12 +965,14 @@ function bpAuto(){const r=firstRec();bpStart('auto',[],r.id);BP.startRec=r}
 function bpSubmit(){
   const q=qget(BP.id);if(!q||BP.fb&&BP.fb.ok)return;
   const d=diagnose(q,BP.val);if(!d){toast('請輸入數字或分數，例如 3/4、−2、1又1/2');return}
-  qbS().hist.push({id:q.id,kp:q.kp,diff:q.diff,a:String(BP.val).trim(),ok:d.ok,e:d.ok?null:d.e,why:d.ok?'':d.why,t:stamp(),q:plain(q.q)});
+  qbS().hist.push({id:q.id,kp:q.kp,diff:q.diff,a:String(BP.val).trim(),ok:d.ok,e:d.ok?null:d.e,why:d.ok?'':d.why,t:stamp(),ts:Date.now(),q:plain(q.q)});
   if(qbS().hist.length>400)qbS().hist.splice(0,qbS().hist.length-400);
-  const c=KP_CON[q.kp];if(S.stats[c]){S.stats[c].d++;if(d.ok)S.stats[c].o++}S.wk.d++;if(d.ok)S.wk.o++;
+  const c=KP_CON[q.kp];if(S.stats[c]){S.stats[c].d++;if(d.ok)S.stats[c].o++}
   if(!d.ok&&d.e!=='E0')logMiss(c,ERRN(d.e));
   S.log.unshift({t:stamp(),a:`題庫 ${q.gen?'系統出題':q.id}：${plain(q.q)}`,r:d.ok?'答對':`答錯（${ERRN(d.e)}）`});if(S.log.length>60)S.log.length=60;
-  BP.n++;if(d.ok)BP.k++;BP.fb=d;BP.sol=d.ok;BP.rec=recommend(q,d.ok);save();render();
+  BP.n++;if(d.ok)BP.k++;BP.fb=d;BP.sol=d.ok;BP.rec=recommend(q,d.ok);
+  if(BP.task&&BP.mode==='list'&&BP.pos===BP.queue.length-1){const t=S.tasks.find(x=>x.id===BP.task);if(t&&!t.done){t.done=true;toast('已完成家長指派的練習')}}
+  save();render();
 }
 function bpGo(id,mode){BP.id=id;if(mode)BP.mode=mode;BP.val='';BP.fb=null;BP.hint=false;BP.sol=false;BP.rec=null;BP.startRec=null;render();window.scrollTo(0,0)}
 function bpNext(){
@@ -959,15 +981,121 @@ function bpNext(){
   if(BP.rec)bpGo(BP.rec.id,'auto');
 }
 
+/* ========= 統一學習紀錄（單一資料來源） =========
+   家長模式、首頁與學習成果的「每週」數字全部由 learnItems() 計算，資料來源：
+   S.qb.hist（題庫作答）、S.prlog（數學練習作答）、S.sessions（AI 家教教學紀錄）、S.mins（每日學習分鐘）。
+   未來改接資料庫時，只要讓 learnItems() 改讀後端資料即可。 */
+const DAY=864e5;
+const SKILLS=['分數加法','分數減法','通分','約分','分數混合運算','生活應用題'];
+const SK_DESC={'分數加法':'異分母、正負分數的加法','分數減法':'異分母、正負分數的減法','通分':'找最小公分母並擴分','約分':'化成最簡分數','分數混合運算':'先乘除後加減、括號優先','生活應用題':'把文字題轉成算式'};
+const QB_SK={'F-B01':['約分'],'F-B02':['通分'],'F-B03':['分數加法','通分'],'F-B04':['分數減法','通分'],'F-B05':['分數加法','通分'],'F-B06':['約分'],'F-B07':['約分'],'F-B08':['分數混合運算'],
+ 'F-A01':['分數加法','通分'],'F-A02':['分數減法','通分'],'F-A03':['分數混合運算'],'F-A04':['分數混合運算'],'F-A05':['分數混合運算'],'F-A06':['分數加法','通分'],'F-A07':['分數加法','分數減法','通分','約分'],
+ 'F-L01':['生活應用題','分數加法'],'F-L02':['生活應用題','分數減法'],'F-L03':['生活應用題'],'F-L04':['生活應用題'],'F-L05':['生活應用題','分數加法','分數減法']};
+const BANK_SK={8:['分數加法','通分'],9:['分數減法','通分'],10:['約分']};
+const BANK_ERR={8:[[3/7,'E1']],9:[[1/3,'E5'],[1,'E1']]};
+const ERR_PARENT={E1:'請孩子用「披薩切片」說明為什麼 1/2 + 1/3 不等於 2/5。',E2:'請孩子先說出兩個分母的倍數，再找出共同的最小倍數。',E3:'提醒孩子擴分時「分母乘幾，分子也乘幾」，可以請他把乘數寫在旁邊。',
+ E4:'寫完答案後，請孩子養成問自己「還能不能再約分？」的習慣。',E5:'請孩子先判斷答案是正還是負，再計算數字。',E6:'請孩子在算式上圈出「要先算的部分」再動筆。',E7:'請孩子用一句話說出題目在問什麼，再決定用加、減、乘或除。'};
+const SK_NEXT={'約分':'分數混合運算','通分':'分數加法','分數加法':'分數混合運算','分數減法':'分數混合運算','分數混合運算':'生活應用題','生活應用題':null};
+function tsOfStamp(t){const m=String(t||'').match(/(\d+)\/(\d+)\s+(\d+):(\d+)/);if(!m)return 0;const now=new Date();const d=new Date(now.getFullYear(),m[1]-1,+m[2],+m[3],+m[4]);if(d-now>DAY)d.setFullYear(d.getFullYear()-1);return +d}
+const dayStart=k=>{const d=ago(k);d.setHours(0,0,0,0);return +d};
+const per=w=>({w,from:dayStart(7*w+6),to:dayStart(7*w)+DAY-1,label:w===0?'本週':w===1?'上週':`${w} 週前`,range:`${md(ago(7*w+6))}–${md(ago(7*w))}`});
+const skOfQ=(id,q)=>QB_SK[id]||(q&&q.kp?({K1:['約分'],K2:[/−/.test(q.q)?'分數減法':'分數加法','通分'],K3:['分數加法','通分'],K4:['約分'],K5:['分數混合運算']})[q.kp]:[]);
+function tutorSk(s){return /分數加減/.test(s.cat||'')?[/\d\s*[-−]\s*\d+\//.test(s.q)?'分數減法':'分數加法','通分']:[]}
+function tutorErr(s){const t=(s.miss||[]).join(' ');return /分母直接/.test(t)?'E1':/公分母|公倍數/.test(t)?'E2':/擴分/.test(t)?'E3':/約分/.test(t)?'E4':/正負號|變號|相反數/.test(t)?'E5':'E0'}
+/* 把一次作答的對錯，分配到各個知識點（只記錄有根據的部分） */
+function attr(tags,ok,e){
+  if(ok)return tags.map(s=>({s,ok:true}));
+  if(e==='E4')return [...tags.filter(s=>s!=='約分').map(s=>({s,ok:true})),{s:'約分',ok:false,e}];
+  const OPS=['分數加法','分數減法'];
+  const b=e==='E1'?tags.filter(s=>OPS.includes(s)||s==='通分'):e==='E2'||e==='E3'?['通分']:e==='E5'?tags.filter(s=>OPS.includes(s)||s==='分數混合運算'):e==='E6'?['分數混合運算']:e==='E7'?['生活應用題']:tags;
+  return b.map(s=>({s,ok:false,e}));
+}
+var _LI=null;function lrDirty(){_LI=null}
+const prErr=(i,v)=>((BANK_ERR[i]||[]).find(x=>eq(v,x[0]))||[])[1]||'E0';
+function learnItems(){
+  if(_LI)return _LI;const out=[];let cur=null;
+  for(const h of qbS().hist){const ts=h.ts||tsOfStamp(h.t),q=qget(h.id);
+    const at={ts,a:h.a,ok:h.ok,e:h.ok?null:h.e,hint:h.ok?'':(QB_ERR.find(x=>x.id===h.e)||{}).hint||''};
+    if(cur&&cur.qid===h.id&&!cur.solved&&ts-cur.end<6*3600e3&&!!h.demo===cur.demo){cur.att.push(at);cur.end=ts}
+    else{cur={src:'bank',qid:h.id,q:h.q||(q?plain(q.q):h.id),ts,end:ts,demo:!!h.demo,sk:skOfQ(h.id,q),att:[at]};out.push(cur)}
+    if(h.ok)cur.solved=true}
+  for(const p of S.prlog||[]){const b=BANK[p.i];if(!b)continue;out.push({src:'practice',qid:'P'+p.i,q:plain(b.q),ts:p.ts,end:p.ts,demo:!!p.demo,sk:BANK_SK[p.i]||[],att:[{ts:p.ts,a:p.a,ok:p.ok,e:p.ok?null:p.e||'E0',hint:p.h||''}]})}
+  for(const s of S.sessions){if(!s.ans.length)continue;const ts=s.ts||tsOfStamp(s.t),done=s.st==='已完成';
+    out.push({src:'tutor',qid:s.id,q:s.q,ts,end:ts,demo:!!s.demo||String(s.id).startsWith('s-demo'),sk:tutorSk(s),lv:s.lv,st:s.st,ans:s.ans,hints:s.hints,miss:s.miss,
+      att:done?[{ts,a:'',ok:s.lv==='已掌握',e:s.lv==='已掌握'?null:tutorErr(s)}]:[]})}
+  out.sort((a,b)=>a.ts-b.ts);
+  out.forEach(it=>{const L=it.att;it.ok=L.length?L[L.length-1].ok:null;
+    it.result=it.src==='tutor'?(it.st==='已完成'?it.lv:it.st):!L.length?'未完成':L[0].ok?'答對':it.ok?'訂正後答對':'答錯'});
+  return _LI=out;
+}
+const atts=()=>learnItems().flatMap(it=>it.att.map(a=>({...a,src:it.src,qid:it.qid,sk:it.sk,demo:it.demo})));
+const skAtts=()=>atts().flatMap(a=>attr(a.sk,a.ok,a.e).map(o=>({...o,ts:a.ts,qid:a.qid,src:a.src})));
+const minsOf=k=>(S.mins||{})[dayKey(ago(k))]||0;
+function pStats(w){
+  const P=per(w),A=atts().filter(a=>a.ts>=P.from&&a.ts<=P.to),I=learnItems().filter(i=>i.att.length&&i.ts>=P.from&&i.ts<=P.to);
+  let min=0;const days=[];for(let k=7*w+6;k>=7*w;k--){const v=minsOf(k);min+=v;days.push({k,v})}
+  const o=A.filter(a=>a.ok).length;
+  return {...P,n:A.length,o,items:I.length,acc:A.length?Math.round(o/A.length*100):null,min:Math.round(min),days,has:A.length>0||min>0};
+}
+/* 掌握程度：不只看答對一次 — 最近 3 次都答對、且答對過至少 3 道不同題目，才算已掌握 */
+function skStat(s,until=Infinity){
+  const L=skAtts().filter(x=>x.s===s&&x.ts<=until),n=L.length,o=L.filter(x=>x.ok).length;
+  const l3=L.slice(-3),l2=L.slice(-2),dq=new Set(L.filter(x=>x.ok).map(x=>x.qid)).size;
+  const lv=!n?'尚無紀錄':l3.length===3&&l3.every(x=>x.ok)&&dq>=3&&o/n>=.6&&new Set(l3.map(x=>x.qid)).size>=2?'已掌握':o/n<.5||l2.length===2&&l2.every(x=>!x.ok)?'尚未理解':'學習中';
+  const errs={};L.filter(x=>!x.ok&&x.e&&x.e!=='E0').forEach(x=>errs[x.e]=(errs[x.e]||0)+1);
+  const top=Object.entries(errs).sort((a,b)=>b[1]-a[1])[0];
+  return {s,n,o,acc:n?Math.round(o/n*100):null,last:L[n-1]||null,lv,dq,errs,top:top?top[0]:null,streak:(()=>{let k=0;for(let i=n-1;i>=0&&L[i].ok;i--)k++;return k})()};
+}
+const skCls=v=>v==='已掌握'?'ok':v==='學習中'?'mid':v==='尚未理解'?'bad':'';
+/* 錯誤觀念是否已改善：最後一次出現後，相同知識點又答對 2 次以上才算改善 */
+function errStatus(until=Infinity,from=-Infinity){
+  const L=skAtts().filter(x=>x.ts<=until),out=[];
+  for(const E of QB_ERR){if(E.id==='E0')continue;const occ=L.filter(x=>!x.ok&&x.e===E.id);if(!occ.length)continue;
+    const last=Math.max(...occ.map(x=>x.ts)),sks=[...new Set(occ.map(x=>x.s))];
+    const after=L.filter(x=>x.ts>last&&x.ok&&sks.includes(x.s)).length;
+    const inP=new Set(occ.filter(x=>x.ts>=from).map(x=>x.ts)).size;
+    out.push({e:E.id,n:new Set(occ.map(x=>x.ts)).size,inP,last,sks,after,fixed:after>=2})}
+  return out;
+}
+const skQs=s=>QB.filter(q=>(QB_SK[q.id]||[]).includes(s)).sort((a,b)=>a.diff-b.diff);
+function skAdvice(st){
+  const qs=skQs(st.s),basic=qs.filter(q=>q.diff===1).map(q=>q.id).slice(0,2),todo=qs.filter(q=>!solved(q.id)).map(q=>q.id).slice(0,2);
+  if(st.lv==='尚無紀錄')return `還沒有這個重點的作答紀錄，建議先完成 ${basic.join('、')||qs.slice(0,2).map(q=>q.id).join('、')}。`;
+  if(st.lv==='尚未理解')return `${st.top?`最近出現「${ERRN(st.top)}」${st.errs[st.top]} 次。`:''}建議從基礎題 ${basic.join('、')||todo.join('、')} 重新練習${st.top?`；${ERR_PARENT[st.top]}`:'。'}`;
+  if(st.lv==='學習中'){const need=Math.max(3-st.streak,3-st.dq,1);return `已答對 ${st.dq} 道不同題目；再答對約 ${need} 次不同題目，就能確認是否掌握${todo.length?`。建議練習 ${todo.join('、')}`:''}。`}
+  const hard=qs.find(q=>q.diff>=2&&!solved(q.id));return `已經穩定掌握，每週複習 1–2 題即可${hard?`，可以挑戰 ${hard.id}`:''}。`;
+}
+/* 示範資料：本週與上週的作答紀錄、學習時間（全部標示 demo，可在畫面上看到「示範」標籤） */
+function injectDemo(){
+  const at=(k,h,m)=>{const d=ago(k);d.setHours(h,m,0,0);return +d};
+  const B=[[12,19,5,'F-B08','1/3'],[11,19,20,'F-B05','1/10'],[10,20,0,'F-B04','4/12'],[8,19,10,'F-B03','3/7'],[8,19,13,'F-B03','11/12'],[8,19,30,'F-B01','9/12'],
+    [5,18,40,'F-L01','5/12'],[5,18,50,'F-A06','-5/6'],[3,20,5,'F-B08','1/3'],[3,20,9,'F-B08','2/3'],[2,19,30,'F-B06','24/36'],[2,19,40,'F-B04','7/12'],[1,20,10,'F-B03','11/12'],[1,20,20,'F-A01','19/24']];
+  const H=B.map(([k,h,m,id,a])=>{const q=QBI[id],d=diagnose(q,a),ts=at(k,h,m);return {id,kp:q.kp,diff:q.diff,a,ok:d.ok,e:d.ok?null:d.e,why:d.ok?'':d.why,t:stamp(new Date(ts)),ts,q:plain(q.q),demo:true}});
+  qbS().hist=H.concat(qbS().hist).sort((x,y)=>(x.ts||tsOfStamp(x.t))-(y.ts||tsOfStamp(y.t)));
+  const PR=[[13,19,0,[[0,'10',1],[1,0,1],[2,1,0],[3,'8',1],[4,0,1]]],[9,19,30,[[8,'3/7',0],[9,'-1/3',1],[10,0,1],[5,2,1],[6,0,1]]],
+    [6,19,0,[[11,'8',1],[12,'3',1],[13,'5',1],[14,'23/3',0]]],[4,19,15,[[0,'10',1],[3,'8',1],[2,0,1],[7,'6',1]]]];
+  S.prlog=(S.prlog||[]).concat(PR.flatMap(([k,h,m,L])=>L.map(([i,a,ok],j)=>{const b=BANK[i],ts=at(k,h,m+j*2);return {i,a:b.t==='mc'?b.o[a]:a,ok:!!ok,e:ok?null:(b.t==='mc'?'E0':prErr(i,num(a))),ts,demo:true,h:ok?'':(b.t==='mc'?b.miss[a]:(b.miss.find(x=>eq(num(a),x[0]))||[])[1])||''}}))).sort((x,y)=>x.ts-y.ts);
+  if(!S.sessions.some(s=>s.id==='s-demo4'))S.sessions.push({id:'s-demo4',t:stamp(new Date(at(9,20,30))),ts:at(9,20,30),q:'1/2 + 1/4 = ?',cat:'分數加減（異分母）',demo:true,
+    ans:[{s:'暖身：先想想看',a:'2/6',ok:false},{s:'找公分母',a:'4',ok:true},{s:'擴分',a:'2, 1',ok:true},{s:'計算並約分',a:'3/4',ok:true},{s:'類似題確認',a:'2/12',ok:false},{s:'類似題確認',a:'5/12',ok:true},{s:'第二道類似題',a:'1/3',ok:false}],
+    miss:['分母直接相加：你把分子相加（1 + 1），分母也相加（2 + 4），得到 2/6。'],hints:['列出 2 的倍數和 4 的倍數，找共同的最小倍數。','4 和 6 的最小公倍數是 12，先把兩個分數擴分成分母 12。'],st:'已完成',lv:'學習中'});
+  const W0=[35,20,45,0,30,25,12],W1=[20,30,0,25,35,20,20];S.mins=S.mins||{};
+  W0.forEach((v,i)=>{const k=dayKey(ago(6-i));if(v&&!S.mins[k])S.mins[k]=v});W1.forEach((v,i)=>{const k=dayKey(ago(13-i));if(v&&!S.mins[k])S.mins[k]=v});
+  S.needDemo=false;S.lrv=1;lrDirty();
+}
+function blankAll(){
+  S.qb={hist:[],vars:{}};S.prlog=[];S.sessions=[];S.mins={};S.trend=[];S.misc=[];S.log=[];S.streak=0;S.tutorCount=0;S.unitProg=[0,0,0];S.lesson=null;S.chat=[];
+  for(const k in S.stats)S.stats[k]={d:0,o:0};S.tasks.forEach(t=>t.done=false);S.blank=true;S.needDemo=false;S.lrv=1;LS=null;P=null;BP=null;lrDirty();
+}
+
 /* ========= 畫面 ========= */
-const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tutor:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',practice:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',progress:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',bank:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',parent:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
-const ROUTES=[['home','首頁'],['tutor','AI 家教'],['practice','數學練習'],['bank','我的題庫'],['progress','學習成果'],['parent','家長報告']];
-const route=()=>{const h=location.hash.slice(1);return ROUTES.some(r=>r[0]===h)?h:'home'};
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tutor:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',practice:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',progress:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',skill:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',week:'<path d="M4 6h16v14H4z"/><path d="M4 10h16M8 3v5M16 3v5"/>',advice:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',rec:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',bank:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',parent:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
+const ROUTES=[['home','首頁'],['tutor','AI 家教'],['practice','數學練習'],['bank','我的題庫'],['progress','學習成果'],['parent','家長模式']];
+const route=()=>{const h=location.hash.slice(1);if(h==='parent')return 'p-home';return ROUTES.some(r=>r[0]===h)||PROUTES.some(r=>r[0]===h)?h:'home'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
 const bar=(p,cls='')=>`<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
 const V={};
 V.home=()=>{
-  const h=new Date().getHours(),greet=h<11?'早安':h<18?'午安':'晚安',today=Math.round(S.week[6]),pend=S.tasks.filter(t=>!t.done);
+  const h=new Date().getHours(),greet=h<11?'早安':h<18?'午安':'晚安',today=Math.round(minsOf(0)),pend=S.tasks.filter(t=>!t.done);
   const cur=S.unitProg.findIndex(p=>p<100),route=Math.round((S.unitProg.reduce((a,b)=>a+b,0))/3);
   const weak=Object.keys(S.stats).filter(c=>level(c)==='bad').sort((a,b)=>acc(a)-acc(b)).slice(0,3);
   return `<section class="band"><div class="wrap hero">
@@ -982,7 +1110,7 @@ V.home=()=>{
    <section class="card s7"><div class="row"><h2 style="margin:0">待完成練習</h2><span class="sp"></span><span class="tag">${pend.length} 項</span></div>
     <ul class="list" style="margin-top:8px">${S.tasks.map(t=>`<li><span class="chk ${t.done?'on':''}" aria-hidden="true">${t.done?'✓':''}</span><div class="sp"><b style="${t.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.title)}</b><div class="mut" style="font-size:14px">${UNITS[t.u]} · ${t.n} 題 · 期限 ${esc(t.due)}</div></div>${t.done?'<span class="tag ok">已完成</span>':`<button class="btn sm pri" data-act="task" data-v="${t.id}">開始</button>`}</li>`).join('')}</ul></section>
    <section class="card s5 tint"><h2>今日概況</h2>
-    <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><div class="d">本週正確率</div><div class="v">${wkAcc()}<small>%</small></div></div><div class="kpi"><div class="d">累計答題</div><div class="v">${totals().d}<small>題</small></div></div></div>
+    <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><div class="d">本週正確率</div><div class="v">${wkAcc()??'—'}<small>${wkAcc()===null?'':'%'}</small></div></div><div class="kpi"><div class="d">累計答題</div><div class="v">${totals().d}<small>題</small></div></div></div>
     <h3 style="margin-top:16px">建議加強的觀念</h3>
     <ul class="list">${weak.map(c=>`<li><div class="sp"><b>${c}</b><div class="mut" style="font-size:14px">正確率 ${Math.round(acc(c)*100)}%</div></div><button class="btn sm" data-act="cprac" data-v="${c}">練 3 題</button></li>`).join('')||'<li class="mut">目前沒有待加強的觀念，太棒了！</li>'}</ul></section>
    <section class="card s12"><div class="row"><div class="bot">${ico('tutor').replace('currentColor','#fff')}</div><div class="sp"><h2 style="margin:0">卡在哪一題？</h2><p class="mut" style="margin:0">AI 家教不會直接給答案，會用提問帶你一步步想出來。</p></div></div>
@@ -1059,10 +1187,12 @@ V.practice=()=>{
   return `<div class="wrap">${head}<div class="prac"><section class="card"><div class="row"><b>第 ${P.i+1} / ${P.qs.length} 題</b><span class="tag">${q.c}</span><span class="sp"></span><span class="mut" style="font-size:14px">${q.t==='mc'?'選擇題':'填充題'}</span></div>
    <div style="margin-top:10px">${bar((P.i+(fb?1:0))/P.qs.length*100)}</div><div class="q">${q.q}</div>${opts}${fbH}</section>${side}</div></div>`;
 };
-function trendData(){const n=S.trend.length;return S.trend.map((v,i)=>({l:md(ago((n-i)*7)),v})).concat({l:'本週',v:wkAcc()})}
+function trendData(){const n=S.trend.length,out=S.trend.map((v,i)=>({l:md(ago((n-i)*7)),v})),w1=pStats(1).acc,w0=pStats(0).acc;
+  if(w1!==null){if(n)out[n-1]={l:md(ago(7)),v:w1};else out.push({l:md(ago(7)),v:w1})}if(w0!==null)out.push({l:'本週',v:w0});return out}
 function drawTrend(){
   const s=$('#trend');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const d=trendData(),n=d.length,m={l:42,r:46,t:16,b:30},lo=50,hi=100;
+  if(n<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">資料不足：至少需要兩週的作答紀錄才能畫出走勢</text>`;return}
   const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Y=v=>m.t+(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo)*(H-m.t-m.b);
   let g='';for(const v of [50,75,100])g+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
   const pts=d.map((p,i)=>`${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`);
@@ -1072,46 +1202,20 @@ function drawTrend(){
   s.innerHTML=g;
 }
 const roT=new ResizeObserver(drawTrend);
-const wkBars=()=>{const mx=Math.max(60,...S.week);return `<div class="wk">${S.week.map((v,i)=>{const d=ago(6-i);return `<div class="${i===6?'today':''}"><b>${Math.round(v)}</b><i style="height:${v/mx*150}px"></i><span>${i===6?'今天':'週'+'日一二三四五六'[d.getDay()]}</span></div>`}).join('')}</div>`};
+const wkBars=()=>{const W=[6,5,4,3,2,1,0].map(minsOf),mx=Math.max(60,...W);return `<div class="wk">${W.map((v,i)=>{const d=ago(6-i);return `<div class="${i===6?'today':''}"><b>${Math.round(v)}</b><i style="height:${v/mx*150}px"></i><span>${i===6?'今天':'週'+'日一二三四五六'[d.getDay()]}</span></div>`}).join('')}</div>`};
 V.progress=()=>{
-  const T=totals(),m7=sum7(),dif=m7-S.prev7,cs=Object.keys(S.stats);
+  const T=totals(),m7=sum7(),P1=pStats(1),dif=m7-P1.min,cs=Object.keys(S.stats),wa=wkAcc(),t0=S.trend[0];
   const col=(lv,color)=>{const xs=cs.filter(c=>level(c)===lv).sort((a,b)=>acc(b)-acc(a));return `<section class="card"><div class="colh"><i style="background:${color}"></i><h2 style="margin:0">${LV[lv]}</h2><span class="sp"></span><span class="tag">${xs.length} 個觀念</span></div>${xs.map(c=>`<div class="crow"><div><b>${c}</b> <span class="mut" style="font-size:13px">${UNITS[CON[c]]}</span></div><span class="pct">${Math.round(acc(c)*100)}%</span>${bar(acc(c)*100,lv)}</div>`).join('')||'<p class="mut">目前沒有</p>'}</section>`};
-  return `<div class="wrap"><h1>學習成果</h1><p class="mut">本週正確率 ${wkAcc()}%，比 6 週前${wkAcc()>=S.trend[0]?'提升':'下降'} ${Math.abs(wkAcc()-S.trend[0])} 個百分點；紅色區塊的觀念還需要多練習。</p>
-  <div class="kpis" style="margin:18px 0"><div class="kpi"><div class="d">近 7 天學習時間</div><div class="v">${m7}<small>分鐘</small></div><div class="d ${dif>=0?'up':'down'}">${dif>=0?'▲':'▼'} 比前 7 天${dif>=0?'多':'少'} ${Math.abs(dif)} 分鐘</div></div>
-   <div class="kpi"><div class="d">累計答題數</div><div class="v">${T.d}<small>題</small></div><div class="d">本週 ${S.wk.d} 題</div></div>
-   <div class="kpi"><div class="d">整體正確率</div><div class="v">${T.p}<small>%</small></div><div class="d">答對 ${T.o} 題</div></div>
+  return `<div class="wrap"><h1>學習成果</h1><p class="mut">${wa===null?'本週還沒有作答紀錄。':`本週正確率 ${wa}%${t0!==undefined?`，比 6 週前${wa>=t0?'提升':'下降'} ${Math.abs(wa-t0)} 個百分點`:''}；紅色區塊的觀念還需要多練習。`}${hasDemo()?'（累計數據與走勢圖含示範資料）':''}</p>
+  <div class="kpis" style="margin:18px 0"><div class="kpi"><div class="d">近 7 天學習時間</div><div class="v">${m7}<small>分鐘</small></div>${P1.has?`<div class="d ${dif>=0?'up':'down'}">${dif>=0?'▲':'▼'} 比前 7 天${dif>=0?'多':'少'} ${Math.abs(dif)} 分鐘</div>`:'<div class="d">前 7 天沒有紀錄，無法比較</div>'}</div>
+   <div class="kpi"><div class="d">累計答題數</div><div class="v">${T.d}<small>題</small></div><div class="d">本週完成 ${pStats(0).items} 題</div></div>
+   <div class="kpi"><div class="d">整體正確率</div><div class="v">${T.d?T.p+'<small>%</small>':'—'}</div><div class="d">答對 ${T.o} 題</div></div>
    <div class="kpi"><div class="d">AI 家教引導</div><div class="v">${S.tutorCount}<small>次</small></div><div class="d">連續學習 ${S.streak} 天</div></div></div>
   <div class="grid"><section class="card s5"><h2>每日學習時間（分鐘）</h2>${wkBars()}</section>
    <section class="card s7"><h2>每週正確率走勢</h2><div class="fig" id="trendBox"><svg id="trend" role="img" aria-label="近七週正確率折線圖"></svg></div></section>
    <section class="card s12"><h2>單元進度</h2>${UNITS.map((u,i)=>`<div class="row" style="padding:8px 0"><b style="width:12em;white-space:nowrap">第 ${i+1} 章 ${u}</b><div class="sp">${bar(S.unitProg[i],S.unitProg[i]>=100?'ok':'')}</div><span class="num" style="width:3em;text-align:right">${S.unitProg[i]}%</span></div>`).join('')}</section></div>
   <h2 style="margin:28px 0 12px">觀念掌握狀況</h2><p class="mut" style="margin-top:-6px">正確率 80% 以上為已掌握、65–79% 為學習中、低於 65% 為尚未理解。</p>
   <div class="cgrid">${col('ok','var(--ok)')}${col('mid','var(--warn)')}${col('bad','var(--bad)')}</div></div>`;
-};
-function report(){
-  const T=totals(),m7=sum7(),dif=m7-S.prev7,cs=Object.keys(S.stats),weak=cs.filter(c=>level(c)==='bad').sort((a,b)=>acc(a)-acc(b)),good=cs.filter(c=>level(c)==='ok').sort((a,b)=>acc(b)-acc(a)).slice(0,3);
-  const sum=`本週小安共學習 ${m7} 分鐘，比前一週${dif>=0?'多':'少'} ${Math.abs(dif)} 分鐘；本週答題 ${S.wk.d} 題，正確率 ${wkAcc()}%。${good.length?`「${good.join('」「')}」已經穩定掌握，`:''}${weak.length?`目前最需要加強的是「${weak.slice(0,2).join('」與「')}」。`:'目前沒有明顯弱點。'}`;
-  return {T,m7,dif,weak,good,sum};
-}
-V.parent=()=>{
-  const r=report(),from=md(ago(6)),to=md(new Date());
-  return `<section class="pband"><div class="wrap"><div class="row"><span class="tag">家長檢視</span><span class="mut" style="font-size:14px">${from} – ${to} 學習週報</span></div>
-   <h1 style="margin-top:10px">小安這週${r.dif>=0?'學習時間穩定增加':'學習時間比上週少'}，${r.weak[0]?r.weak[0]+'需要多陪練':'各觀念都在穩定進步'}</h1><p style="max-width:70ch">${r.sum}</p>
-   <div class="row"><button class="btn pri" data-act="copy">複製報告摘要</button><a class="btn" href="#progress">看完整學習成果</a></div></div></section>
-  <div class="wrap"><div class="kpis"><div class="kpi"><div class="d">本週學習時間</div><div class="v">${r.m7}<small>分鐘</small></div><div class="d ${r.dif>=0?'up':'down'}">${r.dif>=0?'▲':'▼'} ${Math.abs(r.dif)} 分鐘</div></div>
-   <div class="kpi"><div class="d">本週正確率</div><div class="v">${wkAcc()}<small>%</small></div>${(d=>`<div class="d ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} 比上週${d>=0?'高':'低'} ${Math.abs(d)} 個百分點</div>`)(wkAcc()-S.trend[S.trend.length-1])}</div>
-   <div class="kpi"><div class="d">待完成練習</div><div class="v">${S.tasks.filter(t=>!t.done).length}<small>項</small></div><div class="d">已完成 ${S.tasks.filter(t=>t.done).length} 項</div></div></div>
-  <div class="grid" style="margin-top:18px">
-   <section class="s8" style="display:grid;gap:18px;align-content:start"><h2 style="margin:0">需要關注的學習弱點</h2>
-    ${r.weak.slice(0,3).map(c=>{const a=advOf(c),ms=S.misc.filter(m=>m.c===c&&m.l!=='練習題錯誤').sort((x,y)=>y.n-x.n);return `<article class="card weak"><div class="hd"><h3 style="margin:0;font-size:18px">${c}</h3><span class="tag bad">正確率 ${Math.round(acc(c)*100)}%</span><span class="mut" style="font-size:14px">${UNITS[CON[c]]}</span><span class="sp"></span><button class="btn sm" data-act="assign" data-v="${c}">指派 5 題加強練習</button></div>
-     <p style="margin:0"><b>問題在哪：</b>${a.why}${ms.length?`<br><span class="mut">AI 家教偵測到的錯誤：${ms.map(m=>`${m.l}（${m.n} 次）`).join('、')}</span>`:''}</p>
-     <div><b>改善方向</b><ul>${a.how.map(x=>`<li>${x}</li>`).join('')}</ul></div><p style="margin:0;background:var(--hiSoft);padding:8px 12px;border-radius:10px"><b>家長可以這樣做：</b>${a.home}</p></article>`}).join('')||'<p class="card">目前沒有明顯的弱點，繼續保持！</p>'}
-   </section>
-   <aside class="s4" style="display:grid;gap:18px;align-content:start">
-    <section class="card tint"><h2>進步亮點</h2><ul class="list">${r.good.map(c=>`<li><span class="tag ok">${Math.round(acc(c)*100)}%</span><b>${c}</b></li>`).join('')}</ul></section>
-    <section class="card"><h2>通知設定</h2>${[['weekly','每週學習週報'],['weak','出現新弱點時提醒'],['idle','連續 3 天未學習時提醒']].map(([k,n])=>`<div class="switch"><span class="sp">${n}</span><button class="tg" data-act="tg" data-v="${k}" aria-pressed="${S.notify[k]}" aria-label="${n}"></button></div>`).join('')}<p class="mut" style="font-size:13px;margin:8px 0 0">原型僅儲存偏好，尚未實際寄送通知。</p></section>
-   </aside>
-   <section class="card s12"><h2>近期學習紀錄</h2><div class="scroll"><table class="stack"><thead><tr><th>時間</th><th>活動</th><th>結果</th></tr></thead><tbody>${S.log.slice(0,8).map(l=>`<tr><td class="r" data-l="時間">${esc(l.t)}</td><td data-l="活動">${esc(l.a)}</td><td class="r" data-l="結果">${esc(l.r)}</td></tr>`).join('')}</tbody></table></div><div id="copyOut"></div></section>
-  </div></div>`;
 };
 /* ========= 我的數學題庫 畫面 ========= */
 const dTag=d=>`<span class="tag ${d===1?'':d===2?'mid':'ok'}">${QB_DIFF[d]}</span>`;
@@ -1197,12 +1301,121 @@ document.addEventListener('submit',e=>{if(e.target.id==='qf'&&BP){BP.val=$('#qa'
 document.addEventListener('input',e=>{if(e.target.id==='qa'&&BP)BP.val=e.target.value});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.qi')){if(d.open)qbOpen.add(d.dataset.qid);else qbOpen.delete(d.dataset.qid)}},true);
 
+/* ========= 家長模式（家長專屬學習管理中心） ========= */
+let pW=0,prF={src:'all',res:'all'},blankArm=false;const prOpen=new Set();
+const PROUTES=[['p-home','家長首頁','home'],['p-skill','知識點分析','skill'],['p-week','每週報告','week'],['p-advice','學習建議','advice'],['p-rec','學習紀錄','rec']];
+const hasDemo=()=>learnItems().some(i=>i.demo)||Object.keys(S.mins||{}).length&&!S.blank;
+const SRC={bank:'題庫',practice:'數學練習',tutor:'AI 家教'};
+const resCls=r=>r==='答對'||r==='已掌握'?'ok':r==='訂正後答對'||r==='學習中'?'mid':r==='答錯'||r==='尚未理解'?'bad':'';
+const cmp=(a,b,unit,lab)=>a===null||b===null?'':`<span class="${a>=b?'up':'down'}">${a>=b?'▲':'▼'} 比${lab}${a>=b?'多':'少'} ${Math.abs(a-b)}${unit}</span>`;
+function pHead(title,sub){
+  const pers=[0,1,2,3].map(per);
+  return `<section class="pband"><div class="wrap"><div class="row"><span class="tag pmtag">家長模式</span><span class="mut" style="font-size:14px">林小安 · 國一 · 數學</span></div>
+   <h1 style="margin:10px 0 4px">${title}</h1><p class="mut" style="margin:0 0 14px;max-width:72ch">${sub}</p>
+   <div class="filters" role="group" aria-label="選擇報告週期">${pers.map(p=>`<button class="fbtn" aria-pressed="${pW===p.w}" data-act="pw" data-v="${p.w}">${p.label} <small>${p.range}</small></button>`).join('')}</div>
+   ${hasDemo()?'<p class="demo-note">示範資料說明：標示「示範」的紀錄與學習時間，是系統預先建立的範例；其餘是實際操作時產生的紀錄。所有數字都由同一份學習紀錄計算。</p>':''}</div></section>`;
+}
+const noData=t=>`<div class="nodata"><b>資料不足</b><span>${t}</span></div>`;
+function dayBars(P){const mx=Math.max(30,...P.days.map(d=>d.v));return `<div class="wk sm">${P.days.map(d=>{const dt=ago(d.k);return `<div class="${d.k===0?'today':''}"><b>${Math.round(d.v)}</b><i style="height:${d.v/mx*110}px"></i><span>${md(dt)}<br>週${'日一二三四五六'[dt.getDay()]}</span></div>`}).join('')}</div>`}
+V['p-home']=()=>{
+  const P=pStats(pW),Q=pStats(pW+1),sk=SKILLS.map(s=>skStat(s,P.to)),mast=sk.filter(x=>x.lv==='已掌握'),weak=sk.filter(x=>x.lv==='尚未理解'||x.lv==='學習中'&&x.top);
+  const adv=advice(P.to);
+  const kpi=(d,v,u,sub)=>`<div class="kpi"><div class="d">${d}</div><div class="v">${v}<small>${u}</small></div><div class="d">${sub}</div></div>`;
+  return pHead(`${P.label}學習總覽`,`${P.range} 的學習情況。數字都由孩子的作答與教學紀錄自動計算。`)+`<div class="wrap">
+  <div class="kpis">${kpi('學習時間',P.min,'分鐘',Q.has?cmp(P.min,Q.min,' 分鐘','前一週'):'前一週沒有紀錄，無法比較')}
+   ${kpi('完成題目數',P.items,'題',`作答 ${P.n} 次（含重新作答）`)}
+   ${kpi('答題正確率',P.acc===null?'—':P.acc,P.acc===null?'':'%',P.acc===null?'這段期間沒有作答紀錄':`答對 ${P.o} / ${P.n} 次`)}
+   ${kpi('已掌握知識點',mast.length,`/ ${SKILLS.length} 個`,`統計至 ${md(new Date(P.to))}`)}</div>
+  <div class="grid" style="margin-top:18px">
+   <section class="card s7"><div class="row"><h2 style="margin:0">尚待加強的知識點</h2><span class="sp"></span><a class="btn sm" href="#p-skill">看全部知識點</a></div>
+    ${weak.length?weak.map(x=>`<div class="wrow"><div class="sp"><b>${x.s}</b> <span class="tag ${skCls(x.lv)}">${x.lv}</span><div class="mut" style="font-size:14px">練習 ${x.n} 次 · 正確率 ${x.acc}%${x.top?` · 常見錯誤「${ERRN(x.top)}」`:''}</div></div><button class="btn sm" data-act="passign" data-v="${x.s}">指派 5 題練習</button></div>`).join('')
+      :sk.every(x=>!x.n)?noData('還沒有任何分數單元的作答紀錄，請孩子先完成幾道題目。'):'<p class="mut">目前沒有需要特別加強的知識點。</p>'}</section>
+   <section class="card s5"><h2>每日學習時間（分鐘）</h2>${P.min?dayBars(P):noData('這一週沒有學習時間紀錄。')}</section>
+   <section class="card s7 tint"><div class="row"><h2 style="margin:0">AI 學習建議摘要</h2><span class="sp"></span><a class="btn sm" href="#p-advice">看完整建議</a></div><p style="margin:10px 0 0">${adv.summary}</p></section>
+   <section class="card s5"><h2>通知設定</h2>${[['weekly','每週學習週報'],['weak','出現新弱點時提醒'],['idle','連續 3 天未學習時提醒']].map(([k,n])=>`<div class="switch"><span class="sp">${n}</span><button class="tg" data-act="tg" data-v="${k}" aria-pressed="${S.notify[k]}" aria-label="${n}"></button></div>`).join('')}<p class="mut" style="font-size:13px;margin:8px 0 0">原型僅儲存偏好，尚未實際寄送通知。</p></section>
+   <section class="card s12"><h2>資料管理</h2><p class="mut" style="margin:0 0 10px">想看看新帳號（沒有任何紀錄）時的畫面，可以清空所有學習紀錄；按頁尾「重設示範資料」即可恢復示範資料。</p><div class="row"><button class="btn sm" data-act="pblank">${blankArm?'再按一次確認清空':'清空所有學習紀錄'}</button><button class="btn sm" data-act="copy">複製本週報告摘要</button></div><div id="copyOut"></div></section></div></div>`;
+};
+V['p-skill']=()=>{
+  const P=per(pW),sk=SKILLS.map(s=>skStat(s,P.to));
+  return pHead('知識點掌握分析',`分數單元 6 個學習重點的掌握情況（統計到 ${md(new Date(P.to))}）。資料來自題庫、數學練習與 AI 家教的紀錄。`)+`<div class="wrap">
+  <div class="card tint crit"><b>掌握程度怎麼判斷？</b><ul><li><span class="tag ok">已掌握</span> 最近 3 次都答對、答對過至少 3 道不同的題目，且整體正確率達 60% 以上（答對一次不算）</li><li><span class="tag mid">學習中</span> 有答對，但練習量或不同題目的驗證還不夠</li><li><span class="tag bad">尚未理解</span> 正確率低於 50%，或最近 2 次都答錯</li><li><span class="tag">尚無紀錄</span> 沒有作答紀錄，不做判斷</li></ul></div>
+  <div class="skgrid">${sk.map(x=>`<section class="card sk"><div class="row"><h2 style="margin:0">${x.s}</h2><span class="sp"></span><span class="tag ${skCls(x.lv)}">${x.lv}</span></div><p class="mut" style="margin:2px 0 10px;font-size:14px">${SK_DESC[x.s]}</p>
+    <dl class="skd"><div><dt>練習次數</dt><dd>${x.n} 次</dd></div><div><dt>正確率</dt><dd>${x.acc===null?'—':x.acc+'%'}</dd></div><div><dt>不同題目答對</dt><dd>${x.dq} 題</dd></div></dl>
+    ${x.n?bar(x.acc,skCls(x.lv)):''}
+    <h3>最近一次作答</h3><p>${x.last?`${md(new Date(x.last.ts))} · ${SRC[x.last.src]} · <span class="${x.last.ok?'up':'down'}">${x.last.ok?'✓ 答對':'✗ 答錯'}</span>${x.last.e&&x.last.e!=='E0'?`（${ERRN(x.last.e)}）`:''}`:'<span class="mut">沒有紀錄</span>'}</p>
+    <h3>建議複習內容</h3><p>${skAdvice(x)}</p></section>`).join('')}</div></div>`;
+};
+V['p-week']=()=>{
+  const P=pStats(pW),Q=pStats(pW+1),es=errStatus(P.to,P.from),bad=es.filter(x=>!x.fixed),newM=SKILLS.filter(s=>skStat(s,P.to).lv==='已掌握'&&skStat(s,Q.to).lv!=='已掌握');
+  const row=(lab,a,b,u,fmt=v=>v,du=u)=>{const mx=Math.max(a||0,b||0,1);return `<div class="cmp"><div class="row"><b>${lab}</b><span class="sp"></span>${!P.has?'<span class="mut">本週期沒有紀錄</span>':!Q.has?'<span class="mut">資料不足，無法比較</span>':a===null||b===null?'<span class="mut">資料不足，無法比較</span>':`<span class="${a>=b?'up':'down'}">${a>=b?'▲':'▼'} ${Math.abs(a-b)}${du}</span>`}</div>
+    <div class="cbar"><span>${P.label}</span><div class="bar"><i style="width:${(a||0)/mx*100}%"></i></div><b>${a===null?'—':fmt(a)+u}</b></div>
+    <div class="cbar prev"><span>前一週</span><div class="bar"><i style="width:${(b||0)/mx*100}%"></i></div><b>${!Q.has||b===null?'無資料':fmt(b)+u}</b></div></div>`};
+  return pHead(`每週學習報告：${P.label}`,`${P.range} 與前一週（${Q.range}）比較。`)+`<div class="wrap">
+  ${!P.has?noData(`${P.range} 沒有任何學習紀錄，無法產生這一週的報告。`):''}${P.has&&!Q.has?noData(`前一週（${Q.range}）沒有學習紀錄，所以不顯示進步或退步，只呈現本週的實際數字。`):''}
+  <div class="grid" style="margin-top:${P.has&&Q.has?0:18}px"><section class="card s7"><h2>與前一週比較</h2>${row('學習時間',P.min,Q.has?Q.min:null,' 分鐘')}${row('練習題數',P.items,Q.has?Q.items:null,' 題')}${row('答題正確率',P.acc,Q.has?Q.acc:null,'%',v=>v,' 個百分點')}</section>
+   <section class="card s5"><h2>每日學習時間（分鐘）</h2>${P.min?dayBars(P):noData('這一週沒有學習時間紀錄。')}</section>
+   <section class="card s6"><h2>新增掌握的知識點</h2>${!P.has?'<p class="mut">沒有紀錄。</p>':newM.length?`<ul class="list">${newM.map(s=>{const x=skStat(s,P.to);return `<li><span class="tag ok">已掌握</span><div class="sp"><b>${s}</b><div class="mut" style="font-size:14px">最近 ${x.streak} 次連續答對，答對過 ${x.dq} 道不同題目</div></div></li>`}).join('')}</ul>`:'<p class="mut">這一週沒有新增掌握的知識點。</p>'}</section>
+   <section class="card s6"><h2>尚未改善的錯誤觀念</h2>${bad.length?`<ul class="list">${bad.map(x=>`<li><span class="tag bad">${ERRN(x.e)}</span><div class="sp"><div style="font-size:14px">累計 ${x.n} 次${x.inP?`，這一週 ${x.inP} 次`:'，這一週沒有再出現'} · 最後一次 ${md(new Date(x.last))}</div><div class="mut" style="font-size:14px">相關重點：${x.sks.join('、')}；之後答對 ${x.after} 次（需要 2 次以上才算改善）</div></div></li>`).join('')}</ul>`:es.length?'<p class="mut">先前出現過的錯誤觀念都已改善。</p>':'<p class="mut">沒有錯誤觀念紀錄。</p>'}
+    ${es.filter(x=>x.fixed).length?`<p class="mut" style="font-size:14px;margin:10px 0 0">已改善：${es.filter(x=>x.fixed).map(x=>ERRN(x.e)).join('、')}</p>`:''}</section>
+   <section class="card s12"><div class="row"><button class="btn pri" data-act="copy">複製這份週報摘要</button><a class="btn" href="#p-advice">看 AI 學習建議</a></div><div id="copyOut"></div></section></div></div>`;
+};
+/* AI 學習建議（規則式，依紀錄產生；沒有紀錄支持的不判斷） */
+function advice(until){
+  const sk=SKILLS.map(s=>skStat(s,until)).filter(x=>x.n),good=sk.filter(x=>x.lv==='已掌握'),weak=sk.filter(x=>x.lv==='尚未理解'),mid=sk.filter(x=>x.lv==='學習中');
+  const es=errStatus(until).filter(x=>!x.fixed);
+  if(!sk.length)return {none:true,summary:'目前沒有分數單元的作答紀錄，紀錄不足，暫時無法提供建議。',good:[],need:[],help:[]};
+  const W=weak[0]||mid.find(x=>x.top),nx=W&&SK_NEXT[W.s];
+  const summary=W?`${good.length?`孩子已經能正確完成${good.map(x=>x.s).join('、')}，`:''}但在${W.s}時仍有錯誤${W.top?`（最常見的是「${ERRN(W.top)}」）`:''}，建議先安排基礎${W.s}練習${nx&&!good.some(x=>x.s===nx)?`，再進行${nx}`:''}。`
+    :good.length?`孩子已經能正確完成${good.map(x=>x.s).join('、')}${mid.length?`；${mid.map(x=>x.s).join('、')}還在學習中，需要更多不同題目確認`:''}。`:`目前各知識點都在學習中，還需要更多練習紀錄才能確認掌握情況。`;
+  const ev=x=>`依據：練習 ${x.n} 次、答對 ${x.o} 次，答對過 ${x.dq} 道不同題目`;
+  return {summary,
+    good:good.map(x=>({t:`能正確完成${x.s}`,ev:ev(x)+`；最近 ${x.streak} 次都答對`})),
+    need:[...weak,...mid].map(x=>({t:x.lv==='尚未理解'?`${x.s}還不穩定`:`${x.s}正在學習中`,d:x.top?`常出現「${ERRN(x.top)}」：${QB_ERR.find(e=>e.id===x.top).hint}`:x.lv==='學習中'?'目前沒有明顯的錯誤類型，但不同題目的驗證還不夠。':'',ev:ev(x)+(x.top?`；「${ERRN(x.top)}」出現 ${x.errs[x.top]} 次`:'')})),
+    help:[...es.map(x=>({t:ERR_PARENT[x.e],ev:`對應錯誤：「${ERRN(x.e)}」，累計 ${x.n} 次，尚未改善`})),
+      ...(W?[{t:`本週安排：先做 ${skQs(W.s).filter(q=>q.diff===1).map(q=>q.id).slice(0,2).join('、')||'基礎題'}（${W.s}基礎題），答對後再練習${nx||'進階題'}。`,ev:`對應知識點：${W.s}（${W.lv}）`}]:[]),
+      {t:'每天固定 15–20 分鐘，比假日一次練很久更有效；練習後請孩子說說今天學到什麼。',ev:'一般學習建議'}]};
+}
+V['p-advice']=()=>{
+  const P=per(pW),A=advice(P.to),li=(x,cls)=>`<li><b>${x.t}</b>${x.d?`<div>${x.d}</div>`:''}<div class="ev">${x.ev}</div></li>`;
+  return pHead('AI 學習建議',`依孩子到 ${md(new Date(P.to))} 為止的教學紀錄與錯題紀錄整理。沒有紀錄支持的部分不做判斷。`)+`<div class="wrap">
+   <section class="card tint"><h2>總結</h2><p style="margin:0;font-size:17px">${A.summary}</p><p class="mut" style="font-size:13px;margin:10px 0 0">此建議由系統依照作答紀錄自動整理（原型為規則式模擬），僅供參考，不代表老師的正式評量。</p></section>
+   ${A.none?'':`<div class="grid" style="margin-top:18px"><section class="card s4 adv ok"><h2>孩子已經學會的部分</h2>${A.good.length?`<ul>${A.good.map(x=>li(x)).join('')}</ul>`:'<p class="mut">目前還沒有達到「已掌握」標準的知識點（需最近 3 次答對、答對過 3 道不同題目，且正確率達 60%）。</p>'}</section>
+    <section class="card s4 adv bad"><h2>目前需要加強的部分</h2>${A.need.length?`<ul>${A.need.map(x=>li(x)).join('')}</ul>`:'<p class="mut">目前沒有需要加強的知識點。</p>'}</section>
+    <section class="card s4 adv"><h2>建議家長如何協助</h2><ul>${A.help.map(x=>li(x)).join('')}</ul></section></div>`}</div>`;
+};
+V['p-rec']=()=>{
+  const P=per(pW),all=learnItems().filter(i=>i.ts>=P.from&&i.ts<=P.to).reverse();
+  const L=all.filter(i=>(prF.src==='all'||i.src===prF.src)&&(prF.res==='all'||(prF.res==='ok'?i.ok===true:prF.res==='no'?i.ok===false:i.ok===null)));
+  const F1=[['all','全部'],['bank','題庫'],['practice','數學練習'],['tutor','AI 家教']],F2=[['all','全部結果'],['ok','最後答對'],['no','最後答錯'],['na','未完成']];
+  return pHead('學習紀錄查詢',`${P.range} 的每一筆學習紀錄：題目、孩子的回答、AI 提示與最後結果。`)+`<div class="wrap"><section class="card">
+   <div class="row" style="gap:10px"><div class="filters" role="group" aria-label="依來源篩選">${F1.map(([v,n])=>`<button class="fbtn" aria-pressed="${prF.src===v}" data-act="prf" data-k="src" data-v="${v}">${n}</button>`).join('')}</div>
+   <div class="filters" role="group" aria-label="依結果篩選">${F2.map(([v,n])=>`<button class="fbtn" aria-pressed="${prF.res===v}" data-act="prf" data-k="res" data-v="${v}">${n}</button>`).join('')}</div></div>
+   <p class="mut" style="margin:12px 0 0;font-size:14px">共 ${L.length} 筆</p>
+   ${L.map(i=>{const k=i.src+i.qid+i.ts;return `<details class="rec prec" data-k="${esc(k)}" ${prOpen.has(k)?'open':''}><summary><span class="num mut" style="font-size:14px">${stamp(new Date(i.ts))}</span><span class="tag">${SRC[i.src]}</span><b class="rq">${esc(i.q)}</b><span class="tag ${resCls(i.result)}">${esc(i.result)}</span>${i.demo?'<span class="tag demo">示範</span>':''}</summary>
+    <div class="recb"><div><h3>學習日期</h3><p>${stamp(new Date(i.ts))}</p><h3>題目</h3><p>${esc(i.q)}</p><h3>最終理解狀態</h3><p><span class="tag ${resCls(i.result)}">${esc(i.result)}</span> ${i.src==='tutor'?(i.st==='已完成'?(LV_TXT[i.lv]||''):'教學沒有完成'):i.result==='訂正後答對'?'第一次答錯，訂正後答對':''}</p></div>
+     <div><h3>學生回答（正確與錯誤）</h3><ol>${(i.src==='tutor'?i.ans.map(a=>({a:`${a.s}：${a.a}`,ok:a.ok})):i.att).map(a=>`<li><span class="${a.ok?'up':'down'}">${a.ok?'✓':'✗'}</span> ${esc(a.a)}${a.e&&a.e!=='E0'&&!a.ok?` <span class="mut">（${ERRN(a.e)}）</span>`:''}</li>`).join('')||'<li class="mut">沒有作答</li>'}</ol></div>
+     <div><h3>AI 提示</h3><ul>${(i.src==='tutor'?i.hints:i.att.map(a=>a.hint).filter(Boolean)).map(h=>`<li>${esc(h)}</li>`).join('')||'<li class="mut">沒有使用提示</li>'}</ul>${i.src==='tutor'&&i.miss.length?`<h3>錯誤觀念</h3><ul>${i.miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div></div></details>`}).join('')||(all.length?'<p class="mut">沒有符合篩選條件的紀錄。</p>':noData(`${P.range} 沒有學習紀錄。`))}</section></div>`;
+};
+function weekText(){const P=pStats(0),Q=pStats(1),A=advice(P.to),es=errStatus(P.to).filter(x=>!x.fixed),nm=SKILLS.filter(s=>skStat(s,P.to).lv==='已掌握'&&skStat(s,Q.to).lv!=='已掌握');
+  return `【思路 AI 家教｜小安學習週報 ${P.range}】${hasDemo()?'（含示範資料）':''}\n學習時間：${P.min} 分鐘${Q.has?`（前一週 ${Q.min} 分鐘）`:'（前一週資料不足）'}\n練習題數：${P.items} 題${Q.has?`（前一週 ${Q.items} 題）`:''}\n正確率：${P.acc===null?'無資料':P.acc+'%'}${Q.has&&Q.acc!==null?`（前一週 ${Q.acc}%）`:''}\n新增掌握：${nm.join('、')||'無'}\n尚未改善的錯誤觀念：${es.map(x=>ERRN(x.e)).join('、')||'無'}\n建議：${A.summary}`}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+  if(a==='pw'){pW=+v;render()}
+  else if(a==='prf'){prF[el.dataset.k]=v;render()}
+  else if(a==='passign'){const m={'約分':{kp:'K1'},'通分':{kp:'K2'},'分數加法':{kp:'K2'},'分數減法':{kp:'K2'},'分數混合運算':{kp:'K5'},'生活應用題':{d:3}}[v]||{};
+    S.tasks.unshift({id:'p'+Date.now(),title:`${v} 加強練習（家長指派）`,u:1,n:5,due:'本週',done:false,...m});save();toast(`已指派「${v}」練習到小安的待完成練習`)}
+  else if(a==='pblank'){if(!blankArm){blankArm=true;render();clearTimeout(blankAll.h);blankAll.h=setTimeout(()=>{blankArm=false;if(route()==='p-home')render()},4000)}else{blankArm=false;blankAll();save();render();toast('已清空所有學習紀錄')}}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.prec')){if(d.open)prOpen.add(d.dataset.k);else prOpen.delete(d.dataset.k)}},true);
+
 function render(){
   const r=route();
-  $('#nav').innerHTML=ROUTES.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${ico(k)}<span>${n}</span></a>`).join('');
+  const pm=r.startsWith('p-'),NAV=pm?PROUTES:ROUTES;document.body.classList.toggle('pmode',pm);
+  $('#nav').innerHTML=NAV.map(([k,n,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${ico(ic||k)}<span>${n}</span></a>`).join('');
+  const ms=$('#modesw');ms.href=pm?'#home':'#p-home';ms.innerHTML=pm?'返回學生模式':'家長模式';ms.setAttribute('aria-label',pm?'返回學生模式':'切換到家長模式');
   roT.disconnect();
   $('#view').innerHTML=V[r]();
-  document.title=(r==='home'?'':ROUTES.find(x=>x[0]===r)[1]+' · ')+'思路 AI 數學家教';
+  document.title=(r==='home'?'':NAV.find(x=>x[0]===r)[1]+' · ')+(pm?'家長模式 · ':'')+'思路 AI 數學家教';
   if(r==='tutor'){if(!S.chat.length){S.chat.push({r:'ai',h:'嗨，小安！我是你的數學家教。把卡住的題目打給我，我不會直接告訴你答案，而是陪你一步步想。'});startLesson({k:'frac',a:[1,2,'+',1,3]},'1/2 + 1/3 = ?')}paintChat();paintSide()}
   if(r==='progress'){const b=$('#trendBox');if(b)roT.observe(b)}
 }
@@ -1228,7 +1441,7 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText(txt).then(()=>toast('已複製教學紀錄'),fail)}catch(err){fail()}}
   else if(a==='endlesson'){endSession('中途結束');S.lesson=null;save();ai('這題先停在這裡。想練哪一題呢？',EX.slice(0,4));paintSide()}
   else if(a==='newchat'){endSession('中途結束');S.chat=[];S.lesson=null;chips=[];save();ai('新的對話開始了。輸入一題數學題吧！',EX.slice(0,4));paintSide()}
-  else if(a==='task'){const t=S.tasks.find(x=>x.id===v);newSet({u:t.u,c:t.c,n:t.n,task:t.id});go('practice')}
+  else if(a==='task'){const t=S.tasks.find(x=>x.id===v);if(t.kp||t.d){const ids=QB.filter(q=>(!t.kp||q.kp===t.kp)&&(!t.d||q.diff===t.d)).map(q=>q.id).slice(0,t.n);bpStart('list',ids);BP.task=t.id;go('bank')}else{newSet({u:t.u,c:t.c,n:t.n,task:t.id});go('practice')}}
   else if(a==='quick'){const t=S.tasks.find(x=>!x.done);if(t)newSet({u:t.u,c:t.c,n:t.n,task:t.id});else newSet({n:5});go('practice')}
   else if(a==='unit'){newSet({u:+v,n:5});go('practice')}
   else if(a==='cprac'){newSet({c:v,n:3});go('practice')}
@@ -1241,10 +1454,9 @@ document.addEventListener('click',e=>{
   else if(a==='ask'){const q=BANK[+v];const t=q.q.replace(/<[^>]+>/g,'').replace(/[，,]?\s*(x|a)?\s*=\s*？.*$|（.*）|= ？/g,'').trim();go('tutor');setTimeout(()=>{const sp=parse(t);if(sp)startLesson(sp,t);else{me('我想弄懂這題：'+t);ai(`這題的關鍵觀念是「${q.c}」。我們先回想：${q.exp[0]}。你覺得下一步該怎麼做？`,['提示'])}},0)}
   else if(a==='assign'){S.tasks.unshift({id:'p'+Date.now(),title:`${v} 加強練習（家長指派）`,u:CON[v],c:v,n:5,due:'本週',done:false});save();toast(`已指派「${v}」5 題到小安的待完成練習`)}
   else if(a==='tg'){S.notify[v]=!S.notify[v];save();el.setAttribute('aria-pressed',S.notify[v])}
-  else if(a==='copy'){const r=report(),txt=`【思路 AI 家教｜小安學習週報】\n${r.sum}\n需要加強：${r.weak.map(c=>`${c}（${Math.round(acc(c)*100)}%）`).join('、')||'無'}\n建議：${r.weak[0]?advOf(r.weak[0]).how.join('；'):'持續目前的學習節奏'}`;
-    const done=()=>toast('已複製報告摘要');const fail=()=>{$('#copyOut').innerHTML=`<p class="mut" style="margin-top:12px">無法自動複製，請手動選取以下文字：</p><pre class="copy">${esc(txt)}</pre>`};
+  else if(a==='copy'){const txt=weekText();const done=()=>toast('已複製報告摘要');const fail=()=>{const o=$('#copyOut');if(o)o.innerHTML=`<p class="mut" style="margin-top:12px">無法自動複製，請手動選取以下文字：</p><pre class="copy">${esc(txt)}</pre>`};
     try{navigator.clipboard.writeText(txt).then(done,fail)}catch(err){fail()}}
-  else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}S=seed();LS=null;P=null;BP=null;chips=[];render();toast('已重設為示範資料')}
+  else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}S=seed();migSes();LS=null;P=null;BP=null;injectDemo();save();chips=[];render();toast('已重設為示範資料')}
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
@@ -1253,7 +1465,8 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.rec')){if(d.open)recOpen.add(d.dataset.id);else recOpen.delete(d.dataset.id)}},true);
 document.addEventListener('input',e=>{if(e.target.id==='pa'&&P)P.val=e.target.value});
-setInterval(()=>{const r=route();if(document.visibilityState==='visible'&&(r==='tutor'||r==='practice')){S.week[6]+=1/3;save()}},20000);
+setInterval(()=>{const r=route();if(document.visibilityState==='visible'&&(r==='tutor'||r==='practice'||r==='bank')){const k=dayKey(new Date());S.mins=S.mins||{};S.mins[k]=(S.mins[k]||0)+1/3;save()}},20000);
+if(S.needDemo){injectDemo();save()}
 render();
 }
 </script>
