@@ -39,6 +39,7 @@ button{cursor:pointer}
 .nav a:hover{background:var(--soft);color:var(--ink)}
 .nav a[aria-current=page]{background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);font-weight:700}
 .nav svg{width:20px;height:20px;flex:none}
+@media(min-width:761px) and (max-width:1060px){.nav{gap:2px}.nav a{padding:10px 9px;gap:6px}.who span{display:none}}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
 .av{width:36px;height:36px;border-radius:50%;background:var(--hi);color:#101418;display:grid;place-items:center;font-weight:900}
 @media(max-width:760px){.nav{position:fixed;inset:auto 0 0 0;margin:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:30}
@@ -228,6 +229,20 @@ details.rec[open] summary:before{transform:rotate(90deg)}
 .lvbar i.on{font-weight:700;border-color:transparent}.lvbar i.ok{background:var(--okSoft);color:var(--ok)}.lvbar i.mid{background:var(--hiSoft);color:var(--warn)}.lvbar i.bad{background:var(--badSoft);color:var(--bad)}
 .lvbar b{color:var(--mut);font-weight:400}
 .lvres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.qfil{display:grid;gap:12px}.qfil>div{display:grid;gap:6px}.qfil b{font-size:14px;color:var(--mut);font-weight:500}
+.fbtn small{color:inherit;opacity:.7;font-family:Outfit,sans-serif}
+.qtabs .fbtn{font-weight:700}
+.qid{font-size:13px;font-weight:700;color:var(--pri);white-space:nowrap}
+details.qi summary{align-items:baseline}
+details.qi .qt{flex:1 1 100%;font-size:16px;line-height:1.6;padding-left:2px}
+details.qi .qs{font-size:13px;margin-left:auto}
+details.qi[open] .qs{display:none}
+.hintbox{margin-top:12px;background:var(--hiSoft);border-radius:12px;padding:10px 14px}
+.qprev{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;line-height:1.6}
+.rec2{border-color:var(--pri);border-width:1.5px}
+.fb .tag{background:var(--card)}
+.fb .num{font-family:Outfit,"Noto Sans TC",sans-serif}
+.fb h3+h3,.fb p+h3,.fb ol+h3{margin-top:10px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -318,7 +333,7 @@ function seed(){
     tasks:[{id:'t1',title:'分數的加減 小練習',u:1,c:'分數加減',n:3,due:'今天',done:false},{id:'t2',title:'一元一次方程式 基礎題',u:2,n:4,due:'明天',done:false},{id:'t3',title:'整數運算 綜合複習',u:0,n:5,due:'週五',done:false}],
     misc:[{c:'分數加減',l:'分母直接相加',n:4},{c:'分配律',l:'括號外的數只乘第一項',n:3},{c:'乘方運算',l:'負數次方的正負號判斷',n:2},{c:'列式與應用',l:'「比…多」的列式方向寫反',n:2}],
     log:[{t:stamp(ago(1)),a:'AI 家教：解 2x + 3 = 11',r:'完成 3 個步驟'},{t:stamp(ago(1)),a:'練習：分數的運算 10 題',r:'答對 6 / 10'},{t:stamp(ago(2)),a:'練習：整數的運算 8 題',r:'答對 8 / 8'},{t:stamp(ago(4)),a:'AI 家教：1/2 + 1/3',r:'完成 3 個步驟'},{t:stamp(ago(5)),a:'練習：一元一次方程式 6 題',r:'答對 4 / 6'}],
-    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null,engine:2,sessions:seedSessions()};
+    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null,engine:2,sessions:seedSessions(),qb:{hist:[],vars:{}}};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
@@ -682,9 +697,271 @@ function finishSet(){
   if(P.task){const t=S.tasks.find(x=>x.id===P.task);if(t){t.done=true;S.unitProg[t.u]=Math.min(100,S.unitProg[t.u]+4)}}
 }
 
+/* ========= 我的數學題庫：第 2 章 分數的運算（原創題，結構化資料，未來可直接匯入資料庫） =========
+   每題欄位：id 題目編號、cat 類別、diff 難度(1 基礎 / 2 進階 / 3 生活應用)、kp 知識點代碼、q 題目內容、
+   ans 正確答案、steps 完整解題步驟、wrong 常見錯誤答案 [{a 錯誤答案, e 錯誤分類代碼, why 錯誤原因}]、tip 建議教學提示、
+   tutor（可選）交給 AI 家教引導時使用的算式。 */
+const QB_KP=[
+ {id:'K1',n:'約分與擴分',d:'最簡分數、等值分數'},
+ {id:'K2',n:'異分母分數加減',d:'找最小公分母、通分後加減'},
+ {id:'K3',n:'正負分數加減',d:'負分數、帶分數與正負號'},
+ {id:'K4',n:'分數乘除',d:'分數相乘、除以分數等於乘以倒數'},
+ {id:'K5',n:'分數四則混合運算',d:'先乘除後加減、括號優先'}];
+const KPN=id=>(QB_KP.find(k=>k.id===id)||{n:id}).n;
+const QB_DIFF={1:'基礎',2:'進階',3:'生活應用'};
+const QB_CAT={1:'基礎題',2:'進階題',3:'生活應用題'};
+/* 錯誤分類：七種常見錯誤＋「尚待確認」 */
+const QB_ERR=[
+ {id:'E1',n:'分子與分母直接相加',hint:'分母代表「切成幾等份」，份的大小不同就不能直接相加。先通分，只有分子相加，分母不變。'},
+ {id:'E2',n:'找錯公分母',hint:'公分母必須同時是兩個分母的倍數。先列出兩個分母的倍數，找出最小的共同倍數。'},
+ {id:'E3',n:'通分計算錯誤',hint:'擴分時，分子和分母要「乘」同一個數；分母乘了幾倍，分子也要乘幾倍。'},
+ {id:'E4',n:'約分錯誤',hint:'約分時分子、分母要「除以同一個數」，而且要除到兩者沒有 1 以外的公因數為止。'},
+ {id:'E5',n:'正負號錯誤',hint:'先判斷結果的正負號再算數值：減去負數等於加上正數，異號相加看誰的絕對值大。'},
+ {id:'E6',n:'計算順序錯誤',hint:'四則運算要「先括號、再乘除、後加減」，同一級運算由左往右算。'},
+ {id:'E7',n:'生活應用題理解錯誤',hint:'先圈出題目真正要問的量（剩下？共？每份？），寫出「要算的是＿＿」，再決定用加、減、乘還是除。'},
+ {id:'E0',n:'尚待確認',hint:'這個答案無法對應到已知的錯誤類型，系統不猜測原因。請把算式寫出來，或請 AI 家教／老師一起看。'}];
+const ERRN=id=>(QB_ERR.find(e=>e.id===id)||QB_ERR[7]).n;
+const QB=[
+/* ---------- 基礎題 8 題 ---------- */
+{id:'F-B01',diff:1,kp:'K1',q:'把 <span class=m>18/24</span> 化為最簡分數。',ans:'3/4',
+ steps:['找 18 和 24 的最大公因數：18 = 2 × 3²，24 = 2³ × 3，最大公因數是 6','分子、分母同時除以 6：18 ÷ 6 = 3，24 ÷ 6 = 4','3 和 4 沒有 1 以外的公因數，所以最簡分數是 3/4'],
+ wrong:[{a:'9/12',e:'E4',why:'只把分子分母同除以 2，9 和 12 還有公因數 3，沒有約到最簡。'},
+        {a:'3/6',e:'E4',why:'分子除以 6、分母卻除以 4，分子分母沒有除以同一個數，分數的大小就變了。'}],
+ tip:'先問學生：「18 和 24 最大可以同時被哪個數整除？」再提醒約完要檢查還能不能再約。'},
+{id:'F-B02',diff:1,kp:'K1',q:'<span class=m>2/3 = □/15</span>，□ 是多少？',ans:'10',
+ steps:['分母從 3 變成 15，是乘以 5（3 × 5 = 15）','擴分時分子也要乘以 5：2 × 5 = 10','所以 2/3 = 10/15，□ = 10'],
+ wrong:[{a:'14',e:'E3',why:'分母 3 加 12 變成 15，就把分子也加 12。擴分要用「乘」，不是「加」。'},
+        {a:'5',e:'E3',why:'找到分母要乘 5，但寫成了倍數本身，忘了把分子 2 乘以 5。'}],
+ tip:'用「一個披薩切 3 塊拿 2 塊，改切 15 塊要拿幾塊？」幫學生理解擴分要用乘法。'},
+{id:'F-B03',diff:1,kp:'K2',q:'計算 <span class=m>1/4 + 2/3</span>（寫最簡分數）',ans:'11/12',tutor:'1/4 + 2/3 = ?',
+ steps:['4 和 3 的最小公倍數是 12，以 12 為公分母','1/4 = 3/12，2/3 = 8/12','3/12 + 8/12 = 11/12'],
+ wrong:[{a:'3/7',e:'E1',why:'分子相加 1 + 2 = 3，分母也相加 4 + 3 = 7。分母不同時不能直接相加。'},
+        {a:'3/12',e:'E3',why:'公分母 12 找對了，但分子沒有跟著擴分，直接把 1 + 2 = 3 放在 12 上面。'}],
+ tip:'先估算：1/4 + 2/3 會比 2/3 大，而 3/7 比 1/2 還小，答案明顯不合理。'},
+{id:'F-B04',diff:1,kp:'K2',q:'計算 <span class=m>5/6 − 1/4</span>（寫最簡分數）',ans:'7/12',tutor:'5/6 - 1/4 = ?',
+ steps:['6 和 4 的最小公倍數是 12','5/6 = 10/12，1/4 = 3/12','10/12 − 3/12 = 7/12'],
+ wrong:[{a:'2',e:'E1',why:'分子相減 5 − 1 = 4，分母也相減 6 − 4 = 2，得到 4/2 = 2。分母不能直接相減。'},
+        {a:'4/12',e:'E3',why:'通分成 12 之後，分子沒有擴分，直接用 5 − 1 = 4。'}],
+ tip:'請學生先寫出「最小公分母 = ？」再寫擴分後的兩個分數，最後才相減。'},
+{id:'F-B05',diff:1,kp:'K3',q:'計算 <span class=m>(−2/5) + 1/2</span>（寫最簡分數）',ans:'1/10',tutor:'(-2/5) + 1/2 = ?',
+ steps:['5 和 2 的最小公倍數是 10：−2/5 = −4/10，1/2 = 5/10','異號相加：絕對值相減 5 − 4 = 1，取絕對值較大的 5/10 的正號','結果是 1/10'],
+ wrong:[{a:'-1/10',e:'E5',why:'數值算對了，但正號、負號判斷錯：5/10 的絕對值比 4/10 大，結果應為正。'},
+        {a:'-9/10',e:'E5',why:'把 +1/2 也當成負數，變成 −4/10 − 5/10。'},
+        {a:'-1/7',e:'E1',why:'分子 −2 + 1、分母 5 + 2 直接相加，沒有通分。'}],
+ tip:'用數線：從 −4/10 往右走 5 格（每格 1/10），會停在哪裡？'},
+{id:'F-B06',diff:1,kp:'K4',q:'計算 <span class=m>3/4 × 8/9</span>（寫最簡分數）',ans:'2/3',
+ steps:['分數相乘：分子乘分子、分母乘分母','可以先約分：3 和 9 約成 1 和 3，8 和 4 約成 2 和 1','(1 × 2)/(1 × 3) = 2/3'],
+ wrong:[{a:'11/13',e:'E1',why:'把乘法做成「分子相加、分母相加」：3 + 8 = 11，4 + 9 = 13。'},
+        {a:'24/36',e:'E4',why:'相乘正確，但 24/36 還可以約分（同除以 12），沒有化成最簡分數。'}],
+ tip:'提醒學生乘法可以「先交叉約分再相乘」，數字變小比較不容易出錯。'},
+{id:'F-B07',diff:1,kp:'K4',q:'計算 <span class=m>(−5/6) ÷ 10/9</span>（寫最簡分數）',ans:'-3/4',
+ steps:['除以一個分數等於乘以它的倒數：(−5/6) × 9/10','先決定正負號：負 × 正 = 負','5 和 10 約成 1 和 2，9 和 6 約成 3 和 2：−(1 × 3)/(2 × 2) = −3/4'],
+ wrong:[{a:'3/4',e:'E5',why:'數值對了，但負數除以正數結果應為負，漏了負號。'},
+        {a:'-45/60',e:'E4',why:'計算正確，但 −45/60 還能同除以 15，沒有約到最簡。'}],
+ tip:'先寫正負號、再算數值；除法一律先改寫成「乘以倒數」。'},
+{id:'F-B08',diff:1,kp:'K5',q:'計算 <span class=m>1/2 + 1/2 × 1/3</span>（寫最簡分數）',ans:'2/3',
+ steps:['先乘除後加減：先算 1/2 × 1/3 = 1/6','再算 1/2 + 1/6 = 3/6 + 1/6 = 4/6','約分得 2/3'],
+ wrong:[{a:'1/3',e:'E6',why:'由左往右先算了加法：(1/2 + 1/2) × 1/3 = 1/3。乘法要比加法先算。'}],
+ tip:'請學生先在算式中圈出「要先算的部分」，再動筆計算。'},
+/* ---------- 進階題 7 題 ---------- */
+{id:'F-A01',diff:2,kp:'K2',q:'計算 <span class=m>3/8 + 5/12</span>（寫最簡分數）',ans:'19/24',tutor:'3/8 + 5/12 = ?',
+ steps:['8 = 2³，12 = 2² × 3，最小公倍數是 2³ × 3 = 24','3/8 = 9/24，5/12 = 10/24','9/24 + 10/24 = 19/24'],
+ wrong:[{a:'2/5',e:'E1',why:'分子 3 + 5 = 8、分母 8 + 12 = 20，得到 8/20 = 2/5，沒有通分。'},
+        {a:'2/3',e:'E2',why:'直接用較大的分母 12 當公分母，但 12 不是 8 的倍數，3/8 無法寫成分母 12 的分數。'},
+        {a:'1/3',e:'E3',why:'公分母 24 正確，但分子沒有擴分：(3 + 5)/24 = 8/24 = 1/3。'}],
+ tip:'請學生列出 8 的倍數：8、16、24…，再檢查哪一個也是 12 的倍數。'},
+{id:'F-A02',diff:2,kp:'K3',q:'計算 <span class=m>(−3/4) − (−5/6)</span>（寫最簡分數）',ans:'1/12',
+ steps:['減去負數等於加上它的相反數：(−3/4) + 5/6','通分成 12：−9/12 + 10/12','異號相加：10 − 9 = 1，結果為正，得 1/12'],
+ wrong:[{a:'-19/12',e:'E5',why:'「減去 −5/6」沒有變號成「加上 5/6」，算成了 −9/12 − 10/12。'},
+        {a:'-1/12',e:'E5',why:'數值對了，但 10/12 的絕對值比 9/12 大，結果應為正。'},
+        {a:'1/5',e:'E1',why:'分子 −3 + 5 = 2、分母 4 + 6 = 10 直接相加，得到 2/10 = 1/5。'}],
+ tip:'先把「−(−5/6)」改寫成「+5/6」，再開始通分。'},
+{id:'F-A03',diff:2,kp:'K5',q:'計算 <span class=m>3/4 − 1/4 ÷ 1/2</span>（寫最簡分數）',ans:'1/4',
+ steps:['先算除法：1/4 ÷ 1/2 = 1/4 × 2 = 1/2','再算減法：3/4 − 1/2 = 3/4 − 2/4','= 1/4'],
+ wrong:[{a:'1',e:'E6',why:'先算了減法：(3/4 − 1/4) ÷ 1/2 = 1/2 ÷ 1/2 = 1。除法要比減法先算。'},
+        {a:'-1/4',e:'E5',why:'除法算對了，但減法順序顛倒成 1/2 − 3/4，結果的正負號錯了。'}],
+ tip:'提醒學生：沒有括號時，乘除比加減優先，不是一律由左往右。'},
+{id:'F-A04',diff:2,kp:'K4',q:'計算 <span class=m>(−2/3) × 9/4 ÷ (−3/2)</span>',ans:'1',
+ steps:['除以 (−3/2) 等於乘以 (−2/3)：(−2/3) × 9/4 × (−2/3)','負數有 2 個，結果為正','數值：(2 × 9 × 2)/(3 × 4 × 3) = 36/36 = 1'],
+ wrong:[{a:'-1',e:'E5',why:'有兩個負數相乘除，負負得正，結果應為正。'}],
+ tip:'先數負號的個數：偶數個為正、奇數個為負，再專心算數值。'},
+{id:'F-A05',diff:2,kp:'K5',q:'計算 <span class=m>(1/2 − 1/3) × 6 + 1/3</span>（寫最簡分數）',ans:'4/3',
+ steps:['先算括號：1/2 − 1/3 = 3/6 − 2/6 = 1/6','再算乘法：1/6 × 6 = 1','最後算加法：1 + 1/3 = 4/3（= 1又1/3）'],
+ wrong:[{a:'-7/6',e:'E6',why:'忽略括號，先算了 1/3 × 6 = 2，變成 1/2 − 2 + 1/3。括號內要先算。'},
+        {a:'1/3',e:'E1',why:'括號內分子分母直接相減：(1 − 1)/(2 − 3) = 0，後面只剩 1/3。'}],
+ tip:'先用框線把括號框起來，算完括號後把結果寫在框框上方，再往下算。'},
+{id:'F-A06',diff:2,kp:'K3',q:'計算 <span class=m>−1又1/2 + 2/3</span>（寫最簡分數）',ans:'-5/6',
+ steps:['把帶分數化成假分數：−1又1/2 = −3/2','通分成 6：−9/6 + 4/6','異號相加：9 − 4 = 5，取負號，得 −5/6'],
+ wrong:[{a:'5/6',e:'E5',why:'數值對了，但 9/6 的絕對值比 4/6 大，結果應取負號。'},
+        {a:'1/6',e:'E5',why:'把 −1又1/2 當成 −1 + 1/2，負號只給了整數部分。−1又1/2 = −(1 + 1/2)。'},
+        {a:'-13/6',e:'E5',why:'把 +2/3 也當成負數，變成 −9/6 − 4/6。'}],
+ tip:'負的帶分數要整個加上括號看：−1又1/2 = −(1 + 1/2) = −3/2。'},
+{id:'F-A07',diff:2,kp:'K2',q:'計算 <span class=m>5/6 + 7/10 − 2/15</span>（寫最簡分數）',ans:'7/5',
+ steps:['6、10、15 的最小公倍數是 30','5/6 = 25/30，7/10 = 21/30，2/15 = 4/30','25/30 + 21/30 − 4/30 = 42/30 = 7/5（= 1又2/5）'],
+ wrong:[{a:'10',e:'E1',why:'分子 5 + 7 − 2 = 10、分母 6 + 10 − 15 = 1，分子分母各自直接加減。'},
+        {a:'1/3',e:'E3',why:'公分母 30 正確，但分子沒有擴分：(5 + 7 − 2)/30 = 10/30 = 1/3。'}],
+ tip:'三個分母時，可以先找兩個的最小公倍數，再和第三個找最小公倍數。'},
+/* ---------- 生活應用題 5 題 ---------- */
+{id:'F-L01',diff:3,kp:'K2',q:'一瓶鮮奶，小美喝了全瓶的 1/3，小明又喝了全瓶的 1/4。兩人共喝了全瓶的幾分之幾？',ans:'7/12',
+ steps:['「共喝了」用加法：1/3 + 1/4','通分成 12：4/12 + 3/12','= 7/12，兩人共喝了全瓶的 7/12'],
+ wrong:[{a:'2/7',e:'E1',why:'1/3 + 1/4 的分子分母直接相加，得到 2/7。'},
+        {a:'5/12',e:'E7',why:'5/12 是「剩下」的部分，但題目問的是兩人「共喝了」多少。'}],
+ tip:'先請學生用一句話說出題目要問什麼：「要算的是兩人喝掉的總量」。'},
+{id:'F-L02',diff:3,kp:'K2',q:'一條緞帶長 3/4 公尺，剪下 2/5 公尺做蝴蝶結後，還剩多少公尺？',ans:'7/20',
+ steps:['「剪下後還剩」用減法：3/4 − 2/5','通分成 20：15/20 − 8/20','= 7/20，還剩 7/20 公尺'],
+ wrong:[{a:'23/20',e:'E7',why:'把「剪下」當成「加上」，算成 3/4 + 2/5。剪掉之後應該變短。'},
+        {a:'-1',e:'E1',why:'分子 3 − 2、分母 4 − 5 直接相減，得到 1/(−1)。'}],
+ tip:'畫一條線段表示 3/4 公尺，再從中剪掉 2/5 公尺，讓學生看出要用減法。'},
+{id:'F-L03',diff:3,kp:'K4',q:'某班有 30 人，其中 2/5 參加籃球社；參加籃球社的人當中，1/3 是女生。參加籃球社的女生有幾人？',ans:'4',
+ steps:['籃球社人數：30 × 2/5 = 12（人）','籃球社女生：12 × 1/3 = 4（人）','也可以一次算：30 × 2/5 × 1/3 = 4'],
+ wrong:[{a:'12',e:'E7',why:'12 是籃球社的總人數，題目問的是其中的「女生」，還要再乘 1/3。'},
+        {a:'8',e:'E7',why:'8 是籃球社的男生人數（12 × 2/3），題目問的是女生。'},
+        {a:'10',e:'E7',why:'直接用全班 30 × 1/3 = 10，但 1/3 是「籃球社的人當中」的比例，不是全班的。'}],
+ tip:'請學生分清楚「誰的 1/3」：是全班的，還是籃球社的？可以畫樹狀圖。'},
+{id:'F-L04',diff:3,kp:'K4',q:'一桶果汁有 9/2 公升，平均倒入每杯 3/8 公升的杯子，可以倒滿幾杯？',ans:'12',
+ steps:['「平均分裝，每杯 3/8 公升，可以裝幾杯」用除法：9/2 ÷ 3/8','= 9/2 × 8/3','= 72/6 = 12（杯）'],
+ wrong:[{a:'27/16',e:'E7',why:'把分裝題用乘法算成 9/2 × 3/8。問「可以裝幾杯」要用除法。'},
+        {a:'1/12',e:'E7',why:'被除數和除數顛倒，算成 3/8 ÷ 9/2。要用「總量 ÷ 每杯的量」。'}],
+ tip:'換成整數想想看：12 公升，每杯 3 公升，可以倒幾杯？用的是哪一種運算？'},
+{id:'F-L05',diff:3,kp:'K3',q:'某地早上氣溫是 −2又1/2 °C，中午上升了 5又1/3 °C，傍晚又下降了 1又3/4 °C。傍晚的氣溫是幾 °C？',ans:'13/12',
+ steps:['上升用加、下降用減：−2又1/2 + 5又1/3 − 1又3/4','化成假分數並通分成 12：−30/12 + 64/12 − 21/12','= 13/12（= 1又1/12）°C'],
+ wrong:[{a:'55/12',e:'E7',why:'把「下降 1又3/4」當成上升，用了加法。'},
+        {a:'-13/12',e:'E5',why:'數值對了，但 −30 + 64 − 21 = 13 是正數，結果應為正。'}],
+ tip:'在數線（溫度計）上畫出：從 −2又1/2 往上走，再往下走，看最後停在 0 的哪一邊。'}];
+const QBI=Object.fromEntries(QB.map(q=>[q.id,q]));
+
+/* 解析學生答案：支援整數、分數、負數、小數、帶分數（1又1/2 或 1 1/2），可帶單位 */
+function qnum(raw){
+  let s=String(raw).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[－−–—]/g,'-').replace(/[／]/g,'/').replace(/[（(）)]/g,'');
+  s=s.replace(/^答[:：]?/,'').replace(/(公升|公尺|mL|ml|人|杯|度|°C|℃|°)\s*$/,'').trim();
+  const m=s.match(/^(-?)\s*(\d+)\s*(?:又|\s)\s*(\d+)\s*\/\s*(\d+)$/);
+  if(m){if(!+m[4])return null;const v=+m[2]+(+m[3])/(+m[4]);return {v:m[1]?-v:v,n:+m[3],d:+m[4]}}
+  const f=s.replace(/\s+/g,'').match(/^(-?\d+)\/(-?\d+)$/);
+  if(f){if(!+f[2])return null;return {v:(+f[1])/(+f[2]),n:+f[1],d:+f[2]}}
+  const v=num(s);return v===null?null:{v};
+}
+const qval=q=>qnum(q.ans).v;
+const ansTxt=s=>{const p=qnum(s);if(!p||p.d===undefined||Math.abs(p.n)<p.d)return s.replace(/-/g,'−');const w=Math.trunc(Math.abs(p.n)/p.d),r=Math.abs(p.n)%p.d;return `${s.replace(/-/g,'−')}（= ${p.v<0?'−':''}${w}又${r}/${p.d}）`};
+
+/* 錯題分析：依學生答案判斷是否符合常見錯誤；無法確定時標記「尚待確認」，不猜測學生想法 */
+function diagnose(q,raw){
+  const p=qnum(raw);if(!p)return null;
+  const A=qval(q);
+  if(eq(p.v,A)){
+    if(p.d!==undefined&&gcd(p.n,p.d)>1)return {ok:false,e:'E4',why:`數值正確，但 ${String(raw).trim()} 的分子、分母還有公因數 ${gcd(p.n,p.d)}，沒有約到最簡分數。`};
+    return {ok:true};
+  }
+  const w=(q.wrong||[]).find(x=>{const y=qnum(x.a);return y&&eq(p.v,y.v)});
+  if(w)return {ok:false,e:w.e,why:w.why};
+  if(A!==0&&eq(p.v,-A))return {ok:false,e:'E5',why:'數值正確，但正負號相反。'};
+  return {ok:false,e:'E0',why:'這個答案不符合系統已知的任何一種常見錯誤，所以先標記為「尚待確認」，不猜測你的想法。'};
+}
+
+/* 同觀念、不同數字的題目產生器（尚未掌握時使用；正式版可改由 AI 出題） */
+function genVar(kp,diff=1){
+  const big=diff>=2,ri=(a,b)=>rnd(a,b),cop=(lo,hi)=>{let a,b;do{b=ri(lo,hi);a=ri(1,b-1)}while(gcd(a,b)!==1);return [a,b]};
+  const pair=()=>{let a,b,c,d;do{[a,b]=cop(2,big?12:6);[c,d]=cop(2,big?12:6)}while(b===d||lcm(b,d)===Math.max(b,d)&&!big);return [a,b,c,d]};
+  const F=(n,d)=>fr(n,d).replace('−','-'),S=(n,d)=>fr(n,d);
+  let q,ans,steps,wrong=[],tip,tutor=null;
+  if(kp==='K1'){const [a,b]=cop(2,big?11:7),g=ri(big?6:2,big?12:6);q=`把 <span class=m>${a*g}/${b*g}</span> 化為最簡分數。`;ans=F(a,b);
+    steps=[`${a*g} 和 ${b*g} 的最大公因數是 ${g}`,`分子、分母同除以 ${g}：${a*g} ÷ ${g} = ${a}，${b*g} ÷ ${g} = ${b}`,`最簡分數是 ${S(a,b)}`];tip='先找最大公因數，約完再檢查一次還能不能約。'}
+  else if(kp==='K2'){const [a,b,c,d]=pair(),L=lcm(b,d),o=pick(['+','−']),n=o==='+'?a*L/b+c*L/d:a*L/b-c*L/d;q=`計算 <span class=m>${a}/${b} ${o} ${c}/${d}</span>（寫最簡分數）`;ans=F(n,L);tutor=`${a}/${b} ${o==='+'?'+':'-'} ${c}/${d} = ?`;
+    steps=[`${b} 和 ${d} 的最小公倍數是 ${L}`,`${a}/${b} = ${a*L/b}/${L}，${c}/${d} = ${c*L/d}/${L}`,`${a*L/b} ${o} ${c*L/d} = ${n}，得 ${S(n,L)}`];
+    wrong=[{a:F(o==='+'?a+c:a-c,o==='+'?b+d:b-d),e:'E1',why:`分子分母各自直接${o==='+'?'相加':'相減'}，沒有先通分。`},{a:F(o==='+'?a+c:a-c,L),e:'E3',why:`公分母 ${L} 正確，但分子沒有跟著擴分。`}];tip='先寫出最小公分母，再擴分，最後只把分子相加減。'}
+  else if(kp==='K3'){const [a,b,c,d]=pair(),L=lcm(b,d),n=-a*L/b+c*L/d;q=`計算 <span class=m>(−${a}/${b}) + ${c}/${d}</span>（寫最簡分數）`;ans=F(n,L);tutor=`(-${a}/${b}) + ${c}/${d} = ?`;
+    steps=[`通分成 ${L}：−${a*L/b}/${L} + ${c*L/d}/${L}`,`異號相加：絕對值大的減小的，取絕對值較大者的符號`,`結果是 ${S(n,L)}`];
+    wrong=[{a:F(-a*L/b-c*L/d,L),e:'E5',why:`把 +${c}/${d} 也當成負數相加。`},{a:F(c-a,b+d),e:'E1',why:'分子、分母直接相加，沒有通分。'}];tip='用數線想：從負數往右走，會走到 0 的哪一邊？'}
+  else if(kp==='K4'){const [a,b]=cop(2,big?9:6),[c,d]=cop(2,big?9:6),neg=big&&Math.random()<.5;q=`計算 <span class=m>${neg?'(−':''}${a}/${b}${neg?')':''} × ${c}/${d}</span>（寫最簡分數）`;ans=F((neg?-1:1)*a*c,b*d);
+    steps=['分子乘分子、分母乘分母，能先約分就先約分',`${neg?'−':''}(${a} × ${c})/(${b} × ${d}) = ${S((neg?-1:1)*a*c,b*d)}`,neg?'負 × 正 = 負':'檢查是否已是最簡分數'];
+    wrong=[{a:F(a+c,b+d),e:'E1',why:'把乘法做成分子相加、分母相加。'}];tip='分數乘法可以先交叉約分再相乘。'}
+  else {const [a,b,c,d]=pair(),[e,f]=cop(2,big?6:4),L=lcm(b,d*f),n=a*L/b+c*e*L/(d*f);q=`計算 <span class=m>${a}/${b} + ${c}/${d} × ${e}/${f}</span>（寫最簡分數）`;ans=F(n,L);
+    steps=[`先乘除：${c}/${d} × ${e}/${f} = ${S(c*e,d*f)}`,`再加減：${a}/${b} + ${S(c*e,d*f)}`,`= ${S(n,L)}`];
+    wrong=[{a:F((a*d+c*b)*e,b*d*f),e:'E6',why:'先算了加法再乘，順序錯了。乘法要比加法先算。'}];tip='先圈出要先算的乘法部分。'}
+  const id='V-'+kp+'-'+Date.now().toString(36).slice(-5)+ri(10,99);
+  wrong=wrong.filter(x=>{const y=qnum(x.a);return y&&!eq(y.v,qnum(ans).v)&&!eq(y.v,-qnum(ans).v)});
+  wrong=wrong.filter(x=>wrong.filter(z=>eq(qnum(z.a).v,qnum(x.a).v)).length===1);/* 兩種錯誤得到同一個答案時無法判斷原因，不列入 */
+  return {id,diff:Math.min(diff,2),kp,q,ans,steps,wrong,tip,tutor,gen:true};
+}
+
+/* ========= 題庫作答紀錄、知識點掌握程度與個人化出題 ========= */
+const qbS=()=>{if(!S.qb)S.qb={hist:[],vars:{}};if(!S.qb.vars)S.qb.vars={};return S.qb};
+const qget=id=>QBI[id]||qbS().vars[id]||null;
+const KP_CON={K1:'分數加減',K2:'分數加減',K3:'分數加減',K4:'分數乘除',K5:'分數乘除'};
+const solved=id=>qbS().hist.some(x=>x.id===id&&x.ok);
+const tried=id=>qbS().hist.some(x=>x.id===id);
+/* 掌握程度：最近 3 次全對 → 已掌握；最近 2 次有答錯 → 尚未掌握；其餘 → 學習中 */
+function kpStat(k){
+  const h=qbS().hist.filter(x=>x.kp===k),n=h.length,o=h.filter(x=>x.ok).length;
+  let streak=0;for(let i=n-1;i>=0&&h[i].ok;i--)streak++;
+  const l3=h.slice(-3),l2=h.slice(-2);
+  const lv=!n?'尚未練習':l3.length===3&&l3.every(x=>x.ok)?'已掌握':l2.some(x=>!x.ok)?'尚未掌握':'學習中';
+  const errs={};h.filter(x=>!x.ok).forEach(x=>errs[x.e]=(errs[x.e]||0)+1);
+  return {n,o,p:n?Math.round(o/n*100):0,streak,lv,errs};
+}
+const kvCls=v=>v==='已掌握'?'ok':v==='學習中'?'mid':v==='尚未掌握'?'bad':'';
+/* 由題庫挑題：優先挑還沒答對的，其次挑最久沒做的 */
+function pickQ({kp,diff,exclude}){
+  const H=qbS().hist,last=id=>{for(let i=H.length-1;i>=0;i--)if(H[i].id===id)return i;return -1};
+  const c=QB.filter(q=>(!kp||q.kp===kp)&&(!diff||q.diff===diff)&&q.id!==exclude);
+  return c.find(q=>!solved(q.id))||c.sort((a,b)=>last(a.id)-last(b.id))[0]||null;
+}
+function keepVar(q){const V=qbS().vars;V[q.id]=q;const ks=Object.keys(V),used=new Set(qbS().hist.map(x=>x.id));if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>{if(!used.has(k)&&k!==q.id)delete V[k]});return q.id}
+function nextKP(k){const i=QB_KP.findIndex(x=>x.id===k);for(let j=i+1;j<QB_KP.length;j++)if(kpStat(QB_KP[j].id).lv!=='已掌握')return QB_KP[j].id;return null}
+/* 個人化出題規則（依序判斷） */
+function recommend(cur,ok){
+  const k=cur.kp,st=kpStat(k),ex=cur.id;
+  if(!ok){const q=pickQ({kp:k,diff:1,exclude:ex})||genVar(k,1);if(q.gen)keepVar(q);
+    return {id:q.id,rule:'答錯 → 同知識點基礎題',why:`剛才答錯了，先回到「${KPN(k)}」的基礎題，把觀念補穩。`}}
+  if(st.lv==='已掌握'){const nk=nextKP(k);
+    if(nk){const q=pickQ({kp:nk,diff:1});return {id:q.id,rule:'已掌握 → 下一個知識點',why:`「${KPN(k)}」最近 3 次都答對，已經掌握了！接下來學習下一個知識點「${KPN(nk)}」。`}}
+    const q=pickQ({diff:3,exclude:ex})||pickQ({exclude:ex});return {id:q.id,rule:'已掌握 → 綜合挑戰',why:'這個單元的知識點都已掌握，挑戰生活應用題，練習把數學用在生活中。'}}
+  if(st.streak>=2){const d=Math.min(3,cur.diff+1);let q=pickQ({kp:k,diff:d,exclude:ex});
+    if(!q&&d<3)q=pickQ({kp:k,diff:3,exclude:ex});
+    if(!q){q=genVar(k,2);keepVar(q)}
+    return {id:q.id,rule:'連續答對 → 提高難度',why:`「${KPN(k)}」已連續答對 ${st.streak} 題，難度提高到「${QB_DIFF[q.diff]}」。`}}
+  if(st.lv==='尚未掌握'){const q=genVar(k,Math.min(cur.diff,2));keepVar(q);
+    return {id:q.id,rule:'尚未掌握 → 不同數字同觀念',why:`這次答對了，但「${KPN(k)}」最近還有答錯，換一題不同數字、相同觀念的題目再確認一次。`}}
+  const q=pickQ({kp:k,diff:cur.diff,exclude:ex})||pickQ({kp:k,exclude:ex})||(()=>{const v=genVar(k,cur.diff);keepVar(v);return v})();
+  return {id:q.id,rule:'答對 → 同知識點再一題',why:`答對了！再做一題「${KPN(k)}」，連續答對就會提高難度。`};
+}
+function firstRec(){
+  const k=(QB_KP.find(x=>kpStat(x.id).lv==='尚未掌握')||QB_KP.find(x=>kpStat(x.id).lv!=='已掌握')||{}).id;
+  if(!k){const q=pickQ({diff:3});return {id:q.id,rule:'綜合挑戰',why:'所有知識點都已掌握，挑戰生活應用題。'}}
+  const st=kpStat(k),q=st.lv==='尚未掌握'?(pickQ({kp:k,diff:1})||(()=>{const v=genVar(k,1);keepVar(v);return v})()):pickQ({kp:k});
+  return {id:q.id,rule:st.lv==='尚未掌握'?'尚未掌握 → 同知識點基礎題':'依知識點順序',why:st.lv==='尚未掌握'?`「${KPN(k)}」還沒掌握，先從基礎題開始。`:`從還沒掌握的「${KPN(k)}」開始練習。`};
+}
+function kpAdvice(k){
+  const st=kpStat(k),b=pickQ({kp:k,diff:1}),a=pickQ({kp:k,diff:2})||pickQ({kp:k,diff:3});
+  if(st.lv==='尚未練習')return `從基礎題 ${b.id} 開始。`;
+  if(st.lv==='尚未掌握'){const top=Object.entries(st.errs).filter(x=>x[0]!=='E0').sort((x,y)=>y[1]-x[1])[0];return `回到基礎題 ${b.id}，再練習不同數字的同觀念題${top?`；特別注意「${ERRN(top[0])}」`:''}。`;}
+  if(st.lv==='學習中')return `再連續答對 ${3-Math.min(st.streak,2)} 題即可掌握${a?`，可以挑戰 ${a.id}`:''}。`;
+  const nk=nextKP(k);return nk?`已掌握，下一步學習「${KPN(nk)}」。`:'已掌握，可以挑戰生活應用題。';
+}
+
+/* 作答（練習狀態不存檔，作答紀錄存檔） */
+let BP=null,bankTab='list',bankF={d:0,k:''},errF='all',qbClear=false;const qbOpen=new Set();
+function bpStart(mode,ids,first){BP={mode,queue:ids||[],pos:0,id:first||ids[0],val:'',fb:null,hint:false,sol:false,rec:null,n:0,k:0,startRec:null};bankTab='prac'}
+function bpAuto(){const r=firstRec();bpStart('auto',[],r.id);BP.startRec=r}
+function bpSubmit(){
+  const q=qget(BP.id);if(!q||BP.fb&&BP.fb.ok)return;
+  const d=diagnose(q,BP.val);if(!d){toast('請輸入數字或分數，例如 3/4、−2、1又1/2');return}
+  qbS().hist.push({id:q.id,kp:q.kp,diff:q.diff,a:String(BP.val).trim(),ok:d.ok,e:d.ok?null:d.e,why:d.ok?'':d.why,t:stamp(),q:plain(q.q)});
+  if(qbS().hist.length>400)qbS().hist.splice(0,qbS().hist.length-400);
+  const c=KP_CON[q.kp];if(S.stats[c]){S.stats[c].d++;if(d.ok)S.stats[c].o++}S.wk.d++;if(d.ok)S.wk.o++;
+  if(!d.ok&&d.e!=='E0')logMiss(c,ERRN(d.e));
+  S.log.unshift({t:stamp(),a:`題庫 ${q.gen?'系統出題':q.id}：${plain(q.q)}`,r:d.ok?'答對':`答錯（${ERRN(d.e)}）`});if(S.log.length>60)S.log.length=60;
+  BP.n++;if(d.ok)BP.k++;BP.fb=d;BP.sol=d.ok;BP.rec=recommend(q,d.ok);save();render();
+}
+function bpGo(id,mode){BP.id=id;if(mode)BP.mode=mode;BP.val='';BP.fb=null;BP.hint=false;BP.sol=false;BP.rec=null;BP.startRec=null;render();window.scrollTo(0,0)}
+function bpNext(){
+  if(BP.mode==='list'&&BP.pos<BP.queue.length-1){BP.pos++;bpGo(BP.queue[BP.pos]);return}
+  if(BP.mode==='list'){toast('清單練習完成，接下來依系統推薦出題');BP.mode='auto'}
+  if(BP.rec)bpGo(BP.rec.id,'auto');
+}
+
 /* ========= 畫面 ========= */
-const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tutor:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',practice:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',progress:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',parent:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
-const ROUTES=[['home','首頁'],['tutor','AI 家教'],['practice','數學練習'],['progress','學習成果'],['parent','家長報告']];
+const IC={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tutor:'<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10h6"/>',practice:'<path d="M5 19l1-4L16 5l3 3L9 18z"/><path d="M14 7l3 3"/>',progress:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',bank:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',parent:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>'};
+const ROUTES=[['home','首頁'],['tutor','AI 家教'],['practice','數學練習'],['bank','我的題庫'],['progress','學習成果'],['parent','家長報告']];
 const route=()=>{const h=location.hash.slice(1);return ROUTES.some(r=>r[0]===h)?h:'home'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
 const bar=(p,cls='')=>`<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
@@ -836,6 +1113,90 @@ V.parent=()=>{
    <section class="card s12"><h2>近期學習紀錄</h2><div class="scroll"><table class="stack"><thead><tr><th>時間</th><th>活動</th><th>結果</th></tr></thead><tbody>${S.log.slice(0,8).map(l=>`<tr><td class="r" data-l="時間">${esc(l.t)}</td><td data-l="活動">${esc(l.a)}</td><td class="r" data-l="結果">${esc(l.r)}</td></tr>`).join('')}</tbody></table></div><div id="copyOut"></div></section>
   </div></div>`;
 };
+/* ========= 我的數學題庫 畫面 ========= */
+const dTag=d=>`<span class="tag ${d===1?'':d===2?'mid':'ok'}">${QB_DIFF[d]}</span>`;
+const eTag=e=>`<span class="tag ${e==='E0'?'':'bad'}">${ERRN(e)}</span>`;
+function solHTML(q){return `<h3>正確答案</h3><p><b class="num">${ansTxt(q.ans)}</b></p><h3>完整解題步驟</h3><ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`}
+function wrongHTML(q){return q.wrong.length?`<table class="stack"><thead><tr><th>常見錯誤答案</th><th>錯誤分類</th><th>錯誤原因</th></tr></thead><tbody>${q.wrong.map(w=>`<tr><td class="r" data-l="錯誤答案"><b class="num">${w.a.replace(/-/g,'−')}</b></td><td data-l="分類">${eTag(w.e)}</td><td data-l="原因">${w.why}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">（系統出的題目：依題目結構自動判斷錯誤類型）</p>'}
+function bankList(){
+  const list=QB.filter(q=>(!bankF.d||q.diff===bankF.d)&&(!bankF.k||q.kp===bankF.k));
+  const DF=[[0,'全部'],[1,'基礎'],[2,'進階'],[3,'生活應用']];
+  return `<section class="card"><div class="qfil"><div><b>難度</b><div class="filters" role="group" aria-label="依難度篩選">${DF.map(([v,n])=>`<button class="fbtn" aria-pressed="${bankF.d===v}" data-act="qb-fd" data-v="${v}">${n}${v?`<small> ${QB.filter(q=>q.diff===v).length}</small>`:''}</button>`).join('')}</div></div>
+   <div><b>知識點</b><div class="filters" role="group" aria-label="依知識點篩選"><button class="fbtn" aria-pressed="${!bankF.k}" data-act="qb-fk" data-v="">全部</button>${QB_KP.map(k=>`<button class="fbtn" aria-pressed="${bankF.k===k.id}" data-act="qb-fk" data-v="${k.id}">${k.n}</button>`).join('')}</div></div></div>
+   <div class="row" style="margin-top:14px"><button class="btn pri" data-act="qb-start" ${list.length?'':'disabled'}>練習篩選出的 ${list.length} 題</button><button class="btn" data-act="qb-auto">個人化練習（系統推薦）</button><span class="sp"></span><span class="mut" style="font-size:14px">點題目可查看答案解析</span></div></section>
+  <section class="card" style="margin-top:18px">${list.map(q=>{const st=solved(q.id)?'<span class="tag ok">已答對</span>':tried(q.id)?'<span class="tag bad">答錯過</span>':'<span class="tag">未作答</span>';
+   return `<details class="rec qi" data-qid="${q.id}" ${qbOpen.has(q.id)?'open':''}><summary><span class="num qid">${q.id}</span>${dTag(q.diff)}<span class="tag">${KPN(q.kp)}</span>${st}<span class="qt">${q.q}</span><span class="mut qs">查看解析</span></summary>
+    <div class="recb"><div>${solHTML(q)}<button class="btn sm pri" data-act="qb-one" data-v="${q.id}">練習這題</button></div><div><h3>常見錯誤答案與原因</h3>${wrongHTML(q)}</div><div><h3>知識點</h3><p>${KPN(q.kp)}（${(QB_KP.find(k=>k.id===q.kp)||{}).d}）</p><h3>難度</h3><p>${QB_CAT[q.diff]}</p><h3>建議教學提示</h3><p>${q.tip}</p></div></div></details>`}).join('')||'<p class="mut">沒有符合條件的題目，換一個篩選條件試試。</p>'}</section>`;
+}
+function bankPrac(){
+  if(!BP)return `<section class="card empty"><h2>開始練習</h2><p>可以照題目清單練習，或讓系統依照你的作答情況推薦題目：答錯時先補基礎題、連續答對會提高難度、已掌握就推薦下一個知識點。</p>
+   <div class="row"><button class="btn pri" data-act="qb-auto">個人化練習（系統推薦）</button><button class="btn" data-act="qb-start">依題目清單練習</button></div></section>`;
+  const q=qget(BP.id);if(!q){BP=null;return bankPrac()}
+  const fb=BP.fb,st=kpStat(q.kp),done=fb&&fb.ok,R=BP.rec,RQ=R&&qget(R.id);
+  const form=done?'':`<form id="qf" class="row"><label for="qa" class="sp" style="display:flex"><input class="inp" id="qa" autocomplete="off" placeholder="輸入答案，例如 3/4、−2、1又1/2" value="${esc(BP.val)}" aria-label="你的答案"></label><button class="btn pri">${fb?'再送出一次':'送出答案'}</button></form>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="qb-hint">${BP.hint?'收起提示':'給我一點提示'}</button>${fb?`<button class="btn sm" data-act="qb-sol">${BP.sol?'收起答案解析':'查看答案解析'}</button>`:''}<button class="btn sm" data-act="qb-ask">請 AI 家教帶我想</button></div>${BP.hint?`<div class="hintbox"><b>提示：</b>${q.tip}</div>`:''}`;
+  const fbH=!fb?'':fb.ok?`<div class="fb ok" role="status"><h3>答對了！</h3>${solHTML(q)}</div>`
+   :`<div class="fb no" role="status"><h3>這次還沒答對，先別急著看答案</h3><p class="row" style="gap:8px"><b>錯誤分類：</b>${eTag(fb.e)}</p><p><b>${fb.e==='E0'?'說明':'錯誤原因'}：</b>${fb.why}</p><p><b>對應提示：</b>${QB_ERR.find(e=>e.id===fb.e).hint}</p>${fb.e!=='E0'?`<p><b>這題可以這樣想：</b>${q.tip}</p>`:''}<p class="mut" style="margin:0">改好之後，直接在上方再作答一次。</p></div>${BP.sol?`<div class="fb ok">${solHTML(q)}</div>`:''}`;
+  const recH=R&&RQ?`<section class="card rec2"><div class="row"><h2 style="margin:0">下一題推薦</h2><span class="tag mid">${R.rule}</span></div><p style="margin:10px 0">${R.why}</p>
+    <div class="qprev"><span class="num qid">${RQ.gen?'系統出題':RQ.id}</span>${dTag(RQ.diff)}<span class="tag">${KPN(RQ.kp)}</span><span>${RQ.q}</span></div>
+    <div class="row" style="margin-top:12px">${BP.mode==='list'&&BP.pos<BP.queue.length-1?`<button class="btn pri" data-act="qb-next">清單下一題（${BP.pos+2} / ${BP.queue.length}）</button><button class="btn" data-act="qb-rec">改做推薦題</button>`:`<button class="btn pri" data-act="qb-rec">做推薦的下一題</button>`}</div></section>`:'';
+  const modeT=BP.mode==='list'?`清單練習 ${BP.pos+1} / ${BP.queue.length}`:BP.mode==='one'?'單題練習':'個人化練習';
+  return `<div class="prac"><div style="display:grid;gap:18px;align-content:start"><section class="card"><div class="row"><b class="num">${q.gen?'系統出題（不同數字・相同觀念）':q.id}</b>${dTag(q.diff)}<span class="tag">${KPN(q.kp)}</span><span class="sp"></span><span class="mut" style="font-size:14px">${modeT}</span></div>
+    ${BP.startRec?`<p class="mut" style="margin:10px 0 0">推薦原因：${BP.startRec.why}</p>`:''}<div class="q">${q.q}</div>${form}${fbH}</section>${recH}</div>
+   <aside style="display:grid;gap:18px"><section class="card"><h2>本次練習</h2><div class="row" style="align-items:flex-end"><span class="big">${BP.k}</span><span class="mut" style="padding-bottom:8px">/ ${BP.n} 次作答答對</span></div></section>
+    <section class="card"><h2>知識點掌握程度</h2><p style="margin:0 0 6px"><b>${KPN(q.kp)}</b> <span class="tag ${kvCls(st.lv)}">${st.lv}</span></p><p class="mut" style="margin:0;font-size:14px">作答 ${st.n} 次 · 正確率 ${st.p}% · 連續答對 ${st.streak} 題</p><div style="margin-top:8px">${bar(st.p,kvCls(st.lv))}</div></section>
+    <section class="card tint"><h2>個人化出題規則</h2><ol class="rules" style="padding-left:1.2em;margin:0;font-size:15px"><li>答錯：優先安排相同知識點的基礎題</li><li>連續答對 2 題：提高難度</li><li>尚未掌握：出不同數字、相同觀念的題目</li><li>最近 3 次全對＝已掌握：推薦下一個知識點</li></ol></section>
+    <button class="btn" data-act="qb-quit">結束練習</button></aside></div>`;
+}
+function bankErr(){
+  const H=qbS().hist,W=H.map((x,i)=>({...x,i})).filter(x=>!x.ok).reverse(),cnt=e=>W.filter(x=>x.e===e).length;
+  const fixed=x=>H.slice(x.i+1).some(y=>y.id===x.id&&y.ok);
+  const list=W.filter(x=>errF==='all'||x.e===errF);
+  return `<section class="card"><div class="row"><h2 style="margin:0">錯題紀錄</h2><span class="tag">${W.length} 筆</span><span class="mut" style="font-size:14px">未訂正 ${W.filter(x=>!fixed(x)).length} 筆</span><span class="sp"></span>${W.length?`<button class="btn sm" data-act="qb-clear">${qbClear?'再按一次確認清除':'清除題庫作答紀錄'}</button>`:''}</div>
+   <div class="filters" role="group" aria-label="依錯誤分類篩選" style="margin:12px 0"><button class="fbtn" aria-pressed="${errF==='all'}" data-act="qb-ef" data-v="all">全部</button>${QB_ERR.map(e=>`<button class="fbtn" aria-pressed="${errF===e.id}" data-act="qb-ef" data-v="${e.id}">${e.n} <small>${cnt(e.id)}</small></button>`).join('')}</div>
+   ${list.map(x=>{const q=qget(x.id);return `<details class="rec" data-eid="${x.i}"><summary><span class="num mut" style="font-size:14px">${esc(x.t)}</span><span class="num qid">${q&&q.gen?'系統出題':esc(x.id)}</span><b class="rq">${esc(x.q)}</b>${eTag(x.e)}<span class="tag ${fixed(x)?'ok':''}">${fixed(x)?'已訂正':'未訂正'}</span></summary>
+    <div class="recb"><div><h3>你的答案</h3><p><b class="num down">${esc(x.a)}</b></p><h3>錯誤分類</h3><p>${eTag(x.e)}</p><h3>${x.e==='E0'?'說明':'錯誤原因'}</h3><p>${esc(x.why)}</p></div><div><h3>對應提示</h3><p>${QB_ERR.find(e=>e.id===x.e).hint}</p>${q?`<h3>建議教學提示</h3><p>${q.tip}</p><button class="btn sm pri" data-act="qb-one" data-v="${esc(x.id)}">重做這題</button>`:''}</div>${q?`<div>${solHTML(q)}</div>`:''}</div></details>`}).join('')||`<p class="mut">${W.length?'這個分類沒有錯題。':'目前沒有錯題紀錄。到「開始練習」作答後，答錯的題目會自動分類記錄在這裡。'}</p>`}</section>`;
+}
+function bankStat(){
+  const H=qbS().hist,n=H.length,o=H.filter(x=>x.ok).length,errs={};H.filter(x=>!x.ok).forEach(x=>errs[x.e]=(errs[x.e]||0)+1);
+  const solvedN=QB.filter(q=>solved(q.id)).length,mx=Math.max(1,...Object.values(errs)),R=firstRec(),RQ=qget(R.id);
+  return `<div class="kpis"><div class="kpi"><div class="d">作答次數</div><div class="v">${n}<small>次</small></div><div class="d">含重新作答</div></div>
+   <div class="kpi"><div class="d">正確率</div><div class="v">${n?Math.round(o/n*100):0}<small>%</small></div><div class="d">答對 ${o} 次</div></div>
+   <div class="kpi"><div class="d">題庫完成度</div><div class="v">${solvedN}<small>/ ${QB.length} 題</small></div><div class="d">已答對的原創題</div></div>
+   <div class="kpi"><div class="d">已掌握知識點</div><div class="v">${QB_KP.filter(k=>kpStat(k.id).lv==='已掌握').length}<small>/ ${QB_KP.length}</small></div><div class="d">最近 3 次全對</div></div></div>
+  <div class="grid" style="margin-top:18px"><section class="card s8"><h2>知識點掌握程度</h2><div class="scroll"><table class="stack"><thead><tr><th>知識點</th><th>作答</th><th>正確率</th><th>掌握程度</th><th>推薦練習內容</th></tr></thead><tbody>${QB_KP.map(k=>{const s=kpStat(k.id);return `<tr><td data-l="知識點"><b>${k.n}</b></td><td class="r" data-l="作答">${s.n} 次</td><td class="r" data-l="正確率">${s.n?s.p+'%':'—'}</td><td data-l="掌握"><span class="tag ${kvCls(s.lv)}">${s.lv}</span></td><td data-l="推薦">${kpAdvice(k.id)}</td></tr>`}).join('')}</tbody></table></div></section>
+   <section class="card s4"><h2>錯誤觀念統計</h2>${Object.keys(errs).length?QB_ERR.filter(e=>errs[e.id]).sort((a,b)=>errs[b.id]-errs[a.id]).map(e=>`<div class="crow"><div><b>${e.n}</b></div><span class="pct">${errs[e.id]} 次</span>${bar(errs[e.id]/mx*100,e.id==='E0'?'':'bad')}</div>`).join(''):'<p class="mut">還沒有錯誤紀錄。</p>'}
+    <button class="btn sm" data-act="qb-tab" data-v="err" style="margin-top:10px">查看錯題紀錄</button></section>
+   <section class="card s12 tint"><h2>推薦練習內容</h2><p style="margin:0 0 8px">${R.why}</p><div class="qprev"><span class="num qid">${RQ.gen?'系統出題':RQ.id}</span>${dTag(RQ.diff)}<span class="tag">${KPN(RQ.kp)}</span><span>${RQ.q}</span></div><div class="row" style="margin-top:12px"><button class="btn pri" data-act="qb-auto">開始個人化練習</button></div></section></div>`;
+}
+V.bank=()=>{
+  const T=[['list','題目列表'],['prac','開始練習'],['err','錯題紀錄'],['stat','學習分析']];
+  const nW=qbS().hist.filter(x=>!x.ok).length;
+  return `<div class="wrap"><div class="row" style="margin-bottom:14px"><div class="sp"><h1 style="margin:0">我的數學題庫</h1><p class="mut" style="margin:0">第 2 章 分數的運算 · 原創題 ${QB.length} 題（基礎 ${QB.filter(q=>q.diff===1).length}・進階 ${QB.filter(q=>q.diff===2).length}・生活應用 ${QB.filter(q=>q.diff===3).length}）</p></div></div>
+   <div class="filters qtabs" role="tablist" aria-label="題庫功能">${T.map(([k,n])=>`<button class="fbtn" role="tab" aria-selected="${bankTab===k}" aria-pressed="${bankTab===k}" data-act="qb-tab" data-v="${k}">${n}${k==='err'&&nW?` <small>${nW}</small>`:''}${k==='prac'&&BP?' ●':''}</button>`).join('')}</div>
+   <div style="margin-top:18px">${bankTab==='list'?bankList():bankTab==='prac'?bankPrac():bankTab==='err'?bankErr():bankStat()}</div></div>`;
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act^="qb-"]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+  if(a==='qb-tab'){bankTab=v;render()}
+  else if(a==='qb-fd'){bankF.d=+v;render()}
+  else if(a==='qb-fk'){bankF.k=v;render()}
+  else if(a==='qb-start'){const ids=QB.filter(q=>(!bankF.d||q.diff===bankF.d)&&(!bankF.k||q.kp===bankF.k)).map(q=>q.id);bpStart('list',ids.length?ids:QB.map(q=>q.id));render();window.scrollTo(0,0)}
+  else if(a==='qb-auto'){bpAuto();render();window.scrollTo(0,0)}
+  else if(a==='qb-one'){bpStart('one',[v]);render();window.scrollTo(0,0)}
+  else if(a==='qb-hint'){BP.hint=!BP.hint;render()}
+  else if(a==='qb-sol'){BP.sol=!BP.sol;render()}
+  else if(a==='qb-next')bpNext();
+  else if(a==='qb-rec'){if(BP&&BP.rec)bpGo(BP.rec.id,'auto')}
+  else if(a==='qb-quit'){BP=null;bankTab='stat';render();toast('已結束練習，作答結果已更新到學習分析')}
+  else if(a==='qb-ef'){errF=v;render()}
+  else if(a==='qb-clear'){if(!qbClear){qbClear=true;render();clearTimeout(bankErr.h);bankErr.h=setTimeout(()=>{qbClear=false;if(route()==='bank')render()},4000)}else{qbClear=false;S.qb={hist:[],vars:{}};BP=null;save();render();toast('已清除題庫作答紀錄')}}
+  else if(a==='qb-ask'){const q=qget(BP.id);const t=q.tutor;go('tutor');setTimeout(()=>{const sp=t&&parse(t);if(sp)startLesson(sp,t);else{me('我想弄懂這題：'+plain(q.q));ai(`這題的知識點是「${KPN(q.kp)}」。我們先不急著算答案，先想想看：${q.tip}<br>你覺得第一步要做什麼？想好了可以回到題庫再作答一次。`)}},0)}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='qf'&&BP){BP.val=$('#qa').value;bpSubmit()}});
+document.addEventListener('input',e=>{if(e.target.id==='qa'&&BP)BP.val=e.target.value});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.qi')){if(d.open)qbOpen.add(d.dataset.qid);else qbOpen.delete(d.dataset.qid)}},true);
+
 function render(){
   const r=route();
   $('#nav').innerHTML=ROUTES.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${ico(k)}<span>${n}</span></a>`).join('');
@@ -883,7 +1244,7 @@ document.addEventListener('click',e=>{
   else if(a==='copy'){const r=report(),txt=`【思路 AI 家教｜小安學習週報】\n${r.sum}\n需要加強：${r.weak.map(c=>`${c}（${Math.round(acc(c)*100)}%）`).join('、')||'無'}\n建議：${r.weak[0]?advOf(r.weak[0]).how.join('；'):'持續目前的學習節奏'}`;
     const done=()=>toast('已複製報告摘要');const fail=()=>{$('#copyOut').innerHTML=`<p class="mut" style="margin-top:12px">無法自動複製，請手動選取以下文字：</p><pre class="copy">${esc(txt)}</pre>`};
     try{navigator.clipboard.writeText(txt).then(done,fail)}catch(err){fail()}}
-  else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}S=seed();LS=null;P=null;chips=[];render();toast('已重設為示範資料')}
+  else if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}S=seed();LS=null;P=null;BP=null;chips=[];render();toast('已重設為示範資料')}
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
