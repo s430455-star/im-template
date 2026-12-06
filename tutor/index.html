@@ -116,7 +116,7 @@ p{margin:0 0 10px}
 .bot{width:40px;height:40px;border-radius:12px;background:var(--pri);display:grid;place-items:center;flex:none}
 .msgs{height:min(58vh,560px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-color:var(--bg);background-position:-1px -1px}
 @media(max-width:600px){.msgs{height:56vh}}
-.msg{max-width:min(86%,560px);padding:12px 15px;border-radius:16px;line-height:1.65;font-size:16px;overflow-wrap:anywhere}
+.msg{max-width:min(88%,600px);padding:12px 16px;border-radius:16px;line-height:1.7;font-size:17px;overflow-wrap:anywhere}
 .msg.ai{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
 .msg.me{background:var(--pri);color:#fff;border-top-right-radius:4px;align-self:flex-end}
 .msg .miss{background:var(--badSoft);border-radius:10px;padding:8px 12px;margin:6px 0}
@@ -198,6 +198,28 @@ td.r{white-space:nowrap}
 pre.copy{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
 .foot{max-width:1240px;margin:auto;padding:20px max(3vw,16px) 32px;font-size:13px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
 .linkbtn{background:none;border:0;color:var(--pri);text-decoration:underline;padding:8px 4px;min-height:44px}
+.judge{border-left:4px solid var(--hi);padding:2px 0 2px 10px;margin-bottom:8px}.judge>b:first-child{display:block;font-size:13px;color:var(--mut)}
+.judge .tag{margin:2px 0}
+.strips{display:grid;gap:6px;margin:8px 0;max-width:420px}
+.strip{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:8px;font:500 15px Outfit,"Noto Sans TC",sans-serif}
+.strip div{display:flex;height:24px;border:1.5px solid var(--ink);border-radius:5px;overflow:hidden;background:var(--card)}
+.strip i{flex:1;border-left:1.5px solid var(--ink)}.strip i:first-child{border-left:0}.strip i.f{background:var(--hi)}
+.sol{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.sol ol{margin:4px 0 8px;padding-left:1.3em}
+.prob.sm{font-size:21px;margin:8px 0;padding:10px}
+.cat{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed var(--pri)}
+.steps li:last-child:before{content:"★"}
+.test{border:2px solid var(--hi)}
+.tbtns{display:grid;gap:8px}
+details.rec{border-top:1px solid var(--line)}
+details.rec summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 0;cursor:pointer;list-style:none;min-height:44px}
+details.rec summary::-webkit-details-marker{display:none}
+details.rec summary:before{content:"▸";color:var(--pri);font-weight:700;transition:transform .2s}
+details.rec[open] summary:before{transform:rotate(90deg)}
+.rq{flex:1 1 12em}.rs{font-size:13px}
+.recb{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;padding:4px 0 16px 20px}
+.recb h3{font-size:14px;color:var(--mut);margin:0 0 4px}
+.recb ol,.recb ul{margin:0 0 8px;padding-left:1.2em;font-size:15px}.recb p{font-size:15px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -276,6 +298,10 @@ const advOf=c=>ADV[c]||{why:'此觀念練習量尚少，正確率還不穩定。
 
 /* ========= 狀態（目前存在瀏覽器；未來改為帳號資料庫） ========= */
 const KEY='silu-tutor-v1';
+function seedSessions(){return [
+ {id:'s-demo1',t:stamp(ago(1)),q:'2x + 3 = 11 怎麼解？',cat:'一元一次方程式',ans:[{s:'消去常數項',a:'3',ok:true},{s:'計算右邊',a:'14',ok:false},{s:'計算右邊',a:'8',ok:true},{s:'求出 x',a:'4',ok:true},{s:'類似題確認',a:'x=−3',ok:true}],miss:['移項變號：等號兩邊要做相同的運算，左邊減去 3，右邊也要減去 3。'],hints:[],st:'已理解'},
+ {id:'s-demo2',t:stamp(ago(3)),q:'求 8 和 12 的最小公倍數',cat:'公因數與公倍數',ans:[{s:'找共同質因數',a:'2',ok:true},{s:'求最小公倍數',a:'4',ok:false},{s:'求最小公倍數',a:'96',ok:false},{s:'求最小公倍數',a:'24',ok:true},{s:'類似題確認',a:'8',ok:false},{s:'類似題確認',a:'48',ok:true}],miss:['最大公因數與最小公倍數混淆：4 是最大公因數，最小公倍數一定不小於較大的數 12。','公倍數不一定最小：96 是公倍數，但不是最小的。'],hints:['也可以用「兩數相乘 ÷ 最大公因數」：8 × 12 ÷ 4。','16 = 2⁴，24 = 2³ × 3。'],st:'需再練習'},
+ {id:'s-demo3',t:stamp(ago(4)),q:'(−5) − (−9)',cat:'整數加減',ans:[{s:'減法改成加法',a:'倒數',ok:false},{s:'減法改成加法',a:'相反數',ok:true},{s:'改寫算式',a:'9',ok:true},{s:'計算結果',a:'4',ok:true},{s:'類似題確認',a:'3',ok:true}],miss:['相反數與倒數混淆：倒數是乘除法在用的，加減法要用相反數。'],hints:[],st:'已理解'}]}
 function seed(){
   const st={'整數加減':[40,36],'絕對值':[22,20],'數線與距離':[15,13],'乘方運算':[19,11],'科學記號':[12,10],'質數與因數':[25,22],'質因數分解':[18,15],'公因數與公倍數':[24,19],'分數加減':[31,17],'分數乘除':[20,14],'一元一次方程式':[16,11],'分配律':[10,5],'列式與應用':[11,5]};
   const stats={};for(const k in st)stats[k]={d:st[k][0],o:st[k][1]};
@@ -284,11 +310,13 @@ function seed(){
     tasks:[{id:'t1',title:'分數的加減 小練習',u:1,c:'分數加減',n:3,due:'今天',done:false},{id:'t2',title:'一元一次方程式 基礎題',u:2,n:4,due:'明天',done:false},{id:'t3',title:'整數運算 綜合複習',u:0,n:5,due:'週五',done:false}],
     misc:[{c:'分數加減',l:'分母直接相加',n:4},{c:'分配律',l:'括號外的數只乘第一項',n:3},{c:'乘方運算',l:'負數次方的正負號判斷',n:2},{c:'列式與應用',l:'「比…多」的列式方向寫反',n:2}],
     log:[{t:stamp(ago(1)),a:'AI 家教：解 2x + 3 = 11',r:'完成 3 個步驟'},{t:stamp(ago(1)),a:'練習：分數的運算 10 題',r:'答對 6 / 10'},{t:stamp(ago(2)),a:'練習：整數的運算 8 題',r:'答對 8 / 8'},{t:stamp(ago(4)),a:'AI 家教：1/2 + 1/3',r:'完成 3 個步驟'},{t:stamp(ago(5)),a:'練習：一元一次方程式 6 題',r:'答對 4 / 6'}],
-    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null};
+    notify:{weekly:true,weak:true,idle:false},chat:[],lesson:null,last:null,engine:2,sessions:seedSessions()};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
+if(!S.sessions)S.sessions=seedSessions();
+if(S.engine!==2){S.engine=2;S.lesson=null;S.chat=[]}
 {const t0=new Date();t0.setHours(0,0,0,0);const p=S.day.split('-').map(Number);const d0=new Date(p[0],p[1]-1,p[2]);const diff=Math.round((t0-d0)/864e5);
  if(diff>0){S.week=S.week.concat(Array(Math.min(diff,7)).fill(0)).slice(-7);S.day=dayKey(new Date())}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -443,44 +471,136 @@ function variant(k){
   if(k==='gcd'){const g=pick([2,3,4,6]),p=pick([[2,3],[3,4],[2,5],[3,5],[4,5]]);return{k,a:[g*p[0],g*p[1],pick(['gcd','lcm'])]}}
   const ds=[2,3,4,5,6,8],b=pick(ds),d=pick(ds.filter(x=>x!==b));return{k:'frac',a:[rnd(1,b-1),b,pick(['+','-']),rnd(1,d-1),d]};
 }
-const EX=['3x + 5 = 20','(−3) − (−8)','求 12 和 18 的最大公因數','2/3 + 1/4','−4x − 6 = 10','求 8 和 12 的最小公倍數'];
+const linStr=(a,b,c)=>`${a===1?'':a===-1?'−':a}x${b?` ${b>0?'+':'−'} ${Math.abs(b)}`:''} = ${c}`;
+const strip=(lab,n,d)=>`<div class="strip"><span>${lab}</span><div>${Array.from({length:d},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div></div>`;
+/* 每種題型的「觀念判斷、類似題、完整解題過程」（正式版可由 AI 模型產生） */
+const EXTRA={
+lin([a,b,c]){
+  const ax=(a===1?'':a===-1?'−':a)+'x',r=c-b,x=r/a,ab=Math.abs(b);
+  const a2=Math.abs(a)===1?2*a:a,x2=eq(x,4)?-3:4,b2=b>0?-(b+2):b<0?2-b:6,c2=a2*x2+b2,ax2=a2+'x';
+  return {cat:'一元一次方程式',unit:'第 3 章 一元一次方程式',uses:['等量公理','移項','係數化為 1'],
+    key:'等號兩邊做相同的運算（等量公理）；先處理加減，再處理乘除；最後一定要代回驗算。',
+    solution:[`原式：${linStr(a,b,c)}`,b?`兩邊同時${b>0?'減去':'加上'} ${ab}：${ax} = ${c} ${b>0?'−':'+'} ${ab} = ${r}`:null,a!==1?`兩邊同除以 ${par(a)}：x = ${fr(r,a)}`:null,`驗算：把 x = ${fr(r,a)} 代回原式，左式 = ${c} = 右式`].filter(Boolean),
+    check:{q:`解 ${linStr(a2,b2,c2)}，x = ？`,v:x2,a:`x = ${par(x2)}`,
+      miss:[v=>eq(num(v),(c2+b2)/a2)&&['移項變號',`常數項 ${b2>0?'+':'−'}${Math.abs(b2)} 要用相反的運算消去，兩邊都要做一樣的事。`],
+            v=>eq(num(v),-x2)&&['正負號判斷','數值對了，但正負號相反。同號相除得正，異號相除得負。'],
+            v=>eq(num(v),c2-b2-a2)&&['乘除與加減混淆',`${ax2} 是「${a2} 乘以 x」，要除以 ${a2}，不是減掉。`]],
+      hint:`先把常數項移走：${ax2} = ${c2} ${b2>0?'−':'+'} ${Math.abs(b2)} = ${c2-b2}，再除以 ${par(a2)}。`,
+      reveal:`${ax2} = ${c2-b2}，兩邊同除以 ${par(a2)}，x = ${x2}。`}};
+},
+int([a,o,b]){
+  const res=o==='-'?a-b:a+b,a2=a<0?a-4:a+4,b2=b<0?b-3:b+3,r2=o==='-'?a2-b2:a2+b2,A2=par(a2),B2=par(b2),same=(a>=0)===(b>=0),os=o==='-'?'−':'+';
+  return {cat:'整數加減',unit:'第 1 章 整數的運算',uses:o==='-'?['相反數','減法改寫成加法','異號相加']:['同號與異號','絕對值'],
+    key:'減去一個數 = 加上它的相反數；同號相加符號不變，異號相加取絕對值較大者的符號。',
+    solution:o==='-'?['減去一個數 = 加上它的相反數',`${par(a)} − ${par(b)} = ${par(a)} + ${par(-b)}`,`= ${res}`]
+      :[`${par(a)} 與 ${par(b)} 是${same?'同號':'異號'}`,same?`絕對值相加：${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(res)}，符號不變`:`大的絕對值減小的絕對值：${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(res)}，符號跟著絕對值較大的數`,`= ${res}`],
+    check:{q:`${A2} ${os} ${B2} = ？`,v:r2,a:String(r2),
+      miss:[v=>r2!==0&&eq(num(v),-r2)&&['結果的正負號','數值對了，但符號相反，看看哪個數的絕對值比較大。'],
+            v=>o==='-'&&a2+b2!==r2&&eq(num(v),a2+b2)&&['只改運算符號',`減去 ${B2} 要變成加上 ${par(-b2)}。`]],
+      hint:o==='-'?`先改寫成 ${A2} + ${par(-b2)}。`:'先判斷兩數是同號還是異號。',reveal:`${A2} ${os} ${B2} = ${r2}。`}};
+},
+gcd([a,b,mode]){
+  const g=gcd(a,b),l=lcm(a,b),cp=Object.keys(pf(g)),isG=mode==='gcd';let a2=a*2,b2=b*2;if(a2>200||b2>200){a2=a/g*3;b2=b/g*3}
+  const g2=gcd(a2,b2),l2=lcm(a2,b2),v2=isG?g2:l2,nm=isG?'最大公因數':'最小公倍數';
+  return {cat:'公因數與公倍數',unit:'第 2 章 分數的運算',uses:['質因數分解','共同質因數',isG?'取較少次數':'取較多次數'],
+    key:'最大公因數 ≤ 較小的數，最小公倍數 ≥ 較大的數；兩數相乘 = 最大公因數 × 最小公倍數。',
+    solution:[`${a} = ${pfs(a)}`,`${b} = ${pfs(b)}`,`共同的質因數：${cp.join('、')||'沒有'}`,isG?`最大公因數 = ${g}`:`最小公倍數 = ${a} × ${b} ÷ ${g} = ${l}`],
+    check:{q:`${a2} 和 ${b2} 的${nm}是多少？`,v:v2,a:String(v2),
+      miss:[v=>g2!==l2&&eq(num(v),isG?l2:g2)&&['最大公因數與最小公倍數混淆',isG?'這是最小公倍數；最大公因數不會超過較小的數。':'這是最大公因數；最小公倍數不會小於較大的數。'],
+            v=>a2*b2!==v2&&eq(num(v),a2*b2)&&['公倍數不一定最小','兩數相乘不一定最小，要再除以最大公因數。']],
+      hint:`${a2} = ${pfs(a2)}，${b2} = ${pfs(b2)}。`,reveal:`${nm}是 ${v2}。`}};
+},
+frac([a,b,o,c,d]){
+  const ow=o==='+'?'相加':'相減',os=o==='+'?'+':'−',L0=lcm(b,d),n1=a*L0/b,n2=c*L0/d,nn=o==='+'?n1+n2:n1-n2,val=nn/L0,ans=fr(nn,L0),T=`${fr(a,b)} ${os} ${fr(c,d)}`;
+  const b2=b*2,d2=d*2,L2=lcm(b2,d2),m2=o==='+'?a*L2/b2+c*L2/d2:a*L2/b2-c*L2/d2,val2=m2/L2,ans2=fr(m2,L2);
+  const nvN=o==='+'?a+c:a-c,nvD=o==='+'?b+d:b-d,naive=nvD?nvN/nvD:NaN,naiveS=`${nvN}/${nvD}`.replace(/-/g,'−');
+  const why=()=>{let h=`你把分子${ow}（${a} ${os} ${c}），分母也${ow}（${b} ${os} ${d}），得到 ${naiveS}。`;
+    if(o==='+'&&a>0&&c>0&&a/b>naive&&nvD<=24&&b<=24&&d<=24)h+=`<br>先檢查合不合理：<div class="strips">${strip(fr(a,b),a,b)}${strip(fr(c,d),c,d)}${strip(naiveS,nvN,nvD)}</div>${fr(a,b)} 本身就比 ${naiveS} 大，再加上一個正數，怎麼可能反而變小？`;
+    return h+`<br>分母代表「一個整體平分成幾份」：${fr(a,b)} 是把一整個切成 ${b} 等份，${fr(c,d)} 是切成 ${d} 等份，<b>每一片的大小不一樣</b>，就像大小不同的披薩片，不能直接數片數${ow}。要先把它們切成一樣大的小片，也就是找<b>公分母</b>。`};
+  return {cat:'分數加減（異分母）',unit:'第 2 章 分數的運算',uses:['通分','擴分','約分'],intro:'我們先不急著教方法，老師想先聽聽你的想法。',
+    key:`只有分母相同時，分子才能直接${ow}；擴分時分子、分母要乘相同的數；最後記得約分。`,
+    solution:[b!==d?`分母不同，先通分：${b} 和 ${d} 的最小公倍數是 ${L0}`:`分母相同，分子直接${ow}`,b!==d?`擴分：${fr(a,b)} = ${n1}/${L0}，${fr(c,d)} = ${n2}/${L0}`:null,`分子${ow}、分母不變：${n1} ${os} ${n2} = ${nn}，得到 ${nn}/${L0}`.replace(/-/g,'−'),`約分到最簡：${T} = ${ans}`].filter(Boolean),
+    warm:{n:'暖身：先想想看',
+      ask:()=>`在開始之前，先用你目前的想法算算看：<span class=m>${T}</span> 等於多少？<br>猜錯也沒關係，老師想先了解你是怎麼想的。`,
+      hint:()=>'',
+      route:(v,x)=>{const n=num(v);
+        if(eq(n,val)){x.fast=true;return{ok:true,to:'check',h:`<span class="good">答對了，很棒！</span> <span class=m>${T} = ${ans}</span>，看得出來你知道要先通分。<br>不過答對一題不一定代表真的懂，老師想再用一題<b>類似題</b>確認你不是剛好猜對的。`}}
+        if(nvD&&eq(n,naive)&&!eq(naive,val))return{ok:false,to:1,miss:[`分母直接${ow}`,why()],h:`<div class="miss"><b>可能的觀念錯誤：分母直接${ow}</b><br>${why()}</div>那要怎麼把兩個分數切成一樣大的小片呢？我們從找<b>公分母</b>開始。`};
+        if(n===null)return{ok:false,to:1,h:'沒關係，我們不用猜，一起一步步來。'};
+        return{ok:false,to:1,h:`嗯，${esc(v)} 不太對。別急，我們一起一步步檢查。`}}},
+    check:{q:`${a}/${b2} ${os} ${c}/${d2} = ？（寫最簡分數）`,v:val2,a:ans2,
+      miss:[v=>{const w=o==='+'?(a+c)/(b2+d2):NaN;return eq(num(v),w)&&['分母直接相加','又把分母相加了！分母不同時，要先通分才能相加。']},
+            v=>val2!==0&&eq(num(v),-val2)&&['結果的正負號','數值對了，但正負號相反。']],
+      hint:`${b2} 和 ${d2} 的最小公倍數是 ${L2}，先把兩個分數擴分成分母 ${L2}。`,reveal:`通分成分母 ${L2}：${a}/${b2} ${os} ${c}/${d2} = ${ans2}。`}};
+}};
+const EX=['1/2 + 1/3 = ?','3x + 5 = 20','(−3) − (−8)','求 12 和 18 的最大公因數','2/3 + 1/4','求 8 和 12 的最小公倍數'];
+function build(sp){
+  const L=Object.assign(B[sp.k](sp.a),EXTRA[sp.k](sp.a));
+  L.all=[...(L.warm?[L.warm]:[]),...L.steps,{n:'類似題確認',chk:true,
+    ask:x=>`${x.fast?'來，試試這一題：':'每個步驟都完成了！最後用一題<b>類似題</b>，確認你是真的理解：'}<div class="prob sm">${L.check.q}</div>這次請你自己算，直接寫出答案。`,
+    ok:v=>eq(num(v),L.check.v),miss:L.check.miss,hint:()=>L.check.hint,reveal:()=>L.check.reveal}];
+  return L;
+}
 let LS=null,typing=false,chips=[],Q=Promise.resolve();
-if(S.lesson)LS=B[S.lesson.k](S.lesson.a);
+if(S.lesson){try{LS=build(S.lesson)}catch(e){S.lesson=null}}
+const plain=h=>String(h).replace(/<br\s*\/?>/g,' ').replace(/<\/div>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const me=t=>{S.chat.push({r:'me',h:esc(t)});if(S.chat.length>80)S.chat.splice(0,S.chat.length-80);paintChat()};
 const ai=(h,c)=>{Q=Q.then(()=>new Promise(res=>{typing=true;chips=[];paintChat();setTimeout(()=>{typing=false;S.chat.push({r:'ai',h});chips=c||[];save();paintChat();paintSide();res()},520)}));return Q};
-function startLesson(sp,txt){
-  if(txt)me(txt);
-  S.lesson={...sp,i:0,t:0,x:{}};S.last=sp.k;LS=B[sp.k](sp.a);S.tutorCount++;
-  ai(LS.intro);askStep();save();paintSide();
+const sess=()=>S.lesson&&S.sessions.find(s=>s.id===S.lesson.sid);
+function endSession(st){const s=sess();if(s&&s.st==='進行中')s.st=st}
+function startLesson(sp,txt,echo=true){
+  if(S.lesson)endSession('中途結束');
+  if(txt&&echo)me(txt);
+  LS=build(sp);
+  const id='s'+Date.now();
+  S.sessions.unshift({id,t:stamp(),q:txt||plain(LS.title),cat:LS.cat,ans:[],miss:[],hints:[],st:'進行中'});
+  if(S.sessions.length>30)S.sessions.length=30;
+  S.lesson={...sp,i:0,t:0,x:{},sid:id};S.last=sp.k;S.tutorCount++;
+  ai(`<div class="judge"><b>觀念判斷</b>這題屬於「<b>${LS.cat}</b>」（${LS.unit}），會用到：${LS.uses.map(u=>`<span class="tag">${u}</span>`).join(' ')}</div>${LS.intro}`);
+  askStep();save();paintSide();
 }
-function askStep(){const st=LS.steps[S.lesson.i];ai(st.ask(S.lesson.x),st.chips)}
-function next(){
-  const l=S.lesson;l.i++;l.t=0;
-  if(l.i>=LS.steps.length){S.log.unshift({t:stamp(),a:'AI 家教：'+LS.title.replace(/<[^>]+>/g,''),r:`完成 ${LS.steps.length} 個步驟`});S.lesson=null;ai(LS.final(),['再來一題類似的','換一題'])}
-  else askStep();
+function askStep(){const st=LS.all[S.lesson.i];ai(st.ask(S.lesson.x),st.chips)}
+function goto(to){const l=S.lesson;l.i=to==='check'?LS.all.length-1:to;l.t=0;askStep();save();paintSide()}
+function next(){const l=S.lesson;if(l.i>=LS.all.length-1)finish();else goto(l.i+1)}
+function finish(){
+  const l=S.lesson,und=!!l.x.und,s=sess();if(s)s.st=und?'已理解':'需再練習';
+  S.log.unshift({t:stamp(),a:'AI 家教：'+plain(LS.title),r:und?'已理解（類似題確認通過）':'需再練習'});
+  S.lesson=null;
+  ai(`<b>${und?'太好了，你已經理解這個觀念了！':'這個觀念還需要再練習幾次。'}</b>${und?'':'沒關係，知道自己錯在哪裡，就是進步的開始。'}<div class="sol"><b>完整解題過程：${LS.title}</b><ol>${LS.solution.map(x=>`<li>${x}</li>`).join('')}</ol><b>類似題：</b>${LS.check.q}　答案 ${LS.check.a}</div><b>觀念重點：</b>${LS.key}`,['再來一題類似的','換一題']);
   save();paintSide();
 }
 function logMiss(c,l){const f=S.misc.find(m=>m.c===c&&m.l===l);if(f)f.n++;else S.misc.push({c,l,n:1})}
-function hint(){if(!S.lesson){ai('目前沒有進行中的題目。輸入一題數學題，或點選下方的範例開始吧！',EX.slice(0,4));return}
-  const st=LS.steps[S.lesson.i];ai(`<div class="hint">提示：${st.hint(S.lesson.x)}</div>`,st.chips)}
+function hint(){
+  if(!S.lesson){ai('目前沒有進行中的題目。輸入一題數學題，或點選範例開始吧！',EX.slice(0,4));return}
+  const l=S.lesson,st=LS.all[l.i],s=sess();
+  if(st.warm){if(s)s.hints.push('不用猜，改由老師一步步引導');ai('沒關係，我們不用猜，一起一步步來。');goto(1);return}
+  const h=st.hint(l.x);if(s)s.hints.push(plain(h));ai(`<div class="hint">提示：${h}</div>`,st.chips);save();paintSide();
+}
 function reply(t){
   t=t.trim();if(!t)return;
   const sp=parse(t);
-  if(sp){
-    if(S.lesson){me(t);ai('好，我們換這一題。');startLesson(sp)}else startLesson(sp,t);return}
+  if(sp){if(S.lesson){me(t);ai('好，我們換這一題。');startLesson(sp,t,false)}else startLesson(sp,t);return}
   me(t);
-  if(!S.lesson){ai('這題我在原型階段還不會拆解。目前可以一步步帶你練的題型有：<b>一元一次方程式</b>、<b>整數加減</b>、<b>最大公因數／最小公倍數</b>、<b>分數加減</b>。試試下面的範例題：',EX.slice(0,4));return}
-  if(/不知道|不會|提示|沒頭緒|怎麼做/.test(t)){hint();return}
-  const l=S.lesson,st=LS.steps[l.i];
-  if(st.ok(t,l.x)){ai(`<span class="good">${pick(['答對了！','很好！','完全正確！','沒錯！'])}</span> `+st.good(l.x,t));next();return}
+  if(!S.lesson){ai('這題我在原型階段還不會拆解。目前可以一步步帶你練的題型有：<b>分數加減</b>、<b>一元一次方程式</b>、<b>整數加減</b>、<b>最大公因數／最小公倍數</b>。試試下面的範例題：',EX.slice(0,4));return}
+  const l=S.lesson,st=LS.all[l.i],s=sess();
+  if(/不知道|不會|提示|沒頭緒|怎麼做/.test(t)){if(s)s.ans.push({s:st.n,a:t,ok:false});hint();return}
+  if(st.route){const r=st.route(t,l.x);if(s){s.ans.push({s:st.n,a:t,ok:r.ok});if(r.miss)s.miss.push(r.miss[0]+'：'+plain(r.miss[1]).replace(/先檢查合不合理：.*?怎麼可能反而變小？/,'')) }if(r.miss)logMiss(LS.c,r.miss[0]);ai(r.h);goto(r.to);return}
+  const ok=st.ok(t,l.x);if(s)s.ans.push({s:st.n,a:t,ok});
+  if(ok){
+    if(st.chk){l.x.und=l.t<2;ai(`<span class="good">答對了！</span> 答案是 <span class=m>${LS.check.a}</span>。${l.x.und?'類似題也會做，代表你真的理解了。':'經過修正後答對了，不過還要再多練習幾次。'}`);finish();return}
+    ai(`<span class="good">${pick(['答對了！','很好！','完全正確！','沒錯！'])}</span> `+st.good(l.x,t)+(l.i<LS.all.length-2?'<br>你理解這一步了，我們進入下一步。':''));next();return}
   l.t++;
   const m=(st.miss||[]).map(f=>f(t,l.x)).find(Boolean);
+  if(m){logMiss(LS.c,m[0]);if(s)s.miss.push(m[0]+'：'+plain(m[1]))}
   let h=m?`<div class="miss"><b>可能的觀念錯誤：${m[0]}</b><br>${m[1]}</div>`:pick(['嗯，還不太對。','差一點點！','再檢查一次看看。'])+'你是怎麼算出來的？可以再想想。';
-  if(m)logMiss(LS.c,m[0]);
-  if(l.t===2)h+=`<div class="hint">提示：${st.hint(l.x)}</div>`;
-  if(l.t>=3){h+=`沒關係，這一步我們一起看：${st.reveal(l.x)}`;ai(h);next();return}
-  if(l.t===1&&m)h+='再試一次看看？';
-  ai(h,st.chips);save();
+  if(st.chk&&l.x.fast&&!l.x.back){l.x.back=true;l.x.fast=false;ai(h+'看起來剛剛可能還不是很確定。沒關係，我們回到原題，一步步把觀念弄清楚。');goto(1);return}
+  if(l.t===1)h+='再試一次看看？';
+  if(l.t===2){const hh=st.hint(l.x);if(s)s.hints.push(plain(hh));h+=`<div class="hint">提示：${hh}</div>`}
+  if(l.t===3){const rv=st.reveal(l.x);if(s)s.hints.push('說明：'+plain(rv));h+=`<div class="hint">這一步我們一起看：${rv}</div>`;
+    if(st.chk){l.x.und=false;ai(h);finish();return}
+    h+='看完說明後，請你自己把這一步的答案再寫一次，確認你懂了。'}
+  if(l.t>=4){ai(h+'沒關係，我們先繼續，之後再回來複習這一步。');next();return}
+  ai(h,st.chips);save();paintSide();
 }
 
 /* ========= 練習 ========= */
@@ -538,13 +658,14 @@ V.home=()=>{
     <div class="row" style="margin-top:14px">${EX.slice(0,4).map(e=>`<button class="chip" data-act="ex" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div></section>
   </div>`;
 };
-V.tutor=()=>`<div class="wrap"><div class="row" style="margin-bottom:16px"><div class="sp"><h1 style="margin:0">AI 數學家教</h1><p class="mut" style="margin:0">輸入題目，家教會先引導你思考，再一步步解釋。</p></div></div>
+V.tutor=()=>`<div class="wrap"><div class="row" style="margin-bottom:16px"><div class="sp"><h1 style="margin:0">AI 數學家教</h1><p class="mut" style="margin:0">輸入國一數學題目，家教會先判斷觀念、用提問引導你，最後才給完整解題過程。</p></div><button class="btn sm" data-act="torec">看教學紀錄</button></div>
  <div class="tut">
   <section class="card chat"><div class="chead"><div class="bot">${ico('tutor').replace('currentColor','#fff')}</div><div class="sp"><b>思路家教</b><div class="mut" style="font-size:13px">國一數學 · 引導式教學</div></div><button class="btn sm" data-act="newchat">新對話</button></div>
    <div class="msgs" id="msgs" aria-live="polite"></div><div class="chips" id="chips"></div>
-   <form class="composer" id="cf"><label for="ci" class="sp" style="display:flex"><input id="ci" autocomplete="off" placeholder="輸入題目或你的答案，例如 3x + 5 = 20" aria-label="輸入題目或答案"></label><button class="btn pri">送出</button></form></section>
+   <form class="composer" id="cf"><label for="ci" class="sp" style="display:flex"><input id="ci" autocomplete="off" placeholder="輸入題目或你的答案，例如 1/2 + 1/3 = ?" aria-label="輸入題目或答案"></label><button class="btn pri">送出</button></form></section>
   <aside style="display:grid;gap:18px" id="side"></aside>
- </div></div>`;
+ </div>
+ <section class="card" id="rec" style="margin-top:18px;scroll-margin-top:84px"></section></div>`;
 function paintChat(){
   const m=$('#msgs');if(!m)return;
   m.innerHTML=S.chat.map(x=>`<div class="msg ${x.r}">${x.h}</div>`).join('')+(typing?'<div class="msg ai typing" aria-label="家教正在輸入"><span></span><span></span><span></span></div>':'');
@@ -552,11 +673,31 @@ function paintChat(){
   const c=$('#chips');if(c)c.innerHTML=chips.map(t=>`<button class="chip" data-act="chip" data-v="${esc(t)}">${esc(t)}</button>`).join('');
 }
 function paintSide(){
-  const s=$('#side');if(!s)return;const l=S.lesson;
-  s.innerHTML=`<section class="card"><h2>目前題目</h2>${l&&LS?`<div class="prob">${LS.title}</div><ol class="steps">${LS.steps.map((st,i)=>`<li class="${i<l.i?'done':i===l.i?'on':''}">${st.n}</li>`).join('')}</ol>
+  const s=$('#side');if(s){const l=S.lesson;
+  s.innerHTML=`<section class="card"><h2>目前題目</h2>${l&&LS?`<div class="prob">${LS.title}</div>
+   <div class="cat"><span class="mut">觀念判斷</span><b>${LS.cat}</b><span class="mut" style="font-size:13px">${LS.unit}</span></div>
+   <ol class="steps">${LS.all.map((st,i)=>`<li class="${i<l.i?'done':i===l.i?'on':''}">${st.n}</li>`).join('')}<li>完整解題過程</li></ol>
    <div class="row" style="margin-top:12px"><button class="btn sm hi" data-act="hint">給我提示</button><button class="btn sm" data-act="endlesson">換一題</button></div>`:`<p class="mut">還沒有進行中的題目。在對話框輸入題目，或從下方選一題開始。</p>`}</section>
+  <section class="card test"><h2>內建測試案例</h2><p style="margin:0 0 10px">題目 <span class=m>1/2 + 1/3 = ?</span></p>
+   <div class="tbtns"><button class="btn sm pri" data-act="test" data-v="load">① 載入測試題</button><button class="btn sm" data-act="test" data-v="2/5">② 模擬學生回答 2/5</button><button class="btn sm" data-act="test" data-v="5/6">③ 模擬學生回答 5/6</button></div>
+   <ul class="mut" style="font-size:14px;margin:10px 0 0;padding-left:1.2em"><li>回答 2/5：說明分母為什麼不能直接相加，再引導找公分母。</li><li>回答 5/6：先給肯定，再出類似題確認是否真的理解。</li></ul></section>
   <section class="card tint"><h2>試試這些題目</h2><div class="row">${EX.map(e=>`<button class="chip" data-act="ex" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div></section>
-  <section class="card"><h2>家教的教學方式</h2><ul class="rules" style="padding-left:1.2em;margin:0"><li>先問你問題，不直接公布答案</li><li>答錯時，指出可能的觀念錯誤</li><li>答錯兩次給提示，第三次一起看這一步</li><li>最後帶你驗算並整理觀念重點</li></ul></section>`;
+  <section class="card"><h2>家教的教學方式</h2><ol class="rules" style="padding-left:1.2em;margin:0"><li>先判斷題目屬於哪個觀念</li><li>不直接給答案，先問一個簡單問題</li><li>依你的回答決定下一步；答錯時指出可能的錯誤觀念</li><li>答錯兩次給提示，三次一起看這一步</li><li>用類似題確認你真的懂，最後才給完整解題過程</li></ol></section>`}
+  paintRec();
+}
+let recF='全部',clearArm=false;const recOpen=new Set();
+const ST_TXT={'已理解':'是，類似題確認通過','需再練習':'尚未理解，類似題沒有通過，建議再練習','進行中':'教學進行中','中途結束':'中途換題，尚未完成'};
+const stCls=st=>st==='已理解'?'ok':st==='需再練習'?'bad':'mid';
+function paintRec(){
+  const r=$('#rec');if(!r)return;
+  const list=S.sessions.filter(s=>recF==='全部'||s.st===recF),n=st=>S.sessions.filter(s=>s.st===st).length;
+  r.innerHTML=`<div class="row"><h2 style="margin:0">教學紀錄</h2><span class="tag">${S.sessions.length} 筆</span><span class="mut" style="font-size:14px">已理解 ${n('已理解')} · 需再練習 ${n('需再練習')}</span><span class="sp"></span><button class="btn sm" data-act="reccopy">複製紀錄</button><button class="btn sm" data-act="recclear">${clearArm?'再按一次確認清除':'清除紀錄'}</button></div>
+  <div class="filters" role="group" aria-label="篩選教學紀錄" style="margin:12px 0 6px">${['全部','已理解','需再練習','進行中','中途結束'].map(x=>`<button class="fbtn" aria-pressed="${x===recF}" data-act="recf" data-v="${x}">${x}</button>`).join('')}</div>
+  ${list.map(s=>{const w=s.ans.filter(a=>!a.ok).length;return `<details class="rec" data-id="${esc(s.id)}" ${recOpen.has(s.id)?'open':''}><summary><span class="num mut" style="font-size:14px">${esc(s.t)}</span><b class="rq">${esc(s.q)}</b><span class="tag">${esc(s.cat)}</span><span class="tag ${stCls(s.st)}">${esc(s.st)}</span><span class="mut rs">回答 ${s.ans.length} 次 · 答錯 ${w} 次 · 提示 ${s.hints.length} 次</span></summary>
+   <div class="recb"><div><h3>學生提問</h3><p>${esc(s.q)}</p><h3>最終是否理解</h3><p><span class="tag ${stCls(s.st)}">${esc(s.st)}</span> ${ST_TXT[s.st]||''}</p></div>
+    <div><h3>學生回答</h3><ol>${s.ans.map(a=>`<li><span class="${a.ok?'up':'down'}" aria-label="${a.ok?'正確':'錯誤'}">${a.ok?'✓':'✗'}</span> ${esc(a.s)}：<b>${esc(a.a)}</b></li>`).join('')||'<li class="mut">尚未作答</li>'}</ol></div>
+    <div><h3>錯誤觀念</h3><ul>${s.miss.map(m=>`<li>${esc(m)}</li>`).join('')||'<li class="mut">沒有偵測到</li>'}</ul></div>
+    <div><h3>AI 教學提示</h3><ul>${s.hints.map(m=>`<li>${esc(m)}</li>`).join('')||'<li class="mut">沒有使用提示</li>'}</ul></div></div></details>`}).join('')||'<p class="mut">沒有符合的紀錄。</p>'}<div id="recOut"></div>`;
 }
 V.practice=()=>{
   if(!P)newSet({n:5});
@@ -643,7 +784,7 @@ function render(){
   roT.disconnect();
   $('#view').innerHTML=V[r]();
   document.title=(r==='home'?'':ROUTES.find(x=>x[0]===r)[1]+' · ')+'思路 AI 數學家教';
-  if(r==='tutor'){if(!S.chat.length){S.chat.push({r:'ai',h:'嗨，小安！我是你的數學家教。把卡住的題目打給我，我不會直接告訴你答案，而是陪你一步步想。'});startLesson({k:'lin',a:[3,5,20]},'3x + 5 = 20 要怎麼解？')}paintChat();paintSide()}
+  if(r==='tutor'){if(!S.chat.length){S.chat.push({r:'ai',h:'嗨，小安！我是你的數學家教。把卡住的題目打給我，我不會直接告訴你答案，而是陪你一步步想。'});startLesson({k:'frac',a:[1,2,'+',1,3]},'1/2 + 1/3 = ?')}paintChat();paintSide()}
   if(r==='progress'){const b=$('#trendBox');if(b)roT.observe(b)}
 }
 function go(h){if(location.hash==='#'+h)render();else location.hash=h;window.scrollTo(0,0)}
@@ -651,10 +792,19 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const v=el.dataset.v,a=el.dataset.act;
   if(a==='ex'){go('tutor');setTimeout(()=>reply(v),0)}
-  else if(a==='chip'){if(v==='再來一題類似的'){const sp=variant(S.last||'lin');me(v);startLesson(sp)}else if(v==='換一題'){me(v);S.lesson=null;ai('好！輸入新的題目，或點一個範例：',EX.slice(0,4));paintSide()}else reply(v)}
+  else if(a==='chip'){if(v==='再來一題類似的'){const sp=variant(S.last||'lin');me(v);startLesson(sp)}else if(v==='換一題'){me(v);endSession('中途結束');S.lesson=null;ai('好！輸入新的題目，或點一個範例：',EX.slice(0,4));paintSide()}else reply(v)}
   else if(a==='hint')hint();
-  else if(a==='endlesson'){S.lesson=null;save();ai('這題先停在這裡。想練哪一題呢？',EX.slice(0,4));paintSide()}
-  else if(a==='newchat'){S.chat=[];S.lesson=null;chips=[];save();ai('新的對話開始了。輸入一題數學題吧！',EX.slice(0,4));paintSide()}
+  else if(a==='test'){const isT=S.lesson&&S.lesson.k==='frac'&&String(S.lesson.a)==='1,2,+,1,3'&&S.lesson.i===0;
+    if(v==='load')reply('1/2 + 1/3 = ?');else{if(!isT)reply('1/2 + 1/3 = ?');Q.then(()=>reply(v))}
+    const m=$('#msgs');if(m&&window.innerWidth<900)m.scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(a==='torec'){const r=$('#rec');if(r)r.scrollIntoView({behavior:'smooth'})}
+  else if(a==='recf'){recF=v;paintRec()}
+  else if(a==='recclear'){if(!clearArm){clearArm=true;paintRec();clearTimeout(paintRec.h);paintRec.h=setTimeout(()=>{clearArm=false;paintRec()},4000)}else{clearArm=false;S.sessions=S.sessions.filter(x=>x.st==='進行中');save();paintRec();toast('已清除教學紀錄')}}
+  else if(a==='reccopy'){const txt=S.sessions.map(x=>`【${x.t}】${x.q}（${x.cat}）\n學生回答：${x.ans.map(y=>`${y.s}「${y.a}」${y.ok?'✓':'✗'}`).join('；')||'無'}\n錯誤觀念：${x.miss.join('；')||'無'}\nAI 教學提示：${x.hints.join('；')||'無'}\n最終是否理解：${x.st}`).join('\n\n');
+    const fail=()=>{const o=$('#recOut');if(o)o.innerHTML=`<p class="mut" style="margin-top:12px">無法自動複製，請手動選取以下文字：</p><pre class="copy">${esc(txt)}</pre>`};
+    try{navigator.clipboard.writeText(txt).then(()=>toast('已複製教學紀錄'),fail)}catch(err){fail()}}
+  else if(a==='endlesson'){endSession('中途結束');S.lesson=null;save();ai('這題先停在這裡。想練哪一題呢？',EX.slice(0,4));paintSide()}
+  else if(a==='newchat'){endSession('中途結束');S.chat=[];S.lesson=null;chips=[];save();ai('新的對話開始了。輸入一題數學題吧！',EX.slice(0,4));paintSide()}
   else if(a==='task'){const t=S.tasks.find(x=>x.id===v);newSet({u:t.u,c:t.c,n:t.n,task:t.id});go('practice')}
   else if(a==='quick'){const t=S.tasks.find(x=>!x.done);if(t)newSet({u:t.u,c:t.c,n:t.n,task:t.id});else newSet({n:5});go('practice')}
   else if(a==='unit'){newSet({u:+v,n:5});go('practice')}
@@ -678,6 +828,7 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='cf'){const i=$('#ci');const t=i.value;i.value='';reply(t);i.focus()}
   if(e.target.id==='pf'){P.val=$('#pa').value;submit()}
 });
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.rec')){if(d.open)recOpen.add(d.dataset.id);else recOpen.delete(d.dataset.id)}},true);
 document.addEventListener('input',e=>{if(e.target.id==='pa'&&P)P.val=e.target.value});
 setInterval(()=>{const r=route();if(document.visibilityState==='visible'&&(r==='tutor'||r==='practice')){S.week[6]+=1/3;save()}},20000);
 render();
