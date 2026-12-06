@@ -478,7 +478,7 @@ const EXTRA={
 lin([a,b,c]){
   const ax=(a===1?'':a===-1?'−':a)+'x',r=c-b,x=r/a,ab=Math.abs(b);
   const a2=Math.abs(a)===1?2*a:a,x2=eq(x,4)?-3:4,b2=b>0?-(b+2):b<0?2-b:6,c2=a2*x2+b2,ax2=a2+'x';
-  return {cat:'一元一次方程式',unit:'第 3 章 一元一次方程式',uses:['等量公理','移項','係數化為 1'],
+  return {ansV:x,ansS:`x = ${fr(r,a)}`,cat:'一元一次方程式',unit:'第 3 章 一元一次方程式',uses:['等量公理','移項','係數化為 1'],
     key:'等號兩邊做相同的運算（等量公理）；先處理加減，再處理乘除；最後一定要代回驗算。',
     solution:[`原式：${linStr(a,b,c)}`,b?`兩邊同時${b>0?'減去':'加上'} ${ab}：${ax} = ${c} ${b>0?'−':'+'} ${ab} = ${r}`:null,a!==1?`兩邊同除以 ${par(a)}：x = ${fr(r,a)}`:null,`驗算：把 x = ${fr(r,a)} 代回原式，左式 = ${c} = 右式`].filter(Boolean),
     check:{q:`解 ${linStr(a2,b2,c2)}，x = ？`,v:x2,a:`x = ${par(x2)}`,
@@ -490,7 +490,7 @@ lin([a,b,c]){
 },
 int([a,o,b]){
   const res=o==='-'?a-b:a+b,a2=a<0?a-4:a+4,b2=b<0?b-3:b+3,r2=o==='-'?a2-b2:a2+b2,A2=par(a2),B2=par(b2),same=(a>=0)===(b>=0),os=o==='-'?'−':'+';
-  return {cat:'整數加減',unit:'第 1 章 整數的運算',uses:o==='-'?['相反數','減法改寫成加法','異號相加']:['同號與異號','絕對值'],
+  return {ansV:res,ansS:`${par(a)} ${os} ${par(b)} = ${res}`,cat:'整數加減',unit:'第 1 章 整數的運算',uses:o==='-'?['相反數','減法改寫成加法','異號相加']:['同號與異號','絕對值'],
     key:'減去一個數 = 加上它的相反數；同號相加符號不變，異號相加取絕對值較大者的符號。',
     solution:o==='-'?['減去一個數 = 加上它的相反數',`${par(a)} − ${par(b)} = ${par(a)} + ${par(-b)}`,`= ${res}`]
       :[`${par(a)} 與 ${par(b)} 是${same?'同號':'異號'}`,same?`絕對值相加：${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(res)}，符號不變`:`大的絕對值減小的絕對值：${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(res)}，符號跟著絕對值較大的數`,`= ${res}`],
@@ -502,7 +502,7 @@ int([a,o,b]){
 gcd([a,b,mode]){
   const g=gcd(a,b),l=lcm(a,b),cp=Object.keys(pf(g)),isG=mode==='gcd';let a2=a*2,b2=b*2;if(a2>200||b2>200){a2=a/g*3;b2=b/g*3}
   const g2=gcd(a2,b2),l2=lcm(a2,b2),v2=isG?g2:l2,nm=isG?'最大公因數':'最小公倍數';
-  return {cat:'公因數與公倍數',unit:'第 2 章 分數的運算',uses:['質因數分解','共同質因數',isG?'取較少次數':'取較多次數'],
+  return {ansV:isG?g:l,ansS:`${a} 和 ${b} 的${nm} = ${isG?g:l}`,cat:'公因數與公倍數',unit:'第 2 章 分數的運算',uses:['質因數分解','共同質因數',isG?'取較少次數':'取較多次數'],
     key:'最大公因數 ≤ 較小的數，最小公倍數 ≥ 較大的數；兩數相乘 = 最大公因數 × 最小公倍數。',
     solution:[`${a} = ${pfs(a)}`,`${b} = ${pfs(b)}`,`共同的質因數：${cp.join('、')||'沒有'}`,isG?`最大公因數 = ${g}`:`最小公倍數 = ${a} × ${b} ÷ ${g} = ${l}`],
     check:{q:`${a2} 和 ${b2} 的${nm}是多少？`,v:v2,a:String(v2),
@@ -517,7 +517,7 @@ frac([a,b,o,c,d]){
   const why=()=>{let h=`你把分子${ow}（${a} ${os} ${c}），分母也${ow}（${b} ${os} ${d}），得到 ${naiveS}。`;
     if(o==='+'&&a>0&&c>0&&a/b>naive&&nvD<=24&&b<=24&&d<=24)h+=`<br>先檢查合不合理：<div class="strips">${strip(fr(a,b),a,b)}${strip(fr(c,d),c,d)}${strip(naiveS,nvN,nvD)}</div>${fr(a,b)} 本身就比 ${naiveS} 大，再加上一個正數，怎麼可能反而變小？`;
     return h+`<br>分母代表「一個整體平分成幾份」：${fr(a,b)} 是把一整個切成 ${b} 等份，${fr(c,d)} 是切成 ${d} 等份，<b>每一片的大小不一樣</b>，就像大小不同的披薩片，不能直接數片數${ow}。要先把它們切成一樣大的小片，也就是找<b>公分母</b>。`};
-  return {cat:'分數加減（異分母）',unit:'第 2 章 分數的運算',uses:['通分','擴分','約分'],intro:'我們先不急著教方法，老師想先聽聽你的想法。',
+  return {ansV:val,ansS:`${T} = ${ans}`,cat:'分數加減（異分母）',unit:'第 2 章 分數的運算',uses:['通分','擴分','約分'],intro:'我們先不急著教方法，老師想先聽聽你的想法。',
     key:`只有分母相同時，分子才能直接${ow}；擴分時分子、分母要乘相同的數；最後記得約分。`,
     solution:[b!==d?`分母不同，先通分：${b} 和 ${d} 的最小公倍數是 ${L0}`:`分母相同，分子直接${ow}`,b!==d?`擴分：${fr(a,b)} = ${n1}/${L0}，${fr(c,d)} = ${n2}/${L0}`:null,`分子${ow}、分母不變：${n1} ${os} ${n2} = ${nn}，得到 ${nn}/${L0}`.replace(/-/g,'−'),`約分到最簡：${T} = ${ans}`].filter(Boolean),
     warm:{n:'暖身：先想想看',
@@ -585,6 +585,8 @@ function reply(t){
   const l=S.lesson,st=LS.all[l.i],s=sess();
   if(/不知道|不會|提示|沒頭緒|怎麼做/.test(t)){if(s)s.ans.push({s:st.n,a:t,ok:false});hint();return}
   if(st.route){const r=st.route(t,l.x);if(s){s.ans.push({s:st.n,a:t,ok:r.ok});if(r.miss)s.miss.push(r.miss[0]+'：'+plain(r.miss[1]).replace(/先檢查合不合理：.*?怎麼可能反而變小？/,'')) }if(r.miss)logMiss(LS.c,r.miss[0]);ai(r.h);goto(r.to);return}
+  if(!st.chk&&!st.ok(t,l.x)&&eq(num(t),LS.ansV)){if(s)s.ans.push({s:st.n+'（直接寫出答案）',a:t,ok:true});l.x.fast=true;
+    ai(`<span class="good">答對了，很棒！</span> 你已經算出整題的答案：<span class=m>${LS.ansS}</span>。<br>不過答對一題不一定代表真的懂，老師想再用一題<b>類似題</b>確認你不是剛好猜對的。`);goto('check');return}
   const ok=st.ok(t,l.x);if(s)s.ans.push({s:st.n,a:t,ok});
   if(ok){
     if(st.chk){l.x.und=l.t<2;ai(`<span class="good">答對了！</span> 答案是 <span class=m>${LS.check.a}</span>。${l.x.und?'類似題也會做，代表你真的理解了。':'經過修正後答對了，不過還要再多練習幾次。'}`);finish();return}
@@ -794,8 +796,8 @@ document.addEventListener('click',e=>{
   if(a==='ex'){go('tutor');setTimeout(()=>reply(v),0)}
   else if(a==='chip'){if(v==='再來一題類似的'){const sp=variant(S.last||'lin');me(v);startLesson(sp)}else if(v==='換一題'){me(v);endSession('中途結束');S.lesson=null;ai('好！輸入新的題目，或點一個範例：',EX.slice(0,4));paintSide()}else reply(v)}
   else if(a==='hint')hint();
-  else if(a==='test'){const isT=S.lesson&&S.lesson.k==='frac'&&String(S.lesson.a)==='1,2,+,1,3'&&S.lesson.i===0;
-    if(v==='load')reply('1/2 + 1/3 = ?');else{if(!isT)reply('1/2 + 1/3 = ?');Q.then(()=>reply(v))}
+  else if(a==='test'){const isT=()=>S.lesson&&S.lesson.k==='frac'&&String(S.lesson.a)==='1,2,+,1,3'&&S.lesson.i===0;
+    if(v==='load')reply('1/2 + 1/3 = ?');else Q.then(()=>{if(!isT()){reply('1/2 + 1/3 = ?');Q.then(()=>reply(v))}else reply(v)})
     const m=$('#msgs');if(m&&window.innerWidth<900)m.scrollIntoView({behavior:'smooth',block:'center'})}
   else if(a==='torec'){const r=$('#rec');if(r)r.scrollIntoView({behavior:'smooth'})}
   else if(a==='recf'){recF=v;paintRec()}
